@@ -123,7 +123,8 @@ def normalize(item: dict) -> dict:
 def push(bulletins: list[dict]) -> dict:
     from shared.delivery import push_incremental
 
-    return push_incremental(SOURCE_SLUG, bulletins, batch_size=BATCH_SIZE)
+    with requests.Session() as session:
+        return push_incremental(SOURCE_SLUG, bulletins, session=session, batch_size=BATCH_SIZE)
 
 
 def main() -> None:

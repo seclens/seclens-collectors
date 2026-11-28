@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import time
 from pathlib import Path
 
 import requests
@@ -60,16 +61,33 @@ def push_incremental(
     accepted = duplicates = 0
     for offset in range(0, len(pending), batch_size):
         batch = pending[offset : offset + batch_size]
-        response = session.post(
-            url + "/v1/ingest/bulletins",
-            json=[x[0] for x in batch],
-            headers={
-                "Authorization": "Bearer " + token,
-                "User-Agent": f"SecLensCollector/2.1 ({slug})",
-            },
-            timeout=45,
-        )
-        response.raise_for_status()
+        for attempt in range(3):
+            response = None
+            try:
+                response = session.post(
+                    url + "/v1/ingest/bulletins",
+                    json=[x[0] for x in batch],
+                    headers={
+                        "Authorization": "Bearer " + token,
+                        "User-Agent": f"SecLensCollector/2.1 ({slug})",
+                    },
+                    timeout=45,
+                )
+                response.raise_for_status()
+                break
+            except requests.RequestException:
+                status = response.status_code if response is not None else 0
+                if attempt == 2 or (400 <= status < 500 and status != 429):
+                    raise
+                retry_after = (
+                    response.headers.get("Retry-After", "")
+                    if response is not None
+                    else ""
+                )
+                delay = (
+                    min(60, int(retry_after)) if retry_after.isdigit() else 2**attempt
+                )
+                time.sleep(delay)
         result = response.json()
         # A malformed or partial acknowledgement must not advance the checkpoint.
         if int(result["accepted"]) + int(result["duplicates"]) != len(batch):

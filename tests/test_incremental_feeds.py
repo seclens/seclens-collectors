@@ -4,9 +4,9 @@ from types import SimpleNamespace
 
 import pytest
 
+from collectors.osv_vulnerabilities.collector import changed_records, normalize
 from shared import delivery
 from shared.feed_collector import parse_feed
-from collectors.osv_vulnerabilities.collector import changed_records, normalize
 
 
 @pytest.fixture
@@ -29,6 +29,12 @@ class Session:
     def __init__(self, fail_at=None):
         self.calls = []
         self.fail_at = fail_at
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        pass
 
     def post(self, url, *, json, headers, timeout):
         self.calls.append(json)
@@ -108,14 +114,15 @@ def test_cisa_ingestion_is_incremental(runtime, monkeypatch):
     from collectors.cisa_kev_catalog.collector import push
 
     session = Session()
-    monkeypatch.setattr(delivery.requests, "post", session.post)
+    monkeypatch.setattr(delivery.requests, "Session", lambda: session)
     assert push([item()])["accepted"] == 1
     assert push([item()])["unchanged"] == 1
 
 
 def test_rsac_listing_failure_propagates():
-    from collectors.rsac_podcast.collector import RSACPodcastCollector
     import requests
+
+    from collectors.rsac_podcast.collector import RSACPodcastCollector
 
     class BrokenSession:
         headers = {}
@@ -145,37 +152,73 @@ def test_freebuf_challenge_is_failure(monkeypatch):
         fetch_feed()
 
 
-@pytest.mark.parametrize('slug', ['cisco_psirt', 'fortinet_psirt', 'paloalto_security', 'cert_fr_alerts'])
+@pytest.mark.parametrize(
+    "slug", ["cisco_psirt", "fortinet_psirt", "paloalto_security", "cert_fr_alerts"]
+)
 def test_official_feed_end_to_end_ingestion(runtime, monkeypatch, slug):
     from shared import feed_collector
-    body = '<rss><channel><item><guid>one</guid><title>Advisory</title><link>https://example.test/one</link></item></channel></rss>'
-    response = SimpleNamespace(status_code=200, content=body.encode(), text=body,
-                               headers={'ETag': 'v1'}, raise_for_status=lambda: None)
-    monkeypatch.setattr(feed_collector.requests, 'get', lambda *a, **kw: response)
+
+    body = "<rss><channel><item><guid>one</guid><title>Advisory</title><link>https://example.test/one</link></item></channel></rss>"
+    response = SimpleNamespace(
+        status_code=200,
+        content=body.encode(),
+        text=body,
+        headers={"ETag": "v1"},
+        raise_for_status=lambda: None,
+    )
+    monkeypatch.setattr(feed_collector.requests, "get", lambda *a, **kw: response)
     session = Session()
-    monkeypatch.setattr(delivery.requests, 'post', session.post)
+    monkeypatch.setattr(delivery.requests, "post", session.post)
     feed_collector.run_feed(slug)
-    assert session.calls[0][0]['source']['source_slug'] == slug
-    assert delivery.load_state(slug)['etag'] == 'v1'
+    assert session.calls[0][0]["source"]["source_slug"] == slug
+    assert delivery.load_state(slug)["etag"] == "v1"
     feed_collector.run_feed(slug)
     assert len(session.calls) == 1
 
 
 def test_redhat_long_labels_preserve_full_product_metadata():
     from collectors.redhat_advisory.collector import normalize
-    product = 'Red Hat Enterprise Linux ' + 'x' * 150
-    normalized = normalize({'id': 'RHSA-test', 'portal_product_names': [product]})
-    assert len(normalized['labels'][0]) == 100
-    assert normalized['extra']['product_names'] == [product]
+
+    product = "Red Hat Enterprise Linux " + "x" * 150
+    normalized = normalize({"id": "RHSA-test", "portal_product_names": [product]})
+    assert len(normalized["labels"][0]) == 100
+    assert normalized["extra"]["product_names"] == [product]
 
 
 def test_nanosecond_dates_normalize_for_python_310():
     from shared.time_helpers import parse_datetime
-    assert parse_datetime("2026-11-28T02:00:11.70897738Z") == "2026-11-28T02:00:11.708977+00:00"
+
+    assert (
+        parse_datetime("2026-11-28T02:00:11.70897738Z")
+        == "2026-11-28T02:00:11.708977+00:00"
+    )
 
 
-@pytest.mark.parametrize('fraction', ['1', '12', '1234', '12345', '123456789'])
+@pytest.mark.parametrize("fraction", ["1", "12", "1234", "12345", "123456789"])
 def test_variable_fraction_precision_for_python_310(fraction):
     from shared.time_helpers import parse_datetime
-    expected = (fraction + '000000')[:6]
-    assert parse_datetime(f'2026-11-28T02:00:11.{fraction}Z') == f'2026-11-28T02:00:11.{expected}+00:00'
+
+    expected = (fraction + "000000")[:6]
+    assert (
+        parse_datetime(f"2026-11-28T02:00:11.{fraction}Z")
+        == f"2026-11-28T02:00:11.{expected}+00:00"
+    )
+
+
+def test_transient_connection_failure_retries_before_checkpoint(runtime, monkeypatch):
+    import requests
+
+    waits = []
+
+    class FlakySession(Session):
+        def post(self, url, **kwargs):
+            if not self.calls:
+                self.calls.append([])
+                raise requests.ConnectionError("connection closed")
+            return super().post(url, **kwargs)
+
+    monkeypatch.setattr(delivery.time, "sleep", waits.append)
+    result = delivery.push_incremental("test", [item()], session=FlakySession())
+    assert result["accepted"] == 1
+    assert waits == [1]
+    assert delivery.load_state("test")["records"]
