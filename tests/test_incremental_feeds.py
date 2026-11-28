@@ -248,3 +248,47 @@ def test_heartbeat_retries_and_preserves_collector_failure_status(monkeypatch):
     )
     assert len(calls) == 2
     assert calls[-1]["headers"]["X-SecLens-Heartbeat-Status"] == "failed"
+
+
+def test_tencent_parser_stops_at_json_value_and_reports_challenge():
+    from collectors.tencent_cloud_security.collector import _extract_async_payload
+
+    html = "<script>window['__ASYNC_DATA__'] = [[],{}];</script><script>window.other=[1,2];</script>"
+    assert _extract_async_payload(html) == [[], {}]
+    with pytest.raises(RuntimeError, match="bot verification"):
+        _extract_async_payload("<script>EO_Bot_Ssid=challenge</script>")
+
+
+def test_tencent_does_not_advance_cursor_before_ingest_ack(runtime, monkeypatch):
+    from datetime import datetime, timezone
+
+    import requests
+
+    from collectors.tencent_cloud_security import collector as module
+
+    collector = module.TencentCloudCollector(state_path=runtime / "tencent.cursor")
+    published = datetime(2026, 11, 28, tzinfo=timezone.utc)
+    summary = SimpleNamespace(begin_time=published)
+    monkeypatch.setattr(collector, "fetch_summaries", lambda: [summary])
+    monkeypatch.setattr(collector, "fetch_detail", lambda row: row)
+    monkeypatch.setattr(
+        collector,
+        "normalize",
+        lambda row: {"content": {"published_at": published.isoformat()}},
+    )
+    monkeypatch.setattr(module, "TencentCloudCollector", lambda: collector)
+    monkeypatch.setattr(module, "SECLENS_URL", "https://example.test")
+    monkeypatch.setattr(module, "SECLENS_TOKEN", "test")
+
+    def fail(items):
+        raise requests.ConnectionError("offline")
+
+    monkeypatch.setattr(module, "push_to_seclens", fail)
+    with pytest.raises(requests.ConnectionError):
+        module.main()
+    assert not collector.state_path.exists()
+    monkeypatch.setattr(
+        module, "push_to_seclens", lambda items: {"accepted": 1, "duplicates": 0}
+    )
+    module.main()
+    assert collector.load_cursor() == published

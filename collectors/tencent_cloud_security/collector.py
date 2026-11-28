@@ -126,28 +126,22 @@ def _html_to_text(html_content: str | None) -> str | None:
 
 
 def _extract_async_payload(html: str) -> list:
-    match = ASYNC_DATA_PATTERN.search(html)
-    if match:
-        payload_raw = match.group(1)
-    else:
-        marker = "window['__ASYNC_DATA__']"
-        idx = html.find(marker)
-        if idx == -1:
-            raise ValueError("Async payload not found in response")
-        eq_idx = html.find('=', idx)
-        if eq_idx == -1:
-            raise ValueError("Async payload not found in response")
-        snippet = html[eq_idx + 1:]
-        end_idx = snippet.find('</script>')
-        if end_idx != -1:
-            snippet = snippet[:end_idx]
-        payload_raw = snippet.strip()
-    if payload_raw.endswith(';'):
-        payload_raw = payload_raw[:-1].strip()
+    marker = "window['__ASYNC_DATA__']"
+    idx = html.find(marker)
+    if idx == -1:
+        if "EO_Bot_Ssid" in html:
+            raise RuntimeError("Tencent Cloud returned bot verification instead of announcement data")
+        raise ValueError("Async payload not found in response")
+    eq_idx = html.find("=", idx + len(marker))
+    if eq_idx == -1:
+        raise ValueError("Async payload assignment not found")
     try:
-        return json.loads(payload_raw)
+        payload, _ = json.JSONDecoder().raw_decode(html[eq_idx + 1:].lstrip())
     except json.JSONDecodeError as exc:
         raise ValueError("Failed to decode async payload") from exc
+    if not isinstance(payload, list):
+        raise ValueError("Unexpected async payload type")
+    return payload
 
 
 def _iter_containers(data: list) -> Iterable[dict]:
@@ -360,8 +354,7 @@ class TencentCloudCollector:
             if latest is None or summary.begin_time > latest:
                 latest = summary.begin_time
 
-        if latest and not force and bulletins:
-            self.save_cursor(latest)
+        # The caller advances the cursor only after successful ingestion.
         return bulletins
 
 
@@ -416,6 +409,7 @@ def main():
         return
 
     result = push_to_seclens(bulletins)
+    collector.save_cursor(max(datetime.fromisoformat(item["content"]["published_at"]) for item in bulletins))
     LOGGER.info(
         "Done: %d fetched, %d accepted, %d duplicates",
         len(bulletins),

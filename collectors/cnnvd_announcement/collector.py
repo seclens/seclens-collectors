@@ -40,8 +40,8 @@ SECLENS_URL = os.environ.get("SECLENS_URL", "").rstrip("/")
 SECLENS_TOKEN = os.environ.get("SECLENS_TOKEN", "")
 
 SOURCE_SLUG = "cnnvd_announcement"
-LIST_API_URL = "https://www.cnnvd.org.cn/web/homePage/vulWarnList"
-DETAIL_API_URL = "https://www.cnnvd.org.cn/web/homePage/vulWarnDetail"
+LIST_API_URL = "https://www.cnnvd.org.cn/cnnvdweb/homePage/vulWarnList"
+DETAIL_API_URL = "https://www.cnnvd.org.cn/cnnvdweb/homePage/vulWarnDetail"
 USER_AGENT = "SeclensCollector/2.0 (cnnvd_announcement)"
 REQUEST_TIMEOUT = 30
 MANIFEST, MANIFEST_HASH, MANIFEST_VERSION = load_manifest_for_slug(SOURCE_SLUG)
@@ -142,8 +142,7 @@ class CNNVDAnnouncementCollector:
         body = response.json()
 
         if body.get("code") != 200:
-            logger.warning("CNNVD announcement API returned non-200 code: %s", body.get("code"))
-            return []
+            raise RuntimeError(f"CNNVD announcement API rejected request: code={body.get('code')}; approved signed access required")
 
         data = body.get("data")
         if not data:

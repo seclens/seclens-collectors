@@ -31,3 +31,9 @@ runner 状态增加 last_success_at、consecutive_failures 和 duration_seconds�
 - OSV：官方修改索引增量同步，默认首次回溯 24 小时、每轮 100 条。https://google.github.io/osv.dev/data/
 
 新节点先用 `--dry-run` 验证 profile，再验证官方源获取、标准化 payload 和实际入库。不能仅凭 timer active 判断采集健康。
+
+## 当前旧来源接入限制（2026-11-28 核验）
+
+CNNVD 官网前端已将 API 前缀改为 `/cnnvdweb`，接口返回 code=5111 要求签名参数；未获得正式接入协议前保持失败，不能将业务错误码 200 HTTP 响应当成成功空数据。
+腾讯云对采集器返回 EO_Bot_Ssid 校验脚本，保持失败并等待官方接口/白名单；不执行校验脚本来绕过限制。其游标仅在入库确认后推进。
+政府采购返回 403，Seebug 上游返回 521；Chrome/THN 的现有网络出口不可达。需要来源授权/恢复或具备可达性的采集节点后再验收。
