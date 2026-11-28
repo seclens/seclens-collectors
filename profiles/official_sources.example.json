@@ -1,0 +1,12 @@
+{
+  "run_mode": "enabled_only",
+  "enabled": ["cisco_psirt", "fortinet_psirt", "paloalto_security", "cert_fr_alerts", "osv_vulnerabilities"],
+  "disabled": [],
+  "concurrency": 1,
+  "timeout_seconds": 300,
+  "continue_on_error": true,
+  "emit_empty_heartbeat": true,
+  "state_file": ".state/official_sources_scheduler.json",
+  "default_interval_minutes": 60,
+  "min_interval_minutes": 30
+}

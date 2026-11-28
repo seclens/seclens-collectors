@@ -1,0 +1,22 @@
+{
+  "name": "OSV Collector",
+  "version": "1.0.0",
+  "slug": "osv_vulnerabilities",
+  "entrypoint": "collector:main",
+  "description": "Incremental ingestion from the official OSV source.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "OSV",
+    "homepage": "https://google.github.io/osv.dev/data/",
+    "feed_url": "https://storage.googleapis.com/osv-vulnerabilities/modified_id.csv"
+  },
+  "runtime": {},
+  "ui": {
+    "group_slug": "community_intel",
+    "group_title": "社区情报",
+    "group_order": 20,
+    "source_title": "OSV",
+    "source_order": 74
+  }
+}

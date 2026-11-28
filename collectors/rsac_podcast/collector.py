@@ -311,11 +311,7 @@ class RSACPodcastCollector:
             track_links = self.fetch_track_links()
         except requests.RequestException as exc:
             logger.error("Failed to fetch track listing: %s", exc)
-            return [], {
-                "items_processed": 0,
-                "items_created": 0,
-                "items_skipped_cache": 0,
-            }
+            raise RuntimeError("RSAC listing unavailable") from exc
 
         if limit:
             track_links = track_links[:limit]

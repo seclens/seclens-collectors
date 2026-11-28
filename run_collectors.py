@@ -444,8 +444,7 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def main() -> int:
-    args = parse_args()
+def _main(args) -> int:
     available = discover_collectors()
 
     if args.list:
@@ -571,7 +570,16 @@ def main() -> int:
                 result.finished_at,
                 inclusive=False,
             )
+            previous = state.get(result.slug, {})
             state[result.slug] = {
+                "last_success_at": (
+                    _to_utc_iso(result.finished_at) if result.returncode == 0
+                    else previous.get("last_success_at")
+                ),
+                "consecutive_failures": (
+                    0 if result.returncode == 0 else previous.get("consecutive_failures", 0) + 1
+                ),
+                "duration_seconds": round(result.duration_seconds, 2),
                 "interval_minutes": schedule.interval_minutes,
                 "anchor_utc": _to_utc_iso(schedule.anchor_utc),
                 "next_due_at": _to_utc_iso(next_due),
@@ -604,6 +612,28 @@ def main() -> int:
     print(f"Timed out: {timed_out}")
 
     return 0 if failed == 0 else 1
+
+
+def main() -> int:
+    import fcntl
+
+    args = parse_args()
+    if args.list or args.dry_run:
+        return _main(args)
+    profile_path = (ROOT / args.profile).resolve()
+    profile = load_profile(profile_path)
+    if profile.get("dry_run"):
+        return _main(args)
+    state_path = ROOT / profile.get("state_file", DEFAULT_STATE_FILE)
+    state_path.parent.mkdir(parents=True, exist_ok=True)
+    # Prevent manual runs and the timer from corrupting shared checkpoints.
+    with state_path.with_suffix(".lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print("Another runner owns this profile state; skipping")
+            return 0
+        return _main(args)
 
 
 if __name__ == "__main__":

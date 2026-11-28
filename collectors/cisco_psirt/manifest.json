@@ -1,0 +1,22 @@
+{
+  "name": "Cisco PSIRT Collector",
+  "version": "1.0.0",
+  "slug": "cisco_psirt",
+  "entrypoint": "collector:main",
+  "description": "Incremental ingestion from the official Cisco PSIRT source.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "Cisco PSIRT",
+    "homepage": "https://sec.cloudapps.cisco.com/security/center/rss.x?i=44",
+    "feed_url": "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml"
+  },
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_updates",
+    "group_title": "厂商公告",
+    "group_order": 10,
+    "source_title": "Cisco PSIRT",
+    "source_order": 70
+  }
+}

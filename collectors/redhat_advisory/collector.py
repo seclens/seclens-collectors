@@ -206,7 +206,16 @@ def normalize(item: dict) -> dict:
         labels.append(severity)
     products = item.get("portal_product_names") or []
     if isinstance(products, list):
-        labels.extend(str(product) for product in products if product)
+        # Preserve full product names in extra; labels have a 100-character
+        # storage limit. A digest prevents distinct long names from colliding.
+        import hashlib
+
+        for product in products:
+            if product:
+                label = str(product)
+                if len(label) > 100:
+                    label = label[:87] + "-" + hashlib.sha256(label.encode()).hexdigest()[:12]
+                labels.append(label)
 
     topics = ["official_advisory", "redhat"]
 

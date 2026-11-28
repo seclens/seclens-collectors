@@ -121,26 +121,9 @@ def normalize(item: dict) -> dict:
 
 
 def push(bulletins: list[dict]) -> dict:
-    endpoint = f"{SECLENS_URL}/v1/ingest/bulletins"
-    headers = {
-        "Authorization": f"Bearer {SECLENS_TOKEN}",
-        "Content-Type": "application/json",
-        "User-Agent": USER_AGENT,
-    }
-    accepted = 0
-    duplicates = 0
+    from shared.delivery import push_incremental
 
-    for i in range(0, len(bulletins), BATCH_SIZE):
-        chunk = bulletins[i : i + BATCH_SIZE]
-        resp = requests.post(endpoint, json=chunk, timeout=REQUEST_TIMEOUT, headers=headers)
-        if resp.status_code >= 400:
-            logger.error("Push failed for batch %s-%s: %s %s", i, i + len(chunk), resp.status_code, resp.text[:400])
-            resp.raise_for_status()
-        payload = resp.json()
-        accepted += int(payload.get("accepted", 0) or 0)
-        duplicates += int(payload.get("duplicates", 0) or 0)
-
-    return {"accepted": accepted, "duplicates": duplicates}
+    return push_incremental(SOURCE_SLUG, bulletins, batch_size=BATCH_SIZE)
 
 
 def main() -> None:

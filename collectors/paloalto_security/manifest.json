@@ -1,0 +1,22 @@
+{
+  "name": "Palo Alto Networks Collector",
+  "version": "1.0.0",
+  "slug": "paloalto_security",
+  "entrypoint": "collector:main",
+  "description": "Incremental ingestion from the official Palo Alto Networks source.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "Palo Alto Networks",
+    "homepage": "https://security.paloaltonetworks.com/",
+    "feed_url": "https://security.paloaltonetworks.com/rss.xml"
+  },
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_updates",
+    "group_title": "厂商公告",
+    "group_order": 10,
+    "source_title": "Palo Alto Networks",
+    "source_order": 72
+  }
+}

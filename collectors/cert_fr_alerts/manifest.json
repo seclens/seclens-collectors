@@ -1,0 +1,22 @@
+{
+  "name": "CERT-FR Collector",
+  "version": "1.0.0",
+  "slug": "cert_fr_alerts",
+  "entrypoint": "collector:main",
+  "description": "Incremental ingestion from the official CERT-FR source.",
+  "schedule": "3600",
+  "language": "fr",
+  "source": {
+    "publisher": "CERT-FR",
+    "homepage": "https://cert.cyber.gouv.fr/flux-rss/",
+    "feed_url": "https://cert.cyber.gouv.fr/alerte/feed/"
+  },
+  "runtime": {},
+  "ui": {
+    "group_slug": "national_platforms",
+    "group_title": "国家级平台",
+    "group_order": 20,
+    "source_title": "CERT-FR",
+    "source_order": 73
+  }
+}

@@ -112,8 +112,7 @@ def fetch_feed(feed_url: str = FEED_URL) -> list[dict]:
     body = response.text
     content_type = (response.headers.get("Content-Type") or "").lower()
     if "text/html" in content_type and "aliyun_waf_" in body:
-        logger.warning("FreeBuf returned WAF challenge page; skip this run")
-        return []
+        raise RuntimeError("FreeBuf returned a WAF challenge instead of RSS")
 
     try:
         root = ET.fromstring(body)
@@ -279,13 +278,14 @@ def main():
         logger.info("No new items to push")
         return
 
-    # Update cache
+    result = push_to_seclens(bulletins)
+
+    # Update cache only after the server acknowledges delivery.
     new_slugs = {e["slug"] for e in new_entries}
     updated_cache = cached_slugs | new_slugs
     _save_cache(updated_cache)
     logger.info("Cache updated: %d slugs", len(updated_cache))
 
-    result = push_to_seclens(bulletins)
     logger.info(
         "Done: %d fetched, %d accepted, %d duplicates, %d skipped (cached)",
         len(bulletins),

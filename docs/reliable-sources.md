@@ -1,0 +1,33 @@
+# 增量渠道接入与运行
+
+已有生产 profile 可以直接追加 `profiles/official_sources.example.json` 中的五个 slug。不要同时启动包含相同 slug 的两个 profile。
+
+## 接入约定
+
+RSS/Atom 来源只需 manifest、配置和调用 `shared.feed_collector.run_feed` 的入口。适配器支持条件请求；收到验证码或 HTML 页面会报错，不把它当作空更新。
+
+JSON/API 来源复用 `shared.delivery.push_incremental`。只上传新增或内容改变的条目，每批获得完整确认后原子保存检查点。抓取时间不参与内容比较。失败后续传尚未确认的批次。CISA 已使用相同机制，不再每轮重传完整目录。
+
+历史发布日期由服务端接受。标签最多 100 个字符，长产品名称保留在 extra 中，短标签带哈希防止碰撞。
+
+## 可观测性
+
+runner 状态增加 last_success_at、consecutive_failures 和 duration_seconds；失败不会覆盖最后成功时间。CNVD、FreeBuf、RSAC 的访问/验证码失败退出非零。没有新内容与请求失败必须分开处理。
+
+主站 `/admin/source-health` 查看失败心跳与恢复情况，采集机查看 `.state/scheduler_state.json` 和 `journalctl -u seclens-collectors.service`。同一调度状态文件使用进程锁，避免手工运行与 timer 重叠。
+
+## 多节点
+
+每台节点使用独立的 Collector Token，allowed_slugs 限定为该节点负责的来源；SECLENS_URL、SECLENS_TOKEN 只放主机 `.env`。在节点之间分配互不重叠的 enabled 列表，主站不运行采集脚本。境内与境外节点根据真实连通性分配，不绕过验证码或来源访问限制。
+
+迁移先暂停旧节点 timer，等待本轮结束，备份并迁移该节点的 `.state/` 和各来源 cursor/cache，再启用新节点。不要删除断点来修复网络故障；不要把主机运行配置提交到仓库。
+
+## 新来源
+
+- Cisco PSIRT：官方 RSS，无需 API 凭据。https://sec.cloudapps.cisco.com/security/center/rss.x?i=44
+- Fortinet PSIRT：https://community.fortinet.com/fortigate-3/technical-tip-fortinet-product-vulnerabilities-news-feeds-143896
+- Palo Alto Networks：https://security.paloaltonetworks.com/
+- CERT-FR：https://cert.cyber.gouv.fr/flux-rss/
+- OSV：官方修改索引增量同步，默认首次回溯 24 小时、每轮 100 条。https://google.github.io/osv.dev/data/
+
+新节点先用 `--dry-run` 验证 profile，再验证官方源获取、标准化 payload 和实际入库。不能仅凭 timer active 判断采集健康。

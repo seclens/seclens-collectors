@@ -1,0 +1,22 @@
+{
+  "name": "Fortinet PSIRT Collector",
+  "version": "1.0.0",
+  "slug": "fortinet_psirt",
+  "entrypoint": "collector:main",
+  "description": "Incremental ingestion from the official Fortinet PSIRT source.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "Fortinet PSIRT",
+    "homepage": "https://www.fortiguard.com/psirt",
+    "feed_url": "https://filestore.fortinet.com/fortiguard/rss/ir.xml"
+  },
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_updates",
+    "group_title": "厂商公告",
+    "group_order": 10,
+    "source_title": "Fortinet PSIRT",
+    "source_order": 71
+  }
+}

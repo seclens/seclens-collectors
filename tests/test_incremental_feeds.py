@@ -1,0 +1,169 @@
+from __future__ import annotations
+
+from types import SimpleNamespace
+
+import pytest
+
+from shared import delivery
+from shared.feed_collector import parse_feed
+from collectors.osv_vulnerabilities.collector import changed_records, normalize
+
+
+@pytest.fixture
+def runtime(tmp_path, monkeypatch):
+    monkeypatch.setattr(delivery, "ROOT", tmp_path)
+    monkeypatch.setenv("SECLENS_URL", "https://example.test")
+    monkeypatch.setenv("SECLENS_TOKEN", "test-not-a-real-token")
+    return tmp_path
+
+
+def item(identifier="1"):
+    return {
+        "source": {"external_id": identifier, "source_slug": "test"},
+        "content": {"title": "Example"},
+        "fetched_at": "2026-01-01T00:00:00Z",
+    }
+
+
+class Session:
+    def __init__(self, fail_at=None):
+        self.calls = []
+        self.fail_at = fail_at
+
+    def post(self, url, *, json, headers, timeout):
+        self.calls.append(json)
+        if len(self.calls) == self.fail_at:
+            raise ConnectionError("test failure")
+        return SimpleNamespace(
+            raise_for_status=lambda: None,
+            json=lambda: {"accepted": len(json), "duplicates": 0},
+        )
+
+
+def test_failed_delivery_never_advances_checkpoint(runtime):
+    with pytest.raises(ConnectionError):
+        delivery.push_incremental("test", [item()], session=Session(fail_at=1))
+    assert delivery.load_state("test") == {}
+
+
+def test_partial_run_resumes_only_unacknowledged_batches(runtime):
+    first = Session(fail_at=2)
+    with pytest.raises(ConnectionError):
+        delivery.push_incremental(
+            "test", [item("1"), item("2")], session=first, batch_size=1
+        )
+    second = Session()
+    result = delivery.push_incremental("test", [item("1"), item("2")], session=second)
+    assert [x["source"]["external_id"] for x in second.calls[0]] == ["2"]
+    assert result["unchanged"] == 1
+
+
+def test_fetch_timestamp_does_not_cause_replay_but_content_update_does(runtime):
+    delivery.push_incremental("test", [item()], session=Session())
+    updated = item()
+    updated["fetched_at"] = "2026-11-01T00:00:00Z"
+    session = Session()
+    assert (
+        delivery.push_incremental("test", [updated], session=session)["unchanged"] == 1
+    )
+    assert not session.calls
+    updated["content"]["title"] = "Updated"
+    delivery.push_incremental("test", [updated], session=session)
+    assert len(session.calls) == 1
+
+
+def test_rss_atom_and_html_challenge():
+    rss = "<rss><channel><item><guid>one</guid><title>Test</title><link>https://example.test/1</link><pubDate>Tue, 24 Nov 2026 10:00:00 GMT</pubDate></item></channel></rss>"
+    atom = '<feed xmlns="http://www.w3.org/2005/Atom"><entry><id>two</id><title>Atom</title><link href="/2"/><updated>2026-11-24T10:00:00Z</updated></entry></feed>'
+    assert parse_feed(rss, "https://example.test/feed")[0]["id"] == "one"
+    assert (
+        parse_feed(atom, "https://example.test/feed")[0]["url"]
+        == "https://example.test/2"
+    )
+    with pytest.raises(ValueError):
+        parse_feed("<html><body>captcha</body></html>", "https://example.test")
+
+
+def test_osv_cursor_handles_equal_timestamp_without_losing_records():
+    rows = [
+        "2026-11-24T10:00:00Z,PyPI/B",
+        "2026-11-24T10:00:00Z,PyPI/A",
+        "2026-11-23T10:00:00Z,PyPI/C",
+    ]
+    assert changed_records(rows, ("2026-11-24T10:00:00+00:00", "PyPI/A")) == [
+        ("2026-11-24T10:00:00+00:00", "PyPI/B")
+    ]
+    normalized = normalize(
+        {
+            "id": "PYSEC-test",
+            "summary": "Test",
+            "published": "2020-01-01T00:00:00Z",
+            "withdrawn": "2026-11-24T00:00:00Z",
+        }
+    )
+    assert normalized["extra"]["withdrawn"]
+
+
+def test_cisa_ingestion_is_incremental(runtime, monkeypatch):
+    from collectors.cisa_kev_catalog.collector import push
+
+    session = Session()
+    monkeypatch.setattr(delivery.requests, "post", session.post)
+    assert push([item()])["accepted"] == 1
+    assert push([item()])["unchanged"] == 1
+
+
+def test_rsac_listing_failure_propagates():
+    from collectors.rsac_podcast.collector import RSACPodcastCollector
+    import requests
+
+    class BrokenSession:
+        headers = {}
+
+        def get(self, *args, **kwargs):
+            raise requests.ConnectionError("offline")
+
+    with pytest.raises(RuntimeError):
+        RSACPodcastCollector(session=BrokenSession()).collect()
+
+
+def test_freebuf_challenge_is_failure(monkeypatch):
+    from collectors.freebuf_community.collector import fetch_feed
+
+    monkeypatch.setattr(
+        "requests.Session",
+        lambda: SimpleNamespace(
+            headers={},
+            get=lambda *a, **k: SimpleNamespace(
+                raise_for_status=lambda: None,
+                text="aliyun_waf_challenge",
+                headers={"Content-Type": "text/html"},
+            ),
+        ),
+    )
+    with pytest.raises(RuntimeError):
+        fetch_feed()
+
+
+@pytest.mark.parametrize('slug', ['cisco_psirt', 'fortinet_psirt', 'paloalto_security', 'cert_fr_alerts'])
+def test_official_feed_end_to_end_ingestion(runtime, monkeypatch, slug):
+    from shared import feed_collector
+    body = '<rss><channel><item><guid>one</guid><title>Advisory</title><link>https://example.test/one</link></item></channel></rss>'
+    response = SimpleNamespace(status_code=200, content=body.encode(), text=body,
+                               headers={'ETag': 'v1'}, raise_for_status=lambda: None)
+    monkeypatch.setattr(feed_collector.requests, 'get', lambda *a, **kw: response)
+    session = Session()
+    monkeypatch.setattr(delivery.requests, 'post', session.post)
+    feed_collector.run_feed(slug)
+    assert session.calls[0][0]['source']['source_slug'] == slug
+    assert delivery.load_state(slug)['etag'] == 'v1'
+    feed_collector.run_feed(slug)
+    assert len(session.calls) == 1
+
+
+def test_redhat_long_labels_preserve_full_product_metadata():
+    from collectors.redhat_advisory.collector import normalize
+    product = 'Red Hat Enterprise Linux ' + 'x' * 150
+    normalized = normalize({'id': 'RHSA-test', 'portal_product_names': [product]})
+    assert len(normalized['labels'][0]) == 100
+    assert normalized['extra']['product_names'] == [product]
