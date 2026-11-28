@@ -222,3 +222,29 @@ def test_transient_connection_failure_retries_before_checkpoint(runtime, monkeyp
     assert result["accepted"] == 1
     assert waits == [1]
     assert delivery.load_state("test")["records"]
+
+
+def test_heartbeat_retries_and_preserves_collector_failure_status(monkeypatch):
+    import requests
+
+    import run_collectors
+
+    calls = []
+
+    def post(url, **kwargs):
+        calls.append(kwargs)
+        if len(calls) == 1:
+            raise requests.ReadTimeout("offline")
+        return SimpleNamespace(raise_for_status=lambda: None)
+
+    monkeypatch.setattr(run_collectors, "HEARTBEAT_SESSION", SimpleNamespace(post=post))
+    monkeypatch.setattr(run_collectors.time, "sleep", lambda value: None)
+    result = SimpleNamespace(returncode=1, timed_out=False)
+    assert run_collectors._emit_empty_heartbeat(
+        slug="test",
+        result=result,
+        env={"SECLENS_URL": "https://example.test", "SECLENS_TOKEN": "test"},
+        timeout_seconds=10,
+    )
+    assert len(calls) == 2
+    assert calls[-1]["headers"]["X-SecLens-Heartbeat-Status"] == "failed"

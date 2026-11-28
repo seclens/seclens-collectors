@@ -20,6 +20,8 @@ from typing import Any
 import requests
 
 
+HEARTBEAT_SESSION = requests.Session()
+
 ROOT = Path(__file__).resolve().parent
 COLLECTORS_DIR = ROOT / "collectors"
 DEFAULT_INTERVAL_MINUTES = 60
@@ -390,7 +392,7 @@ def _emit_empty_heartbeat(
     result: CollectorResult,
     env: dict[str, str],
     timeout_seconds: int,
-) -> None:
+) -> bool | None:
     seclens_url = (env.get("SECLENS_URL") or "").strip().rstrip("/")
     seclens_token = (env.get("SECLENS_TOKEN") or "").strip()
     if not seclens_url or not seclens_token:
@@ -407,16 +409,25 @@ def _emit_empty_heartbeat(
         "Content-Type": "application/json",
         "X-SecLens-Source-Slug": slug,
         "X-SecLens-Heartbeat-Status": status,
+        "User-Agent": "SecLensCollector/2.1 (runner-heartbeat)",
     }
     endpoint = f"{seclens_url}/v1/ingest/bulletins"
 
-    try:
-        resp = requests.post(endpoint, json=[], headers=headers, timeout=timeout_seconds)
-        resp.raise_for_status()
-    except Exception as exc:
-        print(f"[HEARTBEAT-FAIL] {slug}: {exc}", file=sys.stderr)
-    else:
-        print(f"[HEARTBEAT-OK] {slug}: status={status}")
+    for attempt in range(3):
+        try:
+            resp = HEARTBEAT_SESSION.post(endpoint, json=[], headers=headers, timeout=timeout_seconds)
+            resp.raise_for_status()
+        except requests.RequestException as exc:
+            response = getattr(exc, "response", None)
+            code = response.status_code if response is not None else 0
+            if attempt == 2 or (400 <= code < 500 and code != 429):
+                print(f"[HEARTBEAT-FAIL] {slug}: {type(exc).__name__}", file=sys.stderr)
+                return False
+            time.sleep(2 ** attempt)
+        else:
+            print(f"[HEARTBEAT-OK] {slug}: status={status}")
+            return True
+    return False
 
 
 def parse_args() -> argparse.Namespace:
@@ -548,8 +559,9 @@ def _main(args) -> int:
             results.append(result)
             merged_env = {**os.environ, **env_overrides, **schedules[result.slug].env_overrides}
 
+            heartbeat_ok = None
             if emit_heartbeat:
-                _emit_empty_heartbeat(
+                heartbeat_ok = _emit_empty_heartbeat(
                     slug=result.slug,
                     result=result,
                     env=merged_env,
@@ -580,6 +592,7 @@ def _main(args) -> int:
                     0 if result.returncode == 0 else previous.get("consecutive_failures", 0) + 1
                 ),
                 "duration_seconds": round(result.duration_seconds, 2),
+                "last_heartbeat_ok": heartbeat_ok,
                 "interval_minutes": schedule.interval_minutes,
                 "anchor_utc": _to_utc_iso(schedule.anchor_utc),
                 "next_due_at": _to_utc_iso(next_due),
