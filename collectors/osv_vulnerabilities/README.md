@@ -12,3 +12,5 @@
 OSV 首次默认从最近 24 小时开始，每轮最多处理 100 条修改，后续依照修改时间和 ID 继续。
 可用 OSV_INITIAL_LOOKBACK_HOURS、OSV_MAX_RECORDS 调整；不会拉取整个漏洞库。
 状态必须连同 `cursor` 保留，已撤回记录会通过 extra.withdrawn 标识并更新原记录。
+
+默认覆盖 PyPI、npm、Go、Maven；用 OSV_ECOSYSTEMS 逗号分隔配置生态列表，避免首次灌入整个 OSV 数据集。

@@ -22,7 +22,7 @@ INDEX_URL = "https://storage.googleapis.com/osv-vulnerabilities/modified_id.csv"
 BASE_URL = "https://storage.googleapis.com/osv-vulnerabilities/"
 
 
-def changed_records(lines, cursor: tuple[str, str]) -> list[tuple[str, str]]:
+def changed_records(lines, cursor: tuple[str, str], ecosystems: set[str] | None = None) -> list[tuple[str, str]]:
     records = set()
     for row in csv.reader(lines):
         if len(row) != 2:
@@ -33,6 +33,8 @@ def changed_records(lines, cursor: tuple[str, str]) -> list[tuple[str, str]]:
         key = (timestamp, row[1])
         if timestamp < cursor[0]:
             break  # Official index is ordered newest first.
+        if ecosystems is not None and row[1].split("/", 1)[0] not in ecosystems:
+            continue
         if key > cursor:
             records.add(key)
         if len(records) > 10000:
@@ -86,7 +88,8 @@ def main():
     with requests.get(INDEX_URL, headers=headers, stream=True, timeout=30) as response:
         response.raise_for_status()
         response.encoding = "utf-8"
-        records = changed_records(response.iter_lines(decode_unicode=True), cursor)
+        ecosystems = set(os.environ.get("OSV_ECOSYSTEMS", "PyPI,npm,Go,Maven").split(","))
+        records = changed_records(response.iter_lines(decode_unicode=True), cursor, ecosystems)
     limit = max(1, min(500, int(os.environ.get("OSV_MAX_RECORDS", "100"))))
     with requests.Session() as session:
         for timestamp, path in records[:limit]:

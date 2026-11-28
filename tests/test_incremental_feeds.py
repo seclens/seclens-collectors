@@ -167,3 +167,8 @@ def test_redhat_long_labels_preserve_full_product_metadata():
     normalized = normalize({'id': 'RHSA-test', 'portal_product_names': [product]})
     assert len(normalized['labels'][0]) == 100
     assert normalized['extra']['product_names'] == [product]
+
+
+def test_nanosecond_dates_normalize_for_python_310():
+    from shared.time_helpers import parse_datetime
+    assert parse_datetime("2026-11-28T02:00:11.70897738Z") == "2026-11-28T02:00:11.708977+00:00"
