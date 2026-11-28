@@ -172,3 +172,10 @@ def test_redhat_long_labels_preserve_full_product_metadata():
 def test_nanosecond_dates_normalize_for_python_310():
     from shared.time_helpers import parse_datetime
     assert parse_datetime("2026-11-28T02:00:11.70897738Z") == "2026-11-28T02:00:11.708977+00:00"
+
+
+@pytest.mark.parametrize('fraction', ['1', '12', '1234', '12345', '123456789'])
+def test_variable_fraction_precision_for_python_310(fraction):
+    from shared.time_helpers import parse_datetime
+    expected = (fraction + '000000')[:6]
+    assert parse_datetime(f'2026-11-28T02:00:11.{fraction}Z') == f'2026-11-28T02:00:11.{expected}+00:00'

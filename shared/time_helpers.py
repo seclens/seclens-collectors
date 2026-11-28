@@ -36,7 +36,7 @@ def _normalise_iso(text: str) -> str:
     """Normalize common ISO 8601 variants (trailing Z, missing colon in offset)."""
     s = text.strip()
     # Python 3.10 accepts at most microseconds; OSV publishes nanoseconds.
-    s = re.sub(r"(\.\d{6})\d+", r"\1", s)
+    s = re.sub(r"\.(\d+)", lambda m: "." + m.group(1)[:6].ljust(6, "0"), s)
     if s.endswith("Z") or s.endswith("z"):
         s = s[:-1] + "+00:00"
     # +0800 -> +08:00
