@@ -1,14 +1,14 @@
 {
   "name": "CNNVD Announcement Collector",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "slug": "cnnvd_announcement",
   "entrypoint": "collector:main",
   "description": "Collects vulnerability warning announcements from CNNVD.",
   "schedule": "3600",
   "source": {
     "publisher": "CNNVD",
-    "homepage": "https://www.cnnvd.org.cn/home/warn",
-    "feed_url": "https://www.cnnvd.org.cn/web/homePage/vulWarnList"
+    "homepage": "https://www.cnnvd.org.cn/frontend/warn",
+    "feed_url": "https://www.cnnvd.org.cn/cnnvdweb/homePage/vulWarnList"
   },
   "runtime": {},
   "ui": {

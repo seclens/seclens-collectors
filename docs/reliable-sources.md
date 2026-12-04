@@ -34,6 +34,6 @@ runner 状态增加 last_success_at、consecutive_failures 和 duration_seconds�
 
 ## 当前旧来源接入限制（2026-11-28 核验）
 
-CNNVD 官网前端已将 API 前缀改为 `/cnnvdweb`，接口返回 code=5111 要求签名参数；未获得正式接入协议前保持失败，不能将业务错误码 200 HTTP 响应当成成功空数据。
+CNNVD 官网前端已将 API 前缀改为 `/cnnvdweb`，接口返回 code=5111 要求签名参数。2026-12-04 已从官方前端还原匿名游客签名流程（`/cnnvdweb/tourist/sign`），公告列表与公告详情可用，见 `shared/cnnvd_signing.py` 和 `collectors/cnnvd_announcement/`。漏洞库旧列表接口已退役；新接口 `filterVul` 对匿名用户只返回带筛选条件的记录、详情接口返回 4030、XML 整包下载关闭，漏洞采集需要注册/授权渠道，暂不恢复。仍不能将业务错误码 200 HTTP 响应当成成功空数据。
 腾讯云对采集器返回 EO_Bot_Ssid 校验脚本，保持失败并等待官方接口/白名单；不执行校验脚本来绕过限制。其游标仅在入库确认后推进。
 政府采购返回 403，Seebug 上游返回 521；Chrome/THN 的现有网络出口不可达。需要来源授权/恢复或具备可达性的采集节点后再验收。
