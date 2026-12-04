@@ -22,6 +22,7 @@ page.
 from __future__ import annotations
 
 import logging
+import math
 import random
 import secrets
 import string
@@ -103,12 +104,25 @@ class CNNVDSigner:
         app_id: str = APP_ID,
         timeout: int = DEFAULT_TIMEOUT,
         max_sign_retries: int = 1,
+        min_request_interval: float = 0,
     ) -> None:
         self.session = session or requests.Session()
         self.base_url = base_url.rstrip("/")
         self.app_id = app_id
         self.timeout = timeout
         self.max_sign_retries = max_sign_retries
+        if not math.isfinite(min_request_interval) or min_request_interval < 0:
+            raise ValueError("min_request_interval must be finite and non-negative")
+        self.min_request_interval = min_request_interval
+        self._last_request_started: float | None = None
+
+    def _wait_for_request(self) -> None:
+        """Space signed operations; keep each signature and target adjacent."""
+        if self._last_request_started is not None:
+            remaining = self.min_request_interval - (time.monotonic() - self._last_request_started)
+            if remaining > 0:
+                time.sleep(remaining)
+        self._last_request_started = time.monotonic()
 
     def _signature_headers(
         self, method: str, path: str, params: dict[str, Any] | None
@@ -163,6 +177,7 @@ class CNNVDSigner:
         attempts = self.max_sign_retries + 1
         last_error: CNNVDAPIError | None = None
         for attempt in range(attempts):
+            self._wait_for_request()
             signature = self._signature_headers("POST", path, None)
             headers = {**request_headers, **signature}
             response = self.session.post(
