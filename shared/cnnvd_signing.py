@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import logging
 import random
+import secrets
 import string
 import time
 from typing import Any
@@ -33,6 +34,7 @@ BASE_URL = "https://www.cnnvd.org.cn"
 API_PREFIX = "/cnnvdweb"
 TOURIST_SIGN_PATH = f"{API_PREFIX}/tourist/sign"
 APP_ID = "6i8417579268034679HXvp0Kb6r1C2A9"
+PV_CODE_COOKIE = "pv_code"
 DEFAULT_TIMEOUT = 30
 
 logger = logging.getLogger(__name__)
@@ -53,6 +55,15 @@ def generate_nonce() -> str:
     """Return a 32-character nonce in the format the CNNVD SPA generates."""
     alphabet = string.ascii_letters + string.digits
     return "".join(random.choices(alphabet, k=32))
+
+
+def generate_pv_code() -> str:
+    """Return a 32-character hex visitor id for the ``pv_code`` cookie.
+
+    The list endpoints (``searchVul``) reject requests without this cookie.
+    The public site sets it on first visit; any 32-hex value is accepted.
+    """
+    return secrets.token_hex(16)
 
 
 def build_sign_string(
@@ -200,7 +211,9 @@ __all__ = [
     "BASE_URL",
     "CNNVDAPIError",
     "CNNVDSigner",
+    "PV_CODE_COOKIE",
     "TOURIST_SIGN_PATH",
     "build_sign_string",
     "generate_nonce",
+    "generate_pv_code",
 ]
