@@ -1,0 +1,28 @@
+{
+  "name": "JPCERT Alerts Collector",
+  "version": "1.0.0",
+  "slug": "jpcert_alerts",
+  "entrypoint": "collector:main",
+  "description": "Incremental collection from the official JPCERT/CC channel.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "JPCERT/CC",
+    "homepage": "https://www.jpcert.or.jp/english/",
+    "feed_url": "https://www.jpcert.or.jp/english/rss/jpcert-en.rdf"
+  },
+  "collection": {
+    "require_nonempty": true,
+    "detail_selector": "article",
+    "detail_interval_seconds": 1,
+    "detail_cache_seconds": 86400
+  },
+  "runtime": {},
+  "ui": {
+    "group_slug": "national_platforms",
+    "group_title": "国家级平台",
+    "group_order": 20,
+    "source_title": "JPCERT/CC 安全预警",
+    "source_order": 81
+  }
+}

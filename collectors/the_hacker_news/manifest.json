@@ -1,6 +1,6 @@
 {
   "name": "The Hacker News Collector",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "slug": "the_hacker_news",
   "entrypoint": "collector:main",
   "description": "Collects cybersecurity news from The Hacker News RSS feed.",

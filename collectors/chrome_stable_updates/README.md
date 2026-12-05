@@ -41,3 +41,7 @@ Recommended: every 4 hours.
 | `SECLENS_URL` | Yes | - | SecLens server URL |
 | `SECLENS_TOKEN` | Yes | - | API token for authentication |
 | `CHROME_LIST_URL` | No | blog label URL | Override the listing page URL |
+
+## Delivery reliability (1.1.0)
+
+An unrecognizable or empty listing is an error. The existing post ID/cursor format is retained for node migration. Cursor replacement is atomic and occurs only after accepted + duplicates confirms every submitted item. Normalization errors fail the batch instead of skipping entries and advancing past them.

@@ -41,3 +41,7 @@ Recommended: every 1 hour.
 | `SECLENS_URL` | Yes | - | SecLens server URL |
 | `SECLENS_TOKEN` | Yes | - | API token for authentication |
 | `THN_FEED_URL` | No | feedburner URL | Override the RSS feed URL |
+
+## Incremental delivery (1.1.0)
+
+New or changed feed entries use shared.delivery fingerprints in .state/the_hacker_news.json. Identical content is not resubmitted; complete ingest confirmation precedes checkpointing. HTML is converted to plain text, malformed/empty feeds fail visibly, and extra.content_scope identifies feed content versus feed summary.

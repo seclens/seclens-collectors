@@ -47,3 +47,7 @@ Recommended: every 4 hours.
 - Uses a local `.cursor` cache file to avoid re-processing already-seen episodes
 - Fetches track metadata via SoundCloud oEmbed API
 - Default limit: 20 tracks per run
+
+## Delivery reliability (1.1.0)
+
+collect() does not persist the track cache. Only full ingest acknowledgement permits mark_pushed() to atomically replace .cursor. An unavailable/empty listing, failed oEmbed request, missing description, or corrupt cache is a visible error. Uncached tracks are processed serially with a one-second pause. The existing cache format and external IDs are retained for migration.

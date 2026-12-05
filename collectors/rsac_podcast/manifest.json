@@ -1,6 +1,6 @@
 {
   "name": "RSA Conference Podcast Collector",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "slug": "rsac_podcast",
   "entrypoint": "collector:main",
   "description": "Collects RSA Conference podcast episodes from SoundCloud.",

@@ -1,0 +1,28 @@
+{
+  "name": "Debian Security Collector",
+  "version": "1.0.0",
+  "slug": "debian_security",
+  "entrypoint": "collector:main",
+  "description": "Incremental collection from the official Debian channel.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "Debian",
+    "homepage": "https://www.debian.org/security/",
+    "feed_url": "https://www.debian.org/security/dsa"
+  },
+  "collection": {
+    "require_nonempty": true,
+    "detail_selector": "pre",
+    "detail_interval_seconds": 1,
+    "detail_cache_seconds": 86400
+  },
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_updates",
+    "group_title": "厂商公告",
+    "group_order": 10,
+    "source_title": "Debian 安全公告",
+    "source_order": 80
+  }
+}

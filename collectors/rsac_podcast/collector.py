@@ -17,6 +17,7 @@ import logging
 import os
 import re
 import sys
+import time
 import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
@@ -125,20 +126,19 @@ class CacheManager:
                 with open(self.cache_file, encoding="utf-8") as f:
                     self.cache = json.load(f)
                 logger.info("Loaded %d items from cache", len(self.cache))
-            except Exception as e:
-                logger.warning("Failed to load cache: %s", e)
-                self.cache = {}
+                if not isinstance(self.cache, dict):
+                    raise ValueError("RSAC cache must be an object")
+            except (ValueError, OSError) as exc:
+                raise RuntimeError(f"Cannot load RSAC cache {self.cache_file}") from exc
 
     def save(self) -> None:
-        try:
-            if len(self.cache) > self.size_limit:
-                items = sorted(self.cache.items(), key=lambda x: x[1], reverse=True)
-                self.cache = dict(items[: self.size_limit])
-            with open(self.cache_file, "w", encoding="utf-8") as f:
-                json.dump(self.cache, f, indent=2)
-            logger.info("Saved %d items to cache", len(self.cache))
-        except Exception as e:
-            logger.warning("Failed to save cache: %s", e)
+        if len(self.cache) > self.size_limit:
+            items = sorted(self.cache.items(), key=lambda x: x[1], reverse=True)
+            self.cache = dict(items[: self.size_limit])
+        temp = self.cache_file.with_suffix('.tmp')
+        temp.write_text(json.dumps(self.cache, indent=2), encoding='utf-8')
+        temp.replace(self.cache_file)
+        logger.info("Saved %d items to cache", len(self.cache))
 
     def is_cached(self, external_id: str) -> bool:
         return external_id in self.cache
@@ -182,6 +182,8 @@ class RSACPodcastCollector:
                     track_links.append(full_url)
 
         logger.info("Found %d track links", len(track_links))
+        if not track_links:
+            raise RuntimeError("RSAC listing contains no parsable tracks")
         return track_links
 
     def fetch_oembed_data(self, track_url: str) -> dict | None:
@@ -233,6 +235,11 @@ class RSACPodcastCollector:
         """Convert raw data into a SecLens bulletin dict."""
         title = _clean_text(oembed_data.get("title")) or track_url
         description = _clean_text(oembed_data.get("description"))
+        if not description and metadata:
+            tags = metadata.get('meta') or {}
+            description = _clean_text(tags.get('og:description') or tags.get('description'))
+        if not description:
+            raise ValueError(f"RSAC track has no description: {track_url}")
         author_name = _clean_text(oembed_data.get("author_name"))
         html = oembed_data.get("html")
 
@@ -333,8 +340,7 @@ class RSACPodcastCollector:
             # Fetch data
             oembed_data = self.fetch_oembed_data(track_url)
             if not oembed_data:
-                logger.warning("Skipping track without oEmbed data: %s", track_url)
-                continue
+                raise RuntimeError(f"RSAC oEmbed data unavailable: {track_url}")
 
             metadata = self.fetch_track_metadata(track_url)
 
@@ -343,12 +349,7 @@ class RSACPodcastCollector:
             bulletins.append(bulletin)
             items_created += 1
 
-            # Add to cache
-            if slug:
-                self.cache.add(slug)
-
-        # Save cache
-        self.cache.save()
+            time.sleep(1)
 
         stats = {
             "items_processed": items_processed,
@@ -362,6 +363,14 @@ class RSACPodcastCollector:
         )
 
         return bulletins, stats
+
+    def mark_pushed(self, bulletins: list[dict]) -> None:
+        """Persist track cache only after every submitted item is confirmed."""
+        for bulletin in bulletins:
+            slug = _slug_from_url(bulletin['source']['origin_url'])
+            if slug:
+                self.cache.add(slug)
+        self.cache.save()
 
 
 # ---------------------------------------------------------------------------
@@ -386,6 +395,8 @@ def push_to_seclens(bulletins: list[dict]) -> dict:
     )
     resp.raise_for_status()
     result = resp.json()
+    if int(result.get('accepted', 0)) + int(result.get('duplicates', 0)) != len(bulletins):
+        raise RuntimeError("Incomplete ingest acknowledgement")
     logger.info(
         "Server response: accepted=%s, duplicates=%s",
         result.get("accepted"),
@@ -416,6 +427,7 @@ def main():
         return
 
     result = push_to_seclens(bulletins)
+    collector.mark_pushed(bulletins)
     logger.info(
         "Done: created=%d accepted=%s duplicates=%s skipped_cache=%d",
         stats["items_created"],

@@ -147,7 +147,10 @@ def load_cursor() -> str | None:
 
 
 def save_cursor(cursor: str) -> None:
-    _state_file_path().write_text(cursor.strip(), encoding="utf-8")
+    path = _state_file_path()
+    temp = path.with_suffix('.tmp')
+    temp.write_text(cursor.strip(), encoding="utf-8")
+    temp.replace(path)
 
 
 # ---------------------------------------------------------------------------
@@ -211,8 +214,7 @@ def fetch_listing(list_url: str = LIST_URL, limit: int | None = 10) -> list[dict
     soup = BeautifulSoup(response.text, "html.parser")
     container = soup.select_one("div.section#main div.widget.Blog")
     if not container:
-        logger.warning("Unable to locate Blog container on %s", list_url)
-        return []
+        raise RuntimeError(f"Unable to locate Chrome Blog container on {list_url}")
 
     items: list[dict] = []
     for post in container.find_all("div", class_=lambda value: value and "post" in value.split(), recursive=False):
@@ -223,6 +225,8 @@ def fetch_listing(list_url: str = LIST_URL, limit: int | None = 10) -> list[dict
         if limit and len(items) >= limit:
             break
     logger.info("Fetched %d posts", len(items))
+    if not items:
+        raise RuntimeError("Chrome listing contains no parsable posts")
     return items
 
 
@@ -312,6 +316,8 @@ def push_to_seclens(bulletins: list[dict]) -> dict:
     resp.raise_for_status()
     result = resp.json()
     logger.info("Server response: accepted=%s, duplicates=%s", result.get("accepted"), result.get("duplicates"))
+    if int(result.get('accepted', 0)) + int(result.get('duplicates', 0)) != len(bulletins):
+        raise RuntimeError("Incomplete ingest acknowledgement")
     return result
 
 
@@ -345,12 +351,7 @@ def main():
             len(entries),
         )
 
-    bulletins = []
-    for entry in entries:
-        try:
-            bulletins.append(normalize(entry))
-        except Exception as exc:
-            logger.exception("Failed to normalise Chrome Stable entry: %s", entry, exc_info=exc)
+    bulletins = [normalize(entry) for entry in entries]
 
     if not bulletins:
         logger.info("No items to push")

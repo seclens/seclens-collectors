@@ -24,6 +24,10 @@ runner 状态增加 last_success_at、consecutive_failures 和 duration_seconds�
 
 ## 新来源
 
+JP02 的首批轻量节点配置、业务服务保留边界及迁移步骤见 `docs/jp02-deployment.md`。
+新增 JVN、JPCERT/CC、Debian、CERT-EU、CISA 综合公告；完整正文与 RSS 摘要通过
+`extra.content_scope` 区分，详情错误不会伪装成成功空更新。
+
 - Cisco PSIRT：官方 RSS，无需 API 凭据。https://sec.cloudapps.cisco.com/security/center/rss.x?i=44
 - Fortinet PSIRT：https://community.fortinet.com/fortigate-3/technical-tip-fortinet-product-vulnerabilities-news-feeds-143896
 - Palo Alto Networks：https://security.paloaltonetworks.com/

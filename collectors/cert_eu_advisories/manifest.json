@@ -1,0 +1,25 @@
+{
+  "name": "CERT-EU Advisory Collector",
+  "version": "1.0.0",
+  "slug": "cert_eu_advisories",
+  "entrypoint": "collector:main",
+  "description": "Incremental collection from the official CERT-EU channel.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "CERT-EU",
+    "homepage": "https://cert.europa.eu/publications/security-advisories/",
+    "feed_url": "https://cert.europa.eu/publications/security-advisories-rss"
+  },
+  "collection": {
+    "require_nonempty": true
+  },
+  "runtime": {},
+  "ui": {
+    "group_slug": "national_platforms",
+    "group_title": "国家级平台",
+    "group_order": 20,
+    "source_title": "CERT-EU 安全公告",
+    "source_order": 82
+  }
+}

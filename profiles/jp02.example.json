@@ -1,0 +1,21 @@
+{
+  "run_mode": "enabled_only",
+  "enabled": [
+    "chrome_stable_updates",
+    "the_hacker_news",
+    "rsac_podcast",
+    "jvn_vulnerability",
+    "jpcert_alerts",
+    "debian_security",
+    "cert_eu_advisories",
+    "cisa_advisories"
+  ],
+  "disabled": [],
+  "concurrency": 1,
+  "timeout_seconds": 300,
+  "continue_on_error": true,
+  "emit_empty_heartbeat": true,
+  "state_file": ".state/scheduler_state.json",
+  "default_interval_minutes": 60,
+  "min_interval_minutes": 60
+}

@@ -21,11 +21,14 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 import requests
+from bs4 import BeautifulSoup
 
 try:
+    from shared.delivery import push_incremental
     from shared.manifest import load_manifest_for_slug
 except ModuleNotFoundError:
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
+    from shared.delivery import push_incremental
     from shared.manifest import load_manifest_for_slug
 
 # ---------------------------------------------------------------------------
@@ -74,6 +77,8 @@ def fetch_feed(feed_url: str = FEED_URL) -> list[ET.Element]:
     root = ET.fromstring(resp.content)
     channel = root.find("channel")
     items = channel.findall("item") if channel is not None else root.findall(".//item")
+    if root.tag.rsplit('}', 1)[-1] != 'rss' or not items:
+        raise RuntimeError("THN returned an invalid or empty RSS feed")
     logger.info("Fetched %d items", len(items))
     return items
 
@@ -130,7 +135,10 @@ def normalize(item: ET.Element) -> dict:
 
     external_id = guid or link
     published_at = _parse_pub_date(pub_date_raw)
-    body_text = content_encoded or description
+    body_text = BeautifulSoup(content_encoded or description or '', 'html.parser').get_text(' ', strip=True)
+    if not title or not external_id or not link or not body_text:
+        raise ValueError("THN entry is missing required content or identity")
+    description = BeautifulSoup(description or '', 'html.parser').get_text(' ', strip=True)
 
     return {
         "source": {
@@ -149,11 +157,12 @@ def normalize(item: ET.Element) -> dict:
             "language": "en",
         },
         "fetched_at": datetime.now(UTC).isoformat(),
-        "labels": [f"category:{c.lower()}" for c in categories],
+        "labels": [f"category:{c.lower()}"[:100] for c in categories],
         "topics": ["security-news"],
         "extra": {
             "categories": categories,
             "guid": guid,
+            "content_scope": "feed_content" if content_encoded else "feed_summary",
         },
     }
 
@@ -164,22 +173,8 @@ def normalize(item: ET.Element) -> dict:
 
 
 def push_to_seclens(bulletins: list[dict]) -> dict:
-    """Submit bulletins to the SecLens Ingest API."""
-    endpoint = f"{SECLENS_URL}/v1/ingest/bulletins"
-    logger.info("Pushing %d bulletins to %s", len(bulletins), endpoint)
-
-    resp = requests.post(
-        endpoint,
-        json=bulletins,
-        headers={
-            "Authorization": f"Bearer {SECLENS_TOKEN}",
-            "Content-Type": "application/json",
-            "User-Agent": USER_AGENT,
-        },
-        timeout=REQUEST_TIMEOUT,
-    )
-    resp.raise_for_status()
-    result = resp.json()
+    """Deliver only new or changed records; checkpoint confirmed batches."""
+    result = push_incremental(SOURCE_SLUG, bulletins)
     logger.info("Server response: accepted=%s, duplicates=%s", result.get("accepted"), result.get("duplicates"))
     return result
 

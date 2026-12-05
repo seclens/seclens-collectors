@@ -1,0 +1,3 @@
+# Runtime uses SECLENS_URL and SECLENS_TOKEN environment variables.
+# Optional JPCERT_ALERTS_FEED_URL overrides the official feed.
+# Recommended interval: 60 minutes.

@@ -1,0 +1,25 @@
+{
+  "name": "CISA Advisory Collector",
+  "version": "1.0.0",
+  "slug": "cisa_advisories",
+  "entrypoint": "collector:main",
+  "description": "Incremental collection from the official CISA channel.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "CISA",
+    "homepage": "https://www.cisa.gov/news-events/cybersecurity-advisories",
+    "feed_url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+  },
+  "collection": {
+    "require_nonempty": true
+  },
+  "runtime": {},
+  "ui": {
+    "group_slug": "national_platforms",
+    "group_title": "国家级平台",
+    "group_order": 20,
+    "source_title": "CISA 安全公告",
+    "source_order": 83
+  }
+}
