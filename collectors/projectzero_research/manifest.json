@@ -1,7 +1,7 @@
 {
   "name": "Google Project Zero 原始漏洞研究",
   "slug": "projectzero_research",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "entrypoint": "collector:main",
   "description": "Original publisher channel with explicit provenance and content scope.",
   "schedule": "21600",

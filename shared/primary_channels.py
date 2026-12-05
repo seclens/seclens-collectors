@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import logging
 import math
 import re
@@ -92,6 +93,46 @@ def feed_records(body, feed_url, cfg):
     return entries
 
 
+def resolve_identities(entries, state):
+    """Keep article identity stable even when a publisher reuses an Atom ID.
+
+    Prefer the article whose canonical URL matches the original ID, retaining
+    the identity already ingested by earlier versions. Other articles receive
+    their own URL identity. Remember assignments if either leaves the feed.
+    This registry is identity metadata, not a delivered-record checkpoint.
+    """
+    assignments = state.setdefault("identities", {})
+    owners = {identifier: url for url, identifier in assignments.items()}
+    if len(owners) != len(assignments):
+        raise ValueError("Corrupt primary article identity registry")
+    groups = {}
+    urls = set()
+    for entry in entries:
+        if entry["url"] in urls:
+            raise ValueError("Primary feed repeats an article URL")
+        urls.add(entry["url"])
+        groups.setdefault(entry["id"], []).append(entry)
+    for original, group in groups.items():
+        ordered = sorted(
+            group, key=lambda e: (e["url"].removesuffix(".html") != original, e["url"])
+        )
+        for entry in ordered:
+            url = entry["url"]
+            assigned = assignments.get(url, original)
+            if assigned in owners and owners[assigned] != url:
+                assigned = (
+                    url if len(url) <= 512 else hashlib.sha256(url.encode()).hexdigest()
+                )
+            if assigned in owners and owners[assigned] != url:
+                raise ValueError("Primary article identity collision")
+            assignments[url] = assigned
+            owners[assigned] = url
+            entry["id"] = assigned
+    if len(assignments) > 10000:
+        raise ValueError("Primary identity registry exceeds 10000 articles")
+    return entries
+
+
 def run_feed(slug):
     logging.basicConfig(level=logging.INFO)
     manifest, _, _ = load_manifest_for_slug(slug)
@@ -115,6 +156,7 @@ def run_feed(slug):
             if not re.search(cfg["exclude_pattern"], e["title"], re.I)
         ]
     state = load_state(slug)
+    resolve_identities(entries, state)
     client = PublicClient(state)
     items = []
     for entry in entries[: cfg.get("max_candidates", cfg["max_entries"])]:

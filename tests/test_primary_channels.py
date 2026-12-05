@@ -11,6 +11,34 @@ from shared import delivery, primary_channels as primary
 CFG = {"allowed_hosts": ["publisher.test"], "path_pattern": r"^/research/"}
 
 
+def test_reused_atom_id_never_overwrites_another_article_and_survives_feed_rotation():
+    import copy
+
+    original = "https://publisher.test/research/second"
+    rows = [
+        {"id": original, "url": "https://publisher.test/research/first.html"},
+        {"id": original, "url": original + ".html"},
+    ]
+    state = {}
+    fixed = primary.resolve_identities(copy.deepcopy(rows), state)
+    assert fixed[1]["id"] == original
+    assert fixed[0]["id"] == rows[0]["url"]
+    assert len({e["id"] for e in fixed}) == 2
+    assert (
+        primary.resolve_identities(copy.deepcopy(rows[:1]), state)[0]["id"]
+        == fixed[0]["id"]
+    )
+    assert primary.resolve_identities(copy.deepcopy(rows), state) == fixed
+    # A legitimate different Atom ID and canonical URL remains unchanged.
+    other = [
+        {
+            "id": "stable-publisher-id",
+            "url": "https://publisher.test/research/other.html",
+        }
+    ]
+    assert primary.resolve_identities(other, state)[0]["id"] == "stable-publisher-id"
+
+
 def test_visible_publication_date_precedes_cms_republication_timestamp():
     soup = BeautifulSoup(
         '<meta name="PubDate" content="2026-09-17"><publishtime>2026-09-15</publishtime>',
