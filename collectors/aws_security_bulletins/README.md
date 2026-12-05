@@ -41,3 +41,5 @@ Recommended: every 1 hour.
 | `SECLENS_URL` | Yes | - | SecLens server URL |
 | `SECLENS_TOKEN` | Yes | - | API token for authentication |
 | `AWS_FEED_URL` | No | AWS RSS URL | Override the RSS feed URL |
+
+`AWS_SECURITY_BULLETINS_STATE_FILE` optionally relocates the cursor. Relative values are resolved from the collector repository root, independently of the process working directory. The legacy collector-local `.cursor` remains the default. Cursor writes are atomic and require a complete ingest acknowledgement. JP02 uses `.state/aws_security_bulletins.cursor` within the existing systemd writable state directory.

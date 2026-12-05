@@ -47,7 +47,10 @@ def fetch_items() -> list[dict]:
     )
     resp.raise_for_status()
     data = resp.json().get("data", {})
-    return data.get("list", []) or []
+    rows = data.get("list") if isinstance(data, dict) else None
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("Chaitin API returned no valid vulnerability list")
+    return rows
 
 
 def normalize(item: dict) -> dict:
@@ -117,19 +120,9 @@ def normalize(item: dict) -> dict:
 
 
 def push(bulletins: list[dict]) -> dict:
-    endpoint = f"{SECLENS_URL}/v1/ingest/bulletins"
-    resp = requests.post(
-        endpoint,
-        json=bulletins,
-        timeout=REQUEST_TIMEOUT,
-        headers={
-            "Authorization": f"Bearer {SECLENS_TOKEN}",
-            "Content-Type": "application/json",
-            "User-Agent": USER_AGENT,
-        },
-    )
-    resp.raise_for_status()
-    return resp.json()
+    from shared.delivery import push_incremental
+
+    return push_incremental(SOURCE_SLUG, bulletins)
 
 
 def main() -> None:

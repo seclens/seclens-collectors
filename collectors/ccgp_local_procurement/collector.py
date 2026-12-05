@@ -152,6 +152,10 @@ def _request_with_retry(
                 raise http_error
             last_exc = http_error
         except requests.RequestException as exc:
+            response = getattr(exc, "response", None)
+            status = response.status_code if response is not None else 0
+            if status and status not in {429, 500, 502, 503, 504}:
+                raise
             last_exc = exc
             if attempt == max_attempts:
                 break

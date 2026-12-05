@@ -60,7 +60,9 @@
     "enisa_publications",
     "tc260_notices",
     "first_epss",
-    "qax_xlab_research"
+    "qax_xlab_research",
+    "aws_security_bulletins",
+    "fortinet_psirt"
   ],
   "disabled": [],
   "concurrency": 1,
@@ -69,5 +71,13 @@
   "emit_empty_heartbeat": true,
   "state_file": ".state/scheduler_state.json",
   "default_interval_minutes": 60,
-  "min_interval_minutes": 60
+  "min_interval_minutes": 60,
+  "env": {
+    "AWS_SECURITY_BULLETINS_STATE_FILE": ".state/aws_security_bulletins.cursor"
+  },
+  "failure_backoff": {
+    "enabled": true,
+    "after_failures": 3,
+    "max_minutes": 360
+  }
 }

@@ -12,5 +12,10 @@
   "state_file": ".state/scheduler_state.json",
   "default_interval_minutes": 60,
   "min_interval_minutes": 30,
-  "schedule_overrides": {}
+  "schedule_overrides": {},
+  "failure_backoff": {
+    "enabled": false,
+    "after_failures": 3,
+    "max_minutes": 360
+  }
 }

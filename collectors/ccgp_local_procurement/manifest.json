@@ -1,6 +1,6 @@
 {
   "name": "CCGP Local Procurement Collector",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "slug": "ccgp_local_procurement",
   "entrypoint": "collector:main",
   "description": "Collects security-related local procurement announcements from CCGP.",

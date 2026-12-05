@@ -182,6 +182,9 @@ def _first_meaningful_paragraph(paragraphs: Iterable[str]) -> str | None:
 
 
 def _state_file_path() -> Path:
+    if override := os.environ.get("AWS_SECURITY_BULLETINS_STATE_FILE"):
+        path = Path(override)
+        return path if path.is_absolute() else Path(__file__).resolve().parents[2] / path
     return Path(__file__).resolve().parent / STATE_FILE_NAME
 
 
@@ -194,7 +197,11 @@ def load_cursor() -> str | None:
 
 
 def save_cursor(cursor: str) -> None:
-    _state_file_path().write_text(cursor.strip(), encoding="utf-8")
+    path = _state_file_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_suffix(".tmp")
+    temp.write_text(cursor.strip(), encoding="utf-8")
+    temp.replace(path)
 
 
 # ---------------------------------------------------------------------------
@@ -348,6 +355,8 @@ def push_to_seclens(bulletins: list[dict]) -> dict:
     )
     resp.raise_for_status()
     result = resp.json()
+    if int(result["accepted"]) + int(result["duplicates"]) != len(bulletins):
+        raise RuntimeError("Incomplete AWS ingest acknowledgement; cursor retained")
     logger.info(
         "Server response: accepted=%s, duplicates=%s",
         result.get("accepted"),
@@ -371,8 +380,7 @@ def main():
 
     entries = fetch_feed()
     if not entries:
-        logger.info("No feed items fetched")
-        return
+        raise RuntimeError("AWS feed unexpectedly contains no items")
 
     newest_cursor = str(
         entries[0].get("guid")

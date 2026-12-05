@@ -1,6 +1,6 @@
 {
   "name": "Fortinet PSIRT Collector",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "slug": "fortinet_psirt",
   "entrypoint": "collector:main",
   "description": "Incremental ingestion from the official Fortinet PSIRT source.",
@@ -18,5 +18,9 @@
     "group_order": 10,
     "source_title": "Fortinet PSIRT",
     "source_order": 71
+  },
+  "collection": {
+    "require_nonempty": true,
+    "max_entries": 50
   }
 }

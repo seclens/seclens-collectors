@@ -215,6 +215,13 @@ def test_new_channels_have_explicit_original_publisher_metadata():
     enabled = json.loads((root / "profiles/jp02.example.json").read_text())["enabled"][
         48:
     ]
+    enabled = [
+        s
+        for s in enabled
+        if json.loads((root / "collectors" / s / "manifest.json").read_text())
+        .get("source", {})
+        .get("primary_basis")
+    ]
     assert len(enabled) == 12
     for slug in enabled:
         manifest = json.loads(

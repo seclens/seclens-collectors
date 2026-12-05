@@ -158,7 +158,7 @@ def test_freebuf_challenge_is_failure(monkeypatch):
 def test_official_feed_end_to_end_ingestion(runtime, monkeypatch, slug):
     from shared import feed_collector
 
-    body = "<rss><channel><item><guid>one</guid><title>Advisory</title><link>https://example.test/one</link></item></channel></rss>"
+    body = "<rss><channel><item><guid>one</guid><title>Advisory</title><link>https://example.test/one</link><description>Official impact and mitigation summary.</description></item></channel></rss>"
     response = SimpleNamespace(
         status_code=200,
         content=body.encode(),
@@ -171,6 +171,12 @@ def test_official_feed_end_to_end_ingestion(runtime, monkeypatch, slug):
     monkeypatch.setattr(delivery.requests, "post", session.post)
     feed_collector.run_feed(slug)
     assert session.calls[0][0]["source"]["source_slug"] == slug
+    if slug == "fortinet_psirt":
+        assert (
+            session.calls[0][0]["content"]["body_text"]
+            == "Official impact and mitigation summary."
+        )
+        assert session.calls[0][0]["extra"]["content_scope"] == "feed_summary"
     assert delivery.load_state(slug)["etag"] == "v1"
     feed_collector.run_feed(slug)
     assert len(session.calls) == 1

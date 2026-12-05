@@ -213,6 +213,21 @@ def _compute_next_due(anchor: datetime, interval_minutes: int, reference: dateti
     return candidate
 
 
+def _failure_backoff_minutes(slug: str, profile: dict, interval: int, failures: int) -> int:
+    """Opt-in, bounded retry delay; successful sources keep their anchor schedule."""
+    policy = profile.get("failure_backoff", {})
+    if not policy or not policy.get("enabled", False):
+        return 0
+    threshold = int(policy.get("after_failures", 3))
+    override = profile.get("schedule_overrides", {}).get(slug, {})
+    ceiling = int(override.get("failure_backoff_max_minutes", policy.get("max_minutes", 360)))
+    if threshold < 1 or ceiling < 1:
+        raise ValueError("Failure backoff threshold and ceiling must be positive")
+    if failures < threshold:
+        return 0
+    return min(max(interval, ceiling), interval * 2 ** min(failures - threshold + 1, 16))
+
+
 def _load_state(state_path: Path) -> dict[str, Any]:
     if not state_path.exists():
         return {}
@@ -583,14 +598,18 @@ def _main(args) -> int:
                 inclusive=False,
             )
             previous = state.get(result.slug, {})
+            consecutive = 0 if result.returncode == 0 else previous.get("consecutive_failures", 0) + 1
+            retry_delay = _failure_backoff_minutes(result.slug, profile, schedule.interval_minutes, consecutive)
+            if retry_delay:
+                next_due = result.finished_at + timedelta(minutes=retry_delay)
+                print(f"[BACKOFF] {result.slug}: failures={consecutive}, retry in {retry_delay} minutes")
             state[result.slug] = {
                 "last_success_at": (
                     _to_utc_iso(result.finished_at) if result.returncode == 0
                     else previous.get("last_success_at")
                 ),
-                "consecutive_failures": (
-                    0 if result.returncode == 0 else previous.get("consecutive_failures", 0) + 1
-                ),
+                "consecutive_failures": consecutive,
+                "retry_backoff_minutes": retry_delay,
                 "duration_seconds": round(result.duration_seconds, 2),
                 "last_heartbeat_ok": heartbeat_ok,
                 "interval_minutes": schedule.interval_minutes,

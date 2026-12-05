@@ -12,3 +12,5 @@ Collects latest vulnerabilities from Chaitin Stack API and sends them to SecLens
 pip install -r collectors/chaitin_vuldb/requirements.txt
 python collectors/chaitin_vuldb/collector.py
 ```
+
+Runtime optimization: `.state/chaitin_vuldb.json` retains confirmed fingerprints. Unchanged records are not resubmitted; complete accepted+duplicates acknowledgements are required. Empty or malformed API vulnerability lists fail visibly.

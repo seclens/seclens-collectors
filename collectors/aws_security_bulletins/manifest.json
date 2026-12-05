@@ -1,6 +1,6 @@
 {
   "name": "AWS Security Bulletins Collector",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "slug": "aws_security_bulletins",
   "entrypoint": "collector:main",
   "description": "Collects official AWS security bulletins from RSS feed.",

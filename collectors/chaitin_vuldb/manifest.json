@@ -1,6 +1,6 @@
 {
   "name": "Chaitin VulDB Collector",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "slug": "chaitin_vuldb",
   "entrypoint": "collector:main",
   "description": "Collects vulnerability entries from Chaitin Stack VulDB API.",
