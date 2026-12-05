@@ -1,0 +1,37 @@
+{
+  "name": "FBI IC3 网络犯罪预警",
+  "slug": "fbi_ic3_alerts",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Original publisher channel with explicit provenance and content scope.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "FBI Internet Crime Complaint Center",
+    "homepage": "https://www.ic3.gov/PSA",
+    "feed_url": "https://www.ic3.gov/PSA/RSS",
+    "primary_basis": "issuing investigative agency; own public service announcements"
+  },
+  "collection": {
+    "allowed_hosts": [
+      "www.ic3.gov"
+    ],
+    "path_pattern": "^/PSA/20\\d{2}/PSA",
+    "content_scope": "agency_public_alert",
+    "max_entries": 10,
+    "detail_selector": "main",
+    "match_pattern": "cyber|fraud|phish|ransom|vulnerab|scam|account|data|malicious|cryptocurr|token|botnet|DDoS|IT Worker"
+  },
+  "topics": [
+    "cybercrime-alert",
+    "government-guidance"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "FBI IC3 网络犯罪预警",
+    "source_order": 7
+  }
+}

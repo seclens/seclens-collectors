@@ -1,0 +1,31 @@
+{
+  "name": "FIRST EPSS 漏洞利用概率",
+  "slug": "first_epss",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Daily first-party risk-model measurements; bounded top 100 CVEs.",
+  "schedule": "86400",
+  "language": "en",
+  "source": {
+    "publisher": "FIRST EPSS Special Interest Group",
+    "homepage": "https://www.first.org/epss/",
+    "api_url": "https://api.first.org/data/v1/epss?order=!epss&limit=100",
+    "primary_basis": "model maintainer publishing its own daily probability estimates"
+  },
+  "collection": {
+    "max_entries": 100,
+    "content_scope": "risk_model_measurement"
+  },
+  "topics": [
+    "risk-scoring",
+    "vulnerability-prioritization"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "FIRST EPSS 漏洞利用概率",
+    "source_order": 30
+  }
+}

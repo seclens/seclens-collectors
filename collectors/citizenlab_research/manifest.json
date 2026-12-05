@@ -1,0 +1,42 @@
+{
+  "name": "Citizen Lab 原始研究",
+  "slug": "citizenlab_research",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Original publisher channel with explicit provenance and content scope.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "The Citizen Lab, University of Toronto",
+    "homepage": "https://citizenlab.ca/research/",
+    "primary_basis": "research institution publishing its own research",
+    "index_url": "https://citizenlab.ca/research/"
+  },
+  "collection": {
+    "allowed_hosts": [
+      "citizenlab.ca"
+    ],
+    "path_pattern": "^/research/",
+    "content_scope": "publisher_research_page",
+    "max_entries": 10,
+    "detail_selector": ".entry-content",
+    "date_selector": ".post-single__meta-date-published, .research-single__meta-date-published",
+    "date_pattern": "Date Published\\s+(.+)",
+    "date_format": "%B %d, %Y",
+    "link_selector": ".content-card__header a[href*=\"/research/\"]",
+    "title_selector": "h1",
+    "use_index_title": true
+  },
+  "topics": [
+    "security-research",
+    "digital-surveillance"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "Citizen Lab 原始研究",
+    "source_order": 1
+  }
+}

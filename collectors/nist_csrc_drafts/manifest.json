@@ -1,0 +1,36 @@
+{
+  "name": "NIST 网络安全与隐私标准征求意见",
+  "slug": "nist_csrc_drafts",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Original publisher channel with explicit provenance and content scope.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "NIST Computer Security Resource Center",
+    "homepage": "https://csrc.nist.gov/publications/drafts-open-for-comment",
+    "feed_url": "https://csrc.nist.gov/CSRC/media/feeds/pubs/drafts-open-for-comment.xml",
+    "primary_basis": "standards issuer publishing its own draft comment notices"
+  },
+  "collection": {
+    "allowed_hosts": [
+      "csrc.nist.gov"
+    ],
+    "path_pattern": "^/pubs/",
+    "content_scope": "draft_notice_feed_abstract",
+    "max_entries": 20,
+    "prefer_summary": true
+  },
+  "topics": [
+    "security-standard",
+    "public-consultation"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "NIST 网络安全与隐私标准征求意见",
+    "source_order": 5
+  }
+}

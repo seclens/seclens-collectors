@@ -1,0 +1,40 @@
+{
+  "name": "ENISA 原始报告与技术指南",
+  "slug": "enisa_publications",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Issuer publication page and public document links; no secondary news aggregation.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "European Union Agency for Cybersecurity",
+    "homepage": "https://www.enisa.europa.eu/publications",
+    "index_url": "https://www.enisa.europa.eu/publications",
+    "primary_basis": "issuing or coauthoring institution publishing its own reports, standards and consultation notices"
+  },
+  "collection": {
+    "allowed_hosts": [
+      "www.enisa.europa.eu"
+    ],
+    "path_pattern": "^/publications/[^/?]+$",
+    "link_selector": ".view-content h3 a[href^=\"/publications/\"]",
+    "detail_selector": "article.publication-content-wrapper",
+    "title_selector": "h1",
+    "date_selector": ".publish-date .date",
+    "max_entries": 12,
+    "content_scope": "publisher_report_abstract",
+    "date_format": "%d %b %Y"
+  },
+  "topics": [
+    "security-research",
+    "government-guidance"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "ENISA 原始报告与技术指南",
+    "source_order": 20
+  }
+}

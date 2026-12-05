@@ -1,0 +1,35 @@
+{
+  "name": "英国 NCSC 原始报告",
+  "slug": "ncsc_reports",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Original publisher channel with explicit provenance and content scope.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "UK National Cyber Security Centre",
+    "homepage": "https://www.ncsc.gov.uk/section/keep-up-to-date/reports",
+    "feed_url": "https://www.ncsc.gov.uk/api/1/services/v1/report-rss-feed.xml",
+    "primary_basis": "issuing agency of the report or joint report"
+  },
+  "collection": {
+    "allowed_hosts": [
+      "www.ncsc.gov.uk"
+    ],
+    "path_pattern": "^/report/",
+    "content_scope": "issuer_report_feed_abstract",
+    "max_entries": 20
+  },
+  "topics": [
+    "security-research",
+    "government-guidance"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "英国 NCSC 原始报告",
+    "source_order": 4
+  }
+}

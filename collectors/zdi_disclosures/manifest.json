@@ -1,0 +1,36 @@
+{
+  "name": "ZDI 协调漏洞披露",
+  "slug": "zdi_disclosures",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Original publisher channel with explicit provenance and content scope.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Zero Day Initiative",
+    "homepage": "https://www.zerodayinitiative.com/advisories/published/",
+    "feed_url": "https://www.zerodayinitiative.com/rss/published/",
+    "primary_basis": "original vulnerability disclosure coordinator; researcher credit and disclosure timeline"
+  },
+  "collection": {
+    "allowed_hosts": [
+      "www.zerodayinitiative.com"
+    ],
+    "path_pattern": "^/advisories/ZDI-\\d{2}-\\d+/",
+    "content_scope": "coordinated_disclosure",
+    "max_entries": 20,
+    "detail_selector": "main"
+  },
+  "topics": [
+    "coordinated-disclosure",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "ZDI 协调漏洞披露",
+    "source_order": 3
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Google Project Zero 原始漏洞研究",
+  "slug": "projectzero_research",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Original publisher channel with explicit provenance and content scope.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Google Project Zero",
+    "homepage": "https://projectzero.google/",
+    "feed_url": "https://projectzero.google/feed.xml",
+    "primary_basis": "research authors and original disclosure-policy publisher"
+  },
+  "collection": {
+    "allowed_hosts": [
+      "projectzero.google"
+    ],
+    "path_pattern": "^/20\\d{2}/",
+    "content_scope": "original_research_feed_content",
+    "max_entries": 10
+  },
+  "topics": [
+    "security-research",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "Google Project Zero 原始漏洞研究",
+    "source_order": 2
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Amnesty Security Lab 原始研究与声明",
+  "slug": "amnesty_securitylab",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Original publisher channel with explicit provenance and content scope.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "Amnesty International Security Lab",
+    "homepage": "https://securitylab.amnesty.org/",
+    "feed_url": "https://securitylab.amnesty.org/feed/",
+    "primary_basis": "authoring security lab; own investigations, tools and joint statements"
+  },
+  "collection": {
+    "allowed_hosts": [
+      "securitylab.amnesty.org"
+    ],
+    "path_pattern": "^/latest/20\\d{2}/",
+    "content_scope": "publisher_feed_summary",
+    "max_entries": 12,
+    "required_author": "Amnesty International Security Lab"
+  },
+  "topics": [
+    "security-research",
+    "digital-surveillance"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "Amnesty Security Lab 原始研究与声明",
+    "source_order": 6
+  }
+}

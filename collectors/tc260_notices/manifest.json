@@ -1,0 +1,40 @@
+{
+  "name": "全国网安标委标准发布与计划",
+  "slug": "tc260_notices",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Original standard releases and planning notices; excludes consultation notices covered by existing tc260_consultations.",
+  "schedule": "43200",
+  "language": "zh",
+  "source": {
+    "publisher": "全国网络安全标准化技术委员会秘书处",
+    "homepage": "https://www.tc260.org.cn/tc260/tzgg/list.shtml",
+    "index_url": "https://www.tc260.org.cn/tc260/tzgg/list.shtml",
+    "primary_basis": "issuing or coauthoring institution publishing its own reports, standards and consultation notices"
+  },
+  "collection": {
+    "allowed_hosts": [
+      "www.tc260.org.cn"
+    ],
+    "path_pattern": "^/tc260/tzgg/20\\d{4}/[a-z0-9]+\\.shtml$",
+    "link_selector": ".item a[href*=\"/tc260/tzgg/20\"]",
+    "detail_selector": ".content2025",
+    "title_selector": "h1",
+    "max_entries": 10,
+    "match_pattern": "关于发布|关于下达|标准提案|需求建议",
+    "content_scope": "issuer_standard_notice",
+    "date_selector": "publishtime"
+  },
+  "topics": [
+    "security-standard",
+    "standards-development"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "全国网安标委标准发布与计划",
+    "source_order": 21
+  }
+}

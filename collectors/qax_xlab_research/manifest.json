@@ -1,0 +1,37 @@
+{
+  "name": "奇安信 XLab 原始威胁研究（中文）",
+  "slug": "qax_xlab_research",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Original publisher channel with explicit provenance and content scope.",
+  "schedule": "43200",
+  "language": "zh",
+  "source": {
+    "publisher": "奇安信 XLab",
+    "homepage": "https://blog.xlab.qianxin.com/about/",
+    "feed_url": "https://blog.xlab.qianxin.com/rss/",
+    "primary_basis": "research authors publishing their own botnet tracking, honeypot observations and malware analysis"
+  },
+  "collection": {
+    "allowed_hosts": [
+      "blog.xlab.qianxin.com"
+    ],
+    "path_pattern": "^/[^/]+/$",
+    "content_scope": "original_research_feed_content",
+    "max_entries": 10,
+    "match_pattern": "[一-鿿]",
+    "exclude_pattern": "周报|月报|新闻汇总|转载|快讯"
+  },
+  "topics": [
+    "security-research",
+    "malware-analysis"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "奇安信 XLab 原始威胁研究（中文）",
+    "source_order": 31
+  }
+}
