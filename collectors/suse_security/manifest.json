@@ -1,0 +1,36 @@
+{
+  "name": "SUSE 安全更新公告",
+  "slug": "suse_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "SUSE",
+    "homepage": "https://www.suse.com/support/update/",
+    "primary_basis": "product maintainer or original publishing organization",
+    "index_url": "https://www.suse.com/support/update/",
+    "data_url": "https://www.suse.com/support/ajax/"
+  },
+  "collection": {
+    "adapter": "suse",
+    "allowed_hosts": [
+      "www.suse.com"
+    ],
+    "max_entries": 15,
+    "content_scope": "official_security_update_metadata"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "SUSE 安全更新公告",
+    "source_order": 325
+  }
+}

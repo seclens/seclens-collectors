@@ -1,0 +1,41 @@
+{
+  "name": "统信 UOS 安全公告",
+  "slug": "uniontech_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "3600",
+  "language": "zh",
+  "source": {
+    "publisher": "UnionTech USRC",
+    "homepage": "https://src.uniontech.com/",
+    "primary_basis": "product maintainer or original publishing organization",
+    "index_url": "https://src.uniontech.com/",
+    "data_url": "https://src.uniontech.com/uthome/security_advisory_list"
+  },
+  "collection": {
+    "adapter": "uniontech",
+    "allowed_hosts": [
+      "src.uniontech.com"
+    ],
+    "max_entries": 15,
+    "content_scope": "official_security_advisory_index_metadata",
+    "method": "POST",
+    "request_json": {
+      "offset": 0,
+      "limit": 15
+    }
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "统信 UOS 安全公告",
+    "source_order": 328
+  }
+}

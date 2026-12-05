@@ -1,0 +1,35 @@
+{
+  "name": "HPE 产品安全通告",
+  "slug": "hpe_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "Hewlett Packard Enterprise",
+    "homepage": "https://support.hpe.com/hpesc/public/api/document/sec_bull_rss_feed",
+    "primary_basis": "product maintainer or original publishing organization",
+    "feed_url": "https://support.hpe.com/hpesc/public/api/document/sec_bull_rss_feed"
+  },
+  "collection": {
+    "adapter": "feed",
+    "allowed_hosts": [
+      "support.hpe.com"
+    ],
+    "max_entries": 15,
+    "content_scope": "official_advisory_feed_summary"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "HPE 产品安全通告",
+    "source_order": 304
+  }
+}

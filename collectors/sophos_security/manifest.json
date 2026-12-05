@@ -1,0 +1,35 @@
+{
+  "name": "Sophos 产品安全公告",
+  "slug": "sophos_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "Sophos",
+    "homepage": "https://www.sophos.com/en-us/security-advisories/feed",
+    "primary_basis": "product maintainer or original publishing organization",
+    "feed_url": "https://www.sophos.com/en-us/security-advisories/feed"
+  },
+  "collection": {
+    "adapter": "feed",
+    "allowed_hosts": [
+      "www.sophos.com"
+    ],
+    "max_entries": 15,
+    "content_scope": "official_advisory_feed_summary"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Sophos 产品安全公告",
+    "source_order": 303
+  }
+}

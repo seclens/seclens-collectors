@@ -1,0 +1,36 @@
+{
+  "name": "Kubernetes 官方 CVE 通告",
+  "slug": "kubernetes_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "Kubernetes Security Response Committee",
+    "homepage": "https://kubernetes.io/docs/reference/issues-security/official-cve-feed/index.json",
+    "primary_basis": "product maintainer or original publishing organization",
+    "index_url": "https://kubernetes.io/docs/reference/issues-security/official-cve-feed/index.json"
+  },
+  "collection": {
+    "adapter": "json_feed",
+    "allowed_hosts": [
+      "github.com",
+      "kubernetes.io"
+    ],
+    "max_entries": 15,
+    "content_scope": "official_cve_feed_content"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Kubernetes 官方 CVE 通告",
+    "source_order": 305
+  }
+}

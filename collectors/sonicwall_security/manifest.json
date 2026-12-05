@@ -1,0 +1,35 @@
+{
+  "name": "SonicWall PSIRT 安全公告",
+  "slug": "sonicwall_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "SonicWall PSIRT",
+    "homepage": "https://psirtapi.global.sonicwall.com/api/v1/feed/rss.xml",
+    "primary_basis": "product maintainer or original publishing organization",
+    "feed_url": "https://psirtapi.global.sonicwall.com/api/v1/feed/rss.xml"
+  },
+  "collection": {
+    "adapter": "feed",
+    "allowed_hosts": [
+      "psirt.global.sonicwall.com"
+    ],
+    "max_entries": 15,
+    "content_scope": "official_advisory_feed_content"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "SonicWall PSIRT 安全公告",
+    "source_order": 302
+  }
+}

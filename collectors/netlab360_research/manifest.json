@@ -1,0 +1,36 @@
+{
+  "name": "360 Netlab 原创研究",
+  "slug": "netlab360_research",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "21600",
+  "language": "zh",
+  "source": {
+    "publisher": "360 Netlab",
+    "homepage": "https://blog.netlab.360.com/rss/",
+    "primary_basis": "product maintainer or original publishing organization",
+    "feed_url": "https://blog.netlab.360.com/rss/"
+  },
+  "collection": {
+    "adapter": "feed",
+    "allowed_hosts": [
+      "blog.netlab.360.com"
+    ],
+    "max_entries": 5,
+    "content_scope": "publisher_original_research_feed_content",
+    "exclude_pattern": "周报|月报|weekly|monthly|转载|译文"
+  },
+  "topics": [
+    "security-research",
+    "threat-intelligence"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "360 Netlab 原创研究",
+    "source_order": 348
+  }
+}

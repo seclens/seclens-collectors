@@ -1,0 +1,43 @@
+{
+  "name": "新华三 H3C 安全通告",
+  "slug": "h3c_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "43200",
+  "language": "zh",
+  "source": {
+    "publisher": "H3C PSIRT",
+    "homepage": "https://www.h3c.com/cn/Service/Online_Help/psirt/",
+    "primary_basis": "product maintainer or original publishing organization",
+    "index_url": "https://www.h3c.com/cn/Service/Online_Help/psirt/",
+    "data_url": "https://www.h3c.com/cn/bizportal/SecurityBulletin/SecurityBulletinHandler.ashx?action=GetSecurityBulletinList"
+  },
+  "collection": {
+    "adapter": "h3c",
+    "allowed_hosts": [
+      "www.h3c.com"
+    ],
+    "max_entries": 15,
+    "content_scope": "official_advisory_public_fields",
+    "method": "POST",
+    "request_form": {
+      "languageType": "1",
+      "quickSearch": "",
+      "Page": "1",
+      "PageSize": "15"
+    }
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "新华三 H3C 安全通告",
+    "source_order": 319
+  }
+}

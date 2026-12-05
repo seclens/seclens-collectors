@@ -1,0 +1,39 @@
+{
+  "name": "Check Point 产品安全公告",
+  "slug": "checkpoint_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "Check Point Software",
+    "homepage": "https://support.checkpoint.com/security-advisories",
+    "primary_basis": "product maintainer or original publishing organization",
+    "index_url": "https://support.checkpoint.com/security-advisories",
+    "data_url": "https://iapi-services-ucs.checkpoint.com/public/api/support-center-mms/api/securityAdvisories/getAllActive"
+  },
+  "collection": {
+    "adapter": "checkpoint",
+    "allowed_hosts": [
+      "support.checkpoint.com"
+    ],
+    "max_entries": 20,
+    "content_scope": "official_product_advisory_affected_versions_metadata",
+    "request_headers": {
+      "Referer": "https://support.checkpoint.com/security-advisories"
+    }
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Check Point 产品安全公告",
+    "source_order": 342
+  }
+}

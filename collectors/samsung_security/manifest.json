@@ -1,0 +1,35 @@
+{
+  "name": "Samsung Mobile 月度安全更新",
+  "slug": "samsung_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "Samsung Mobile Security",
+    "homepage": "https://security.samsungmobile.com/securityUpdate.smsb",
+    "primary_basis": "product maintainer or original publishing organization",
+    "index_url": "https://security.samsungmobile.com/securityUpdate.smsb"
+  },
+  "collection": {
+    "adapter": "samsung",
+    "allowed_hosts": [
+      "security.samsungmobile.com"
+    ],
+    "max_entries": 3,
+    "content_scope": "official_monthly_mobile_security_release"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Samsung Mobile 月度安全更新",
+    "source_order": 330
+  }
+}

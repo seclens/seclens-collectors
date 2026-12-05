@@ -1,0 +1,9 @@
+# 锐捷产品安全通告
+
+Original publisher: Ruijie Networks PSIRT
+
+Public source: https://www.ruijie.com.cn/psirt/
+
+Content scope: `official_product_security_advisory`. Initial collection and subsequent public-index windows are bounded to 15 records. This is not a complete historical mirror. Source identity, original URL, available dates and content scope are retained.
+
+Run `python collectors/ruijie_security/collector.py` with node ingest credentials. Confirmed record fingerprints live in `.state/`; each batch is saved only after its accepted + duplicates count matches the submitted count. Failed batches remain pending for retry. Empty unexpected pages and access challenges are failures.

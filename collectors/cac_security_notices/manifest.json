@@ -1,0 +1,35 @@
+{
+  "name": "国家网信办原创网络安全公告",
+  "slug": "cac_security_notices",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "43200",
+  "language": "zh",
+  "source": {
+    "publisher": "Cyberspace Administration of China",
+    "homepage": "https://www.cac.gov.cn/wxzw/wlaq/A093705index_1.htm",
+    "primary_basis": "product maintainer or original publishing organization",
+    "index_url": "https://www.cac.gov.cn/wxzw/wlaq/A093705index_1.htm"
+  },
+  "collection": {
+    "adapter": "cac",
+    "allowed_hosts": [
+      "www.cac.gov.cn"
+    ],
+    "max_entries": 8,
+    "content_scope": "issuer_original_security_regulatory_notice"
+  },
+  "topics": [
+    "security-policy",
+    "regulatory-notice"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "primary_institutions",
+    "group_title": "机构与一手发布",
+    "group_order": 35,
+    "source_title": "国家网信办原创网络安全公告",
+    "source_order": 350
+  }
+}

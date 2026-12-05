@@ -1,0 +1,37 @@
+{
+  "name": "Istio 安全公告",
+  "slug": "istio_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "Istio Project",
+    "homepage": "https://istio.io/latest/news/security/",
+    "primary_basis": "product maintainer or original publishing organization",
+    "index_url": "https://istio.io/latest/news/security/"
+  },
+  "collection": {
+    "adapter": "index",
+    "allowed_hosts": [
+      "istio.io"
+    ],
+    "max_entries": 15,
+    "content_scope": "official_security_bulletin",
+    "link_selector": "a[href*='/news/security/istio-security-']",
+    "detail_selector": "article.post"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Istio 安全公告",
+    "source_order": 313
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "MariaDB Community 安全修复",
+  "slug": "mariadb_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "MariaDB Foundation",
+    "homepage": "https://mariadb.com/docs/server/security/cve/community-server",
+    "primary_basis": "product maintainer or original publishing organization",
+    "index_url": "https://mariadb.com/docs/server/security/cve/community-server"
+  },
+  "collection": {
+    "adapter": "table",
+    "allowed_hosts": [
+      "mariadb.com"
+    ],
+    "max_entries": 25,
+    "content_scope": "official_cve_fixed_version_metadata",
+    "row_selector": "main [role=row]",
+    "aria_table": true,
+    "row_prefix": "MariaDB Community Server — security fixes published by the product maintainer:\n"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "MariaDB Community 安全修复",
+    "source_order": 331
+  }
+}

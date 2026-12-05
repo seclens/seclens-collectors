@@ -1,0 +1,1468 @@
+{
+  "checked_at": "2026-12-06 Asia/Shanghai",
+  "candidate_count": 62,
+  "implemented_candidates": 48,
+  "new_collectors": 51,
+  "excluded": "D: Packet Storm, CERT-In, Shadowserver/RIPE, news/repost aggregators and highly redundant CVE aggregation",
+  "entries": [
+    {
+      "candidate": "rocky",
+      "name": "Rocky Linux",
+      "group": "A",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "rocky_linux_security",
+          "node": "jp02",
+          "name": "Rocky Linux 安全公告",
+          "url": "https://errata.rockylinux.org/api/v2/advisories:rss",
+          "content_scope": "official_security_feed_summary",
+          "interval_seconds": 3600,
+          "max_current_entries": 15
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "rocky-probe.json"
+      ]
+    },
+    {
+      "candidate": "freebsd",
+      "name": "FreeBSD",
+      "group": "A",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "freebsd_security",
+          "node": "jp02",
+          "name": "FreeBSD 安全公告",
+          "url": "https://www.freebsd.org/security/feed.xml",
+          "content_scope": "official_signed_advisory_text",
+          "interval_seconds": 43200,
+          "max_current_entries": 15
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "freebsd-probe.json"
+      ]
+    },
+    {
+      "candidate": "suse",
+      "name": "SUSE",
+      "group": "A",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "suse_security",
+          "node": "jp02",
+          "name": "SUSE 安全更新公告",
+          "url": "https://www.suse.com/support/update/",
+          "content_scope": "official_security_update_metadata",
+          "interval_seconds": 3600,
+          "max_current_entries": 15
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "suse-browser.json",
+        "suse-more-browser.json",
+        "suse-probe.json",
+        "suse_api-probe.json",
+        "suse_detail-probe.json"
+      ]
+    },
+    {
+      "candidate": "alma",
+      "name": "AlmaLinux",
+      "group": "A",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "almalinux_security",
+          "node": "jp02",
+          "name": "AlmaLinux 安全公告",
+          "url": "https://errata.almalinux.org/",
+          "content_scope": "official_security_metadata_with_package_sample",
+          "interval_seconds": 86400,
+          "max_current_entries": 25
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "alma-browser.json",
+        "alma-probe.json"
+      ]
+    },
+    {
+      "candidate": "android",
+      "name": "Android / Pixel / AAOS",
+      "group": "A",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "android_security_bulletins",
+          "node": "jp02",
+          "name": "Android 平台安全公告",
+          "url": "https://source.android.com/docs/security/bulletin/asb-overview",
+          "content_scope": "official_monthly_platform_security_bulletin",
+          "interval_seconds": 43200,
+          "max_current_entries": 3
+        },
+        {
+          "slug": "pixel_security_bulletins",
+          "node": "jp02",
+          "name": "Google Pixel 安全公告",
+          "url": "https://source.android.com/docs/security/bulletin/pixel",
+          "content_scope": "official_monthly_device_security_bulletin",
+          "interval_seconds": 43200,
+          "max_current_entries": 3
+        },
+        {
+          "slug": "android_automotive_security",
+          "node": "jp02",
+          "name": "Android Automotive OS 安全公告",
+          "url": "https://source.android.com/docs/security/bulletin/aaos",
+          "content_scope": "official_monthly_automotive_security_bulletin",
+          "interval_seconds": 43200,
+          "max_current_entries": 3
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "android-probe.json",
+        "android_aaos-probe.json",
+        "android_asb-probe.json",
+        "android_pixel-probe.json"
+      ]
+    },
+    {
+      "candidate": "httpd",
+      "name": "Apache HTTPD",
+      "group": "A",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "apache_httpd_security",
+          "node": "jp02",
+          "name": "Apache HTTP Server 2.4 安全公告",
+          "url": "https://httpd.apache.org/security/vulnerabilities_24.html",
+          "content_scope": "official_vulnerability_section",
+          "interval_seconds": 43200,
+          "max_current_entries": 15
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "httpd-probe.json"
+      ]
+    },
+    {
+      "candidate": "tomcat",
+      "name": "Apache Tomcat",
+      "group": "A",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "apache_tomcat_security",
+          "node": "jp02",
+          "name": "Apache Tomcat 9/10/11 安全公告",
+          "url": "https://tomcat.apache.org/security-11.html",
+          "content_scope": "official_vulnerability_section",
+          "interval_seconds": 43200,
+          "max_current_entries": 15
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "tomcat-probe.json"
+      ]
+    },
+    {
+      "candidate": "cveprogram",
+      "name": "CVE Program",
+      "group": "A",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "cve_program_records",
+          "node": "jp02",
+          "name": "CVE Program 原始记录",
+          "url": "https://www.cve.org/Downloads",
+          "content_scope": "official_published_or_rejected_cve_record",
+          "interval_seconds": 43200,
+          "max_current_entries": 30
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "cveprogram-probe.json"
+      ]
+    },
+    {
+      "candidate": "hpe",
+      "name": "HPE / Aruba",
+      "group": "B",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "hpe_security",
+          "node": "jp02",
+          "name": "HPE 产品安全通告",
+          "url": "https://support.hpe.com/hpesc/public/api/document/sec_bull_rss_feed",
+          "content_scope": "official_advisory_feed_summary",
+          "interval_seconds": 43200,
+          "max_current_entries": 15
+        },
+        {
+          "slug": "aruba_security",
+          "node": "jp02",
+          "name": "HPE Aruba Networking CSAF 公告",
+          "url": "https://csaf.arubanetworking.hpe.com/",
+          "content_scope": "official_csaf_security_advisory",
+          "interval_seconds": 43200,
+          "max_current_entries": 10
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "hpe-browser.json",
+        "hpe-probe.json",
+        "hpe_csaf-probe.json",
+        "hpe_csaf_correct-probe.json",
+        "hpe_feed-probe.json"
+      ]
+    },
+    {
+      "candidate": "dell",
+      "name": "Dell",
+      "group": "B",
+      "status": "manual_followup",
+      "collectors": [],
+      "problem": [
+        "访问受限",
+        "https://www.dell.com/support/security/en-us",
+        "HTTP 请求及匿名 Chrome 均为 403 Access Denied。",
+        "用日常人工浏览器确认地区/出口限制，询问厂商 RSS/CSAF 或授权下载入口。"
+      ],
+      "remaining_scope": null,
+      "evidence_files": [
+        "dell-browser.json",
+        "dell-probe.json"
+      ]
+    },
+    {
+      "candidate": "ibm",
+      "name": "IBM",
+      "group": "B",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "ibm_security",
+          "node": "jp02",
+          "name": "IBM 产品安全公告",
+          "url": "https://www.ibm.com/support/pages/bulletin/search",
+          "content_scope": "official_bulletin_cve_product_index_metadata",
+          "interval_seconds": 43200,
+          "max_current_entries": 20
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "ibm_current-browser.json",
+        "ibm-probe.json",
+        "ibm_search-probe.json"
+      ]
+    },
+    {
+      "candidate": "juniper",
+      "name": "Juniper",
+      "group": "B",
+      "status": "manual_followup",
+      "collectors": [],
+      "problem": [
+        "目录加载问题",
+        "https://supportportal.juniper.net/s/knowledge?language=en_US",
+        "修正入口后浏览器可见知识库导航，但公告搜索未返回可验证的稳定列表；旧 RSS 说明入口无效。",
+        "人工打开 Security Advisories 分类并确认公开 RSS/CSAF；区分需登录的支持内容。"
+      ],
+      "remaining_scope": null,
+      "evidence_files": [
+        "juniper-browser.json",
+        "juniper_current-browser.json",
+        "juniper-probe.json"
+      ]
+    },
+    {
+      "candidate": "sonicwall",
+      "name": "SonicWall",
+      "group": "B",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "sonicwall_security",
+          "node": "jp02",
+          "name": "SonicWall PSIRT 安全公告",
+          "url": "https://psirtapi.global.sonicwall.com/api/v1/feed/rss.xml",
+          "content_scope": "official_advisory_feed_content",
+          "interval_seconds": 43200,
+          "max_current_entries": 15
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "sonicwall-probe.json",
+        "sonicwall_feed-probe.json"
+      ]
+    },
+    {
+      "candidate": "checkpoint",
+      "name": "Check Point",
+      "group": "B",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "checkpoint_security",
+          "node": "jp02",
+          "name": "Check Point 产品安全公告",
+          "url": "https://support.checkpoint.com/security-advisories",
+          "content_scope": "official_product_advisory_affected_versions_metadata",
+          "interval_seconds": 43200,
+          "max_current_entries": 20
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "checkpoint-probe.json",
+        "checkpoint_current-probe.json"
+      ]
+    },
+    {
+      "candidate": "ivanti",
+      "name": "Ivanti",
+      "group": "B",
+      "status": "manual_followup",
+      "collectors": [],
+      "problem": [
+        "目录加载问题",
+        "https://hub.ivanti.com/s/searchallcontent?language=en_US#sortCriteria=date%20descending&f-sfkbknowledgearticletypec=Security%20Advisory",
+        "旧论坛入口迁移；新站匿名 Chrome 可打开搜索外壳，未获得可持续采集的公告结果集。",
+        "人工确认搜索过滤器及稳定订阅地址，或申请厂商公开接口。"
+      ],
+      "remaining_scope": null,
+      "evidence_files": [
+        "ivanti-browser.json",
+        "ivanti_current-browser.json",
+        "ivanti-probe.json",
+        "ivanti_correct-probe.json"
+      ]
+    },
+    {
+      "candidate": "progress",
+      "name": "Progress",
+      "group": "B",
+      "status": "manual_followup",
+      "collectors": [],
+      "problem": [
+        "公开目录未确认",
+        "https://www.progress.com/trust-center",
+        "安全入口转到 Trust Center；要求按具体产品进入支持中心，尝试的 Telerik 安全目录为 404。",
+        "分别确认 MOVEit、Telerik、WS_FTP 等产品的官方安全公告/RSS 地址。"
+      ],
+      "remaining_scope": null,
+      "evidence_files": [
+        "progress_correct-more-browser.json",
+        "progress-probe.json",
+        "progress_correct-probe.json"
+      ]
+    },
+    {
+      "candidate": "solarwinds",
+      "name": "SolarWinds",
+      "group": "B",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "solarwinds_security",
+          "node": "jp02",
+          "name": "SolarWinds 产品安全公告",
+          "url": "https://www.solarwinds.com/trust-center/security-advisories",
+          "content_scope": "official_advisory_page",
+          "interval_seconds": 43200,
+          "max_current_entries": 15
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "solarwinds-probe.json"
+      ]
+    },
+    {
+      "candidate": "beyondtrust",
+      "name": "BeyondTrust",
+      "group": "B",
+      "status": "manual_followup",
+      "collectors": [],
+      "problem": [
+        "访问受限",
+        "https://www.beyondtrust.com/trust-center/security-advisories",
+        "HTTP 请求及匿名 Chrome 均为 Cloudflare 403 blocked。",
+        "人工访问并向厂商确认允许的自动订阅接口。"
+      ],
+      "remaining_scope": null,
+      "evidence_files": [
+        "beyondtrust-browser.json",
+        "beyondtrust-probe.json"
+      ]
+    },
+    {
+      "candidate": "sophos",
+      "name": "Sophos",
+      "group": "B",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "sophos_security",
+          "node": "jp02",
+          "name": "Sophos 产品安全公告",
+          "url": "https://www.sophos.com/en-us/security-advisories/feed",
+          "content_scope": "official_advisory_feed_summary",
+          "interval_seconds": 43200,
+          "max_current_entries": 15
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "sophos-probe.json",
+        "sophos_feed-probe.json"
+      ]
+    },
+    {
+      "candidate": "trendmicro",
+      "name": "Trend Micro",
+      "group": "B",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "trendmicro_security",
+          "node": "jp02",
+          "name": "Trend Micro / TrendAI 安全公告",
+          "url": "https://success.trendmicro.com/en-US/vulnerability-response/?lang=en&scid=2",
+          "content_scope": "official_security_bulletin_index_metadata",
+          "interval_seconds": 43200,
+          "max_current_entries": 15
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "trendmicro-more-browser.json",
+        "trendmicro_current-browser.json",
+        "trendmicro-probe.json",
+        "trendmicro_current-probe.json"
+      ]
+    },
+    {
+      "candidate": "zscaler",
+      "name": "Zscaler",
+      "group": "B",
+      "status": "manual_followup",
+      "collectors": [],
+      "problem": [
+        "渠道语义待确认",
+        "https://www.zscaler.com/security-advisories",
+        "旧 trust 公告路径为 404；另一个同名栏目含威胁研究和对外部漏洞防护说明，不能据此当作自家产品 PSIRT。",
+        "向厂商确认产品安全公告；研究栏目如需接入，先明确原创筛选和使用范围。"
+      ],
+      "remaining_scope": null,
+      "evidence_files": [
+        "zscaler-browser.json",
+        "zscaler-probe.json",
+        "zscaler_correct-probe.json",
+        "zscaler_trust-probe.json"
+      ]
+    },
+    {
+      "candidate": "jetbrains",
+      "name": "JetBrains",
+      "group": "B",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "jetbrains_security",
+          "node": "jp02",
+          "name": "JetBrains 已修复安全问题",
+          "url": "https://www.jetbrains.com/privacy-security/issues-fixed/",
+          "content_scope": "official_fixed_security_issue_metadata",
+          "interval_seconds": 43200,
+          "max_current_entries": 30
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "jetbrains-browser.json",
+        "jetbrains-probe.json",
+        "jetbrains_data-probe.json",
+        "jetbrains_json-probe.json"
+      ]
+    },
+    {
+      "candidate": "intel",
+      "name": "Intel",
+      "group": "B",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "intel_security",
+          "node": "jp02",
+          "name": "Intel 官方 CSAF 安全公告",
+          "url": "https://www.intel.com/content/www/us/en/security-center/default.html",
+          "content_scope": "official_csaf_security_advisory",
+          "interval_seconds": 43200,
+          "max_current_entries": 10
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "intel-browser.json",
+        "intel-more-browser.json",
+        "intel-probe.json",
+        "intel_csaf-probe.json"
+      ]
+    },
+    {
+      "candidate": "amd",
+      "name": "AMD",
+      "group": "B",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "amd_security",
+          "node": "jp02",
+          "name": "AMD 产品安全公告",
+          "url": "https://www.amd.com/en/resources/product-security.html",
+          "content_scope": "official_product_security_bulletin",
+          "interval_seconds": 43200,
+          "max_current_entries": 10
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "amd-probe.json",
+        "amd_actual-probe.json",
+        "amd_detail-probe.json"
+      ]
+    },
+    {
+      "candidate": "qualcomm",
+      "name": "Qualcomm",
+      "group": "B",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "qualcomm_security",
+          "node": "jp02",
+          "name": "Qualcomm 月度安全公告",
+          "url": "https://docs.qualcomm.com/product/publicresources/securitybulletin/",
+          "content_scope": "official_monthly_chipset_security_bulletin",
+          "interval_seconds": 43200,
+          "max_current_entries": 3
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "qualcomm-browser.json",
+        "qualcomm_current-browser.json",
+        "qualcomm-probe.json",
+        "qualcomm_correct-probe.json"
+      ]
+    },
+    {
+      "candidate": "samsung",
+      "name": "Samsung",
+      "group": "B",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "samsung_security",
+          "node": "jp02",
+          "name": "Samsung Mobile 月度安全更新",
+          "url": "https://security.samsungmobile.com/securityUpdate.smsb",
+          "content_scope": "official_monthly_mobile_security_release",
+          "interval_seconds": 43200,
+          "max_current_entries": 3
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "samsung-more-browser.json",
+        "samsung-probe.json"
+      ]
+    },
+    {
+      "candidate": "wordfence",
+      "name": "Wordfence",
+      "group": "B",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "wordfence_research",
+          "node": "jp02",
+          "name": "Wordfence 原始漏洞研究",
+          "url": "https://www.wordfence.com/blog/feed/",
+          "content_scope": "publisher_vulnerability_research_feed",
+          "interval_seconds": 43200,
+          "max_current_entries": 10
+        }
+      ],
+      "problem": null,
+      "remaining_scope": [
+        "数据库接口需授权",
+        "https://www.wordfence.com/api/intelligence/v3/vulnerabilities/production",
+        "原创研究订阅已接入；完整漏洞数据 API 本次返回 401，缺少可用授权。",
+        "申请 API 凭据并确认商用数据使用条款，再增加数据库渠道。"
+      ],
+      "evidence_files": [
+        "wordfence-probe.json",
+        "wordfence_api-probe.json",
+        "wordfence_feed-probe.json"
+      ]
+    },
+    {
+      "candidate": "wpscan",
+      "name": "WPScan",
+      "group": "B",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "wpscan_research",
+          "node": "jp02",
+          "name": "WPScan 原始漏洞研究",
+          "url": "https://wpscan.com/blog/feed/",
+          "content_scope": "publisher_vulnerability_research_feed",
+          "interval_seconds": 43200,
+          "max_current_entries": 10
+        }
+      ],
+      "problem": null,
+      "remaining_scope": [
+        "数据库接口需授权",
+        "https://wpscan.com/api/",
+        "原创研究订阅已接入；完整 WPScan 漏洞数据库需要 API token/相应许可。",
+        "提供可用 API 授权和商用许可；研究订阅不能替代全量漏洞库。"
+      ],
+      "evidence_files": [
+        "wpscan_current-browser.json",
+        "wpscan-probe.json",
+        "wpscan_feed-probe.json",
+        "wpscan_feedroot-probe.json"
+      ]
+    },
+    {
+      "candidate": "patchstack",
+      "name": "Patchstack",
+      "group": "B",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "patchstack_research",
+          "node": "jp02",
+          "name": "Patchstack 原始漏洞披露与分析",
+          "url": "https://patchstack.com/feed/1.xml",
+          "content_scope": "publisher_vulnerability_disclosure_or_analysis_feed",
+          "interval_seconds": 43200,
+          "max_current_entries": 15
+        }
+      ],
+      "problem": null,
+      "remaining_scope": [
+        "数据库范围需确认",
+        "https://patchstack.com/database/",
+        "原创研究订阅已接入；完整数据库接口与研究 RSS 的范围不同，未配置数据库授权。",
+        "向 Patchstack 确认可用接口、套餐和商用授权。"
+      ],
+      "evidence_files": [
+        "patchstack_current-browser.json",
+        "patchstack-probe.json",
+        "patchstack_feed-probe.json",
+        "patchstack_real-probe.json"
+      ]
+    },
+    {
+      "candidate": "mariadb",
+      "name": "MariaDB",
+      "group": "B",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "mariadb_security",
+          "node": "jp02",
+          "name": "MariaDB Community 安全修复",
+          "url": "https://mariadb.com/docs/server/security/cve/community-server",
+          "content_scope": "official_cve_fixed_version_metadata",
+          "interval_seconds": 43200,
+          "max_current_entries": 25
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "mariadb-probe.json",
+        "mariadb_community-probe.json",
+        "mariadb_cve-probe.json"
+      ]
+    },
+    {
+      "candidate": "mongodb",
+      "name": "MongoDB",
+      "group": "B",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "mongodb_security",
+          "node": "jp02",
+          "name": "MongoDB 产品与驱动安全通报",
+          "url": "https://www.mongodb.com/alerts",
+          "content_scope": "official_security_alert_card",
+          "interval_seconds": 43200,
+          "max_current_entries": 15
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "mongodb-probe.json"
+      ]
+    },
+    {
+      "candidate": "kubernetes",
+      "name": "Kubernetes",
+      "group": "B",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "kubernetes_security",
+          "node": "jp02",
+          "name": "Kubernetes 官方 CVE 通告",
+          "url": "https://kubernetes.io/docs/reference/issues-security/official-cve-feed/index.json",
+          "content_scope": "official_cve_feed_content",
+          "interval_seconds": 43200,
+          "max_current_entries": 15
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "kubernetes-probe.json"
+      ]
+    },
+    {
+      "candidate": "istio",
+      "name": "Istio",
+      "group": "B",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "istio_security",
+          "node": "jp02",
+          "name": "Istio 安全公告",
+          "url": "https://istio.io/latest/news/security/",
+          "content_scope": "official_security_bulletin",
+          "interval_seconds": 43200,
+          "max_current_entries": 15
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "istio-probe.json",
+        "istio_feed-probe.json",
+        "istio_index-probe.json"
+      ]
+    },
+    {
+      "candidate": "envoy",
+      "name": "Envoy",
+      "group": "B",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "envoy_security_advisories",
+          "node": "jp02",
+          "name": "Envoy 官方安全公告",
+          "url": "https://github.com/envoyproxy/envoy/security/advisories",
+          "content_scope": "official_public_security_content",
+          "interval_seconds": 43200,
+          "max_current_entries": 15
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "envoy-probe.json"
+      ]
+    },
+    {
+      "candidate": "apache_struts",
+      "name": "Apache Struts",
+      "group": "B",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "apache_struts_security",
+          "node": "jp02",
+          "name": "Apache Struts 安全公告",
+          "url": "https://cwiki.apache.org/confluence/display/WW/Security+Bulletins",
+          "content_scope": "official_product_security_bulletin",
+          "interval_seconds": 43200,
+          "max_current_entries": 10
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "apache_struts-probe.json"
+      ]
+    },
+    {
+      "candidate": "apache_solr",
+      "name": "Apache Solr",
+      "group": "B",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "apache_solr_security",
+          "node": "jp02",
+          "name": "Apache Solr 安全公告",
+          "url": "https://solr.apache.org/security-news.html",
+          "content_scope": "official_vulnerability_section",
+          "interval_seconds": 43200,
+          "max_current_entries": 15
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "apache_solr-probe.json"
+      ]
+    },
+    {
+      "candidate": "apache_kafka",
+      "name": "Apache Kafka",
+      "group": "B",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "apache_kafka_security",
+          "node": "jp02",
+          "name": "Apache Kafka 安全公告",
+          "url": "https://kafka.apache.org/community/cve-list/",
+          "content_scope": "official_vulnerability_section",
+          "interval_seconds": 43200,
+          "max_current_entries": 15
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "apache_kafka-probe.json"
+      ]
+    },
+    {
+      "candidate": "apache_activemq",
+      "name": "Apache ActiveMQ",
+      "group": "B",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "apache_activemq_security",
+          "node": "jp02",
+          "name": "Apache ActiveMQ 安全公告",
+          "url": "https://activemq.apache.org/security-advisories",
+          "content_scope": "official_security_announcement_text",
+          "interval_seconds": 43200,
+          "max_current_entries": 10
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "apache_activemq-probe.json"
+      ]
+    },
+    {
+      "candidate": "apache_tika",
+      "name": "Apache Tika",
+      "group": "B",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "apache_tika_security",
+          "node": "jp02",
+          "name": "Apache Tika 安全公告",
+          "url": "https://tika.apache.org/security.html",
+          "content_scope": "official_cve_affected_version_metadata",
+          "interval_seconds": 43200,
+          "max_current_entries": 15
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "apache_tika-probe.json"
+      ]
+    },
+    {
+      "candidate": "h3c",
+      "name": "H3C",
+      "group": "C",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "h3c_security",
+          "node": "jp02",
+          "name": "新华三 H3C 安全通告",
+          "url": "https://www.h3c.com/cn/Service/Online_Help/psirt/",
+          "content_scope": "official_advisory_public_fields",
+          "interval_seconds": 43200,
+          "max_current_entries": 15
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "h3c-browser.json",
+        "h3c-probe.json"
+      ]
+    },
+    {
+      "candidate": "ruijie",
+      "name": "锐捷",
+      "group": "C",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "ruijie_security",
+          "node": "jp02",
+          "name": "锐捷产品安全通告",
+          "url": "https://www.ruijie.com.cn/psirt/",
+          "content_scope": "official_product_security_advisory",
+          "interval_seconds": 43200,
+          "max_current_entries": 15
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "ruijie-browser.json",
+        "ruijie-detail-browser.json",
+        "ruijie_correct-more-browser.json",
+        "ruijie-probe.json",
+        "ruijie_correct-probe.json",
+        "ruijie_detail-probe.json",
+        "ruijie_global-probe.json"
+      ]
+    },
+    {
+      "candidate": "sangfor",
+      "name": "深信服",
+      "group": "C",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "sangfor_security",
+          "node": "jp02",
+          "name": "深信服产品安全公告",
+          "url": "https://www.sangfor.com.cn/sec_center/bulletins",
+          "content_scope": "official_security_advisory_content",
+          "interval_seconds": 43200,
+          "max_current_entries": 15
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "sangfor-browser.json",
+        "sangfor-detail-browser.json",
+        "sangfor-probe.json"
+      ]
+    },
+    {
+      "candidate": "nsfocus",
+      "name": "绿盟",
+      "group": "C",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "nsfocus_research",
+          "node": "jp02",
+          "name": "绿盟科技原始技术分析摘要",
+          "url": "https://blog.nsfocus.net/",
+          "content_scope": "publisher_technical_analysis_excerpt",
+          "interval_seconds": 43200,
+          "max_current_entries": 10
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "nsfocus-browser.json",
+        "nsfocus_blog-more-browser.json",
+        "nsfocus-probe.json",
+        "nsfocus_api-probe.json",
+        "nsfocus_blog-probe.json"
+      ]
+    },
+    {
+      "candidate": "topsec",
+      "name": "天融信",
+      "group": "C",
+      "status": "manual_followup",
+      "collectors": [],
+      "problem": [
+        "公开目录未确认",
+        "https://www.topsec.com.cn/",
+        "尝试的 /security 为 404；官网可访问，未验证持续更新的一手漏洞公告索引。",
+        "联系天融信 CERT/PSIRT 获取原创公告订阅或原始研究目录；不接转载周报。"
+      ],
+      "remaining_scope": null,
+      "evidence_files": [
+        "topsec-browser.json",
+        "topsec-probe.json"
+      ]
+    },
+    {
+      "candidate": "hillstone",
+      "name": "山石网科",
+      "group": "C",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "hillstone_security",
+          "node": "jp02",
+          "name": "山石网科安全公告索引",
+          "url": "https://www.hillstonenet.com.cn/support-and-training/psirt/",
+          "content_scope": "official_advisory_title_date_link_only",
+          "interval_seconds": 43200,
+          "max_current_entries": 10
+        }
+      ],
+      "problem": null,
+      "remaining_scope": [
+        "正文使用限制",
+        "https://www.hillstonenet.com.cn/support-and-training/psirt/",
+        "已接公告标题、原文链接和可用日期；网站正文有商用复制传播限制，本批不复制正文。",
+        "如需正文，向山石网科确认授权范围。"
+      ],
+      "evidence_files": [
+        "hillstone-browser.json",
+        "hillstone_correct-more-browser.json",
+        "hillstone-probe.json",
+        "hillstone_api-probe.json",
+        "hillstone_correct-probe.json",
+        "hillstone_psirt-probe.json"
+      ]
+    },
+    {
+      "candidate": "dbapp",
+      "name": "安恒",
+      "group": "C",
+      "status": "manual_followup",
+      "collectors": [],
+      "problem": [
+        "入口迁移/目录未确认",
+        "https://www.dbappsecurity.com/",
+        "旧域名入口迁移，尝试的 /vul 无有效公告列表；官网可访问。",
+        "确认安恒 CERT 或研究院原始发布地址/订阅，不用产品营销页面代替。"
+      ],
+      "remaining_scope": null,
+      "evidence_files": [
+        "dbapp-browser.json",
+        "dbapp-probe.json"
+      ]
+    },
+    {
+      "candidate": "qax_ti",
+      "name": "奇安信 TI",
+      "group": "C",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "qax_ti_research",
+          "node": "jp02",
+          "name": "奇安信威胁情报中心原始研究",
+          "url": "https://ti.qianxin.com/blog/",
+          "content_scope": "publisher_original_research_content_or_abstract",
+          "interval_seconds": 43200,
+          "max_current_entries": 10
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "qax_ti-more-browser.json",
+        "qax_ti-probe.json"
+      ]
+    },
+    {
+      "candidate": "360cert",
+      "name": "360 CERT",
+      "group": "C",
+      "status": "manual_followup",
+      "collectors": [],
+      "problem": [
+        "TLS 问题",
+        "https://cert.360.cn/",
+        "普通 HTTPS 和 Chrome 均遇证书校验错误；没有关闭 TLS 校验。",
+        "核实官网入口和证书链/有效期，待厂商修复后重试。"
+      ],
+      "remaining_scope": null,
+      "evidence_files": [
+        "360cert-browser.json",
+        "360cert-probe.json"
+      ]
+    },
+    {
+      "candidate": "360netlab",
+      "name": "360 Netlab",
+      "group": "C",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "netlab360_research",
+          "node": "jp02",
+          "name": "360 Netlab 原创研究",
+          "url": "https://blog.netlab.360.com/rss/",
+          "content_scope": "publisher_original_research_feed_content",
+          "interval_seconds": 21600,
+          "max_current_entries": 5
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "360netlab-probe.json"
+      ]
+    },
+    {
+      "candidate": "dameng",
+      "name": "达梦",
+      "group": "C",
+      "status": "manual_followup",
+      "collectors": [],
+      "problem": [
+        "公开目录未确认",
+        "https://www.dameng.com/",
+        "尝试的安全公告地址为 404；官网可访问，未确认稳定公开安全公告列表。",
+        "向达梦支持确认 PSIRT、补丁公告是否需要客户账号和内容使用授权。"
+      ],
+      "remaining_scope": null,
+      "evidence_files": [
+        "dameng-browser.json",
+        "dameng-probe.json",
+        "dameng_home-probe.json"
+      ]
+    },
+    {
+      "candidate": "yonyou",
+      "name": "用友",
+      "group": "C",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "yonyou_security",
+          "node": "jp02",
+          "name": "用友产品安全公告",
+          "url": "https://security.yonyou.com/",
+          "content_scope": "official_product_security_advisory",
+          "interval_seconds": 43200,
+          "max_current_entries": 15
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "yonyou-detail-browser.json",
+        "yonyou-more-browser.json",
+        "yonyou-probe.json"
+      ]
+    },
+    {
+      "candidate": "kingdee",
+      "name": "金蝶",
+      "group": "C",
+      "status": "manual_followup",
+      "collectors": [],
+      "problem": [
+        "门户数据及使用范围待确认",
+        "https://trust.kingdee.com/security-notice",
+        "旧 security 域名解析失败；修正后的 PSIRT 页面返回 404 但有门户外壳，未拿到真实公告条目，页面另有转载限制。",
+        "人工确认新 PSIRT 列表能否加载，及公告元数据/正文用于商用服务的许可。"
+      ],
+      "remaining_scope": null,
+      "evidence_files": [
+        "kingdee-browser.json",
+        "kingdee_current-browser.json",
+        "kingdee_home_current-browser.json",
+        "kingdee-probe.json",
+        "kingdee_home-probe.json",
+        "kingdee_psirt_home-probe.json",
+        "kingdee_trust-probe.json"
+      ]
+    },
+    {
+      "candidate": "seeyon",
+      "name": "致远",
+      "group": "C",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "seeyon_security",
+          "node": "jp02",
+          "name": "致远互联安全补丁公告",
+          "url": "https://cloud.seeyon.com/community/safety-column/security-patch",
+          "content_scope": "official_public_patch_advisory_fields",
+          "interval_seconds": 43200,
+          "max_current_entries": 10
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "seeyon-browser.json",
+        "seeyon_cloud-browser.json",
+        "seeyon_patch-browser.json",
+        "seeyon-probe.json",
+        "seeyon_cloud-probe.json",
+        "seeyon_home-probe.json",
+        "seeyon_patch-probe.json"
+      ]
+    },
+    {
+      "candidate": "landray",
+      "name": "蓝凌",
+      "group": "C",
+      "status": "manual_followup",
+      "collectors": [],
+      "problem": [
+        "公开目录未确认",
+        "https://www.landray.com.cn/",
+        "官网可访问，未发现可验证的一手漏洞公告索引。",
+        "联系蓝凌安全响应/支持，获取正式通告地址或客户订阅授权。"
+      ],
+      "remaining_scope": null,
+      "evidence_files": [
+        "landray-more-browser.json",
+        "landray-probe.json"
+      ]
+    },
+    {
+      "candidate": "kylin",
+      "name": "麒麟",
+      "group": "C",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "kylin_security",
+          "node": "jp02",
+          "name": "银河麒麟 CVE 安全通告",
+          "url": "https://support.kylinos.cn/#/security/cve",
+          "content_scope": "official_cve_description_metadata",
+          "interval_seconds": 3600,
+          "max_current_entries": 15
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "kylin-browser.json",
+        "kylin-probe.json"
+      ]
+    },
+    {
+      "candidate": "uniontech",
+      "name": "统信",
+      "group": "C",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "uniontech_security",
+          "node": "domestic",
+          "name": "统信 UOS 安全公告",
+          "url": "https://src.uniontech.com/",
+          "content_scope": "official_security_advisory_index_metadata",
+          "interval_seconds": 3600,
+          "max_current_entries": 15
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "uniontech-browser.json",
+        "uniontech-detail-browser.json",
+        "uniontech_correct-more-browser.json",
+        "uniontech-probe.json",
+        "uniontech_correct-probe.json"
+      ]
+    },
+    {
+      "candidate": "bes",
+      "name": "宝兰德",
+      "group": "C",
+      "status": "manual_followup",
+      "collectors": [],
+      "problem": [
+        "仅找到单篇历史公告",
+        "https://www.bessystem.com/content/939b04ada9a1492d9f1082e26fc09c11/info?p=103",
+        "已在浏览器找到真实 BES 安全升级说明；/security 为 404，尚无持续更新的安全公告索引。",
+        "请宝兰德提供公告分类入口或订阅；不把固定旧文章伪装成持续运行渠道。"
+      ],
+      "remaining_scope": null,
+      "evidence_files": [
+        "bes-browser.json",
+        "bes_full_article-browser.json",
+        "bes-probe.json",
+        "bes_home-probe.json",
+        "bes_notice-probe.json"
+      ]
+    },
+    {
+      "candidate": "cncert",
+      "name": "CNCERT",
+      "group": "C",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "cncert_research",
+          "node": "jp02",
+          "name": "CNCERT 原始预警与研究报告",
+          "url": "https://www.cert.org.cn/",
+          "content_scope": "issuer_original_public_research_report",
+          "interval_seconds": 43200,
+          "max_current_entries": 8
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "cncert-browser.json",
+        "cncert-probe.json",
+        "cncert_detail-probe.json"
+      ]
+    },
+    {
+      "candidate": "cverc",
+      "name": "CVERC",
+      "group": "C",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "cverc_research",
+          "node": "domestic",
+          "name": "CVERC 原始调查与预警报告",
+          "url": "https://www.cverc.org.cn/",
+          "content_scope": "issuer_original_public_research_report",
+          "interval_seconds": 43200,
+          "max_current_entries": 8
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "cverc-browser.json",
+        "cverc-probe.json",
+        "cverc_detail-probe.json"
+      ]
+    },
+    {
+      "candidate": "cac",
+      "name": "国家网信办",
+      "group": "C",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "cac_security_notices",
+          "node": "domestic",
+          "name": "国家网信办原创网络安全公告",
+          "url": "https://www.cac.gov.cn/wxzw/wlaq/A093705index_1.htm",
+          "content_scope": "issuer_original_security_regulatory_notice",
+          "interval_seconds": 43200,
+          "max_current_entries": 8
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "cac-browser.json",
+        "cac_security-browser.json",
+        "cac-probe.json",
+        "cac_original-probe.json",
+        "cac_security-probe.json"
+      ]
+    },
+    {
+      "candidate": "caict",
+      "name": "信通院",
+      "group": "C",
+      "status": "manual_followup",
+      "collectors": [],
+      "problem": [
+        "访问受限",
+        "https://www.caict.ac.cn/kxyj/qwfb/bps/",
+        "HTTP 及 Chrome 均为 412，站点提示触发访问防护并要求稍后重试。",
+        "人工确认出口是否被限制，联系机构获取公开白皮书订阅入口。"
+      ],
+      "remaining_scope": null,
+      "evidence_files": [
+        "caict-browser.json",
+        "caict-probe.json"
+      ]
+    },
+    {
+      "candidate": "opengauss",
+      "name": "openGauss",
+      "group": "C",
+      "status": "implemented",
+      "collectors": [
+        {
+          "slug": "opengauss_security",
+          "node": "jp02",
+          "name": "openGauss 产品安全公告",
+          "url": "https://opengauss.org/zh/security-advisories/",
+          "content_scope": "official_security_bulletin_and_fix_metadata",
+          "interval_seconds": 43200,
+          "max_current_entries": 15
+        }
+      ],
+      "problem": null,
+      "remaining_scope": null,
+      "evidence_files": [
+        "opengauss-browser.json",
+        "opengauss_correct-more-browser.json",
+        "opengauss_current-browser.json",
+        "opengauss-probe.json",
+        "opengauss_api-probe.json",
+        "opengauss_current-probe.json"
+      ]
+    }
+  ]
+}

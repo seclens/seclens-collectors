@@ -1,0 +1,36 @@
+{
+  "name": "Rocky Linux 安全公告",
+  "slug": "rocky_linux_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "Rocky Enterprise Software Foundation",
+    "homepage": "https://errata.rockylinux.org/api/v2/advisories:rss",
+    "primary_basis": "product maintainer or original publishing organization",
+    "feed_url": "https://errata.rockylinux.org/api/v2/advisories:rss"
+  },
+  "collection": {
+    "adapter": "feed",
+    "allowed_hosts": [
+      "errata.rockylinux.org"
+    ],
+    "max_entries": 15,
+    "content_scope": "official_security_feed_summary",
+    "match_pattern": "^RLSA-"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Rocky Linux 安全公告",
+    "source_order": 300
+  }
+}

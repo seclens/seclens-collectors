@@ -1,0 +1,36 @@
+{
+  "name": "Qualcomm 月度安全公告",
+  "slug": "qualcomm_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "Qualcomm Product Security",
+    "homepage": "https://docs.qualcomm.com/product/publicresources/securitybulletin/",
+    "primary_basis": "product maintainer or original publishing organization",
+    "index_url": "https://docs.qualcomm.com/product/publicresources/securitybulletin/",
+    "data_url": "https://docs.qualcomm.com/bundle/publicresource/GetCollection/securitybulletin/?id=securitybulletin&type="
+  },
+  "collection": {
+    "adapter": "qualcomm",
+    "allowed_hosts": [
+      "docs.qualcomm.com"
+    ],
+    "max_entries": 3,
+    "content_scope": "official_monthly_chipset_security_bulletin"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Qualcomm 月度安全公告",
+    "source_order": 347
+  }
+}

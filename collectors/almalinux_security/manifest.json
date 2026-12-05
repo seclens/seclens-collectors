@@ -1,0 +1,36 @@
+{
+  "name": "AlmaLinux 安全公告",
+  "slug": "almalinux_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "86400",
+  "language": "en",
+  "source": {
+    "publisher": "AlmaLinux OS Foundation",
+    "homepage": "https://errata.almalinux.org/",
+    "primary_basis": "product maintainer or original publishing organization",
+    "index_url": "https://errata.almalinux.org/",
+    "data_url": "https://errata.almalinux.org/errata.json"
+  },
+  "collection": {
+    "adapter": "alma",
+    "allowed_hosts": [
+      "errata.almalinux.org"
+    ],
+    "max_entries": 25,
+    "content_scope": "official_security_metadata_with_package_sample"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "AlmaLinux 安全公告",
+    "source_order": 323
+  }
+}

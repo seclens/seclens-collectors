@@ -1,0 +1,50 @@
+{
+  "name": "银河麒麟 CVE 安全通告",
+  "slug": "kylin_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "3600",
+  "language": "zh",
+  "source": {
+    "publisher": "Kylin Software",
+    "homepage": "https://support.kylinos.cn/#/security/cve",
+    "primary_basis": "product maintainer or original publishing organization",
+    "index_url": "https://support.kylinos.cn/#/security/cve",
+    "data_url": "https://support.kylinos.cn/protalweb/security/cve/list"
+  },
+  "collection": {
+    "adapter": "kylin",
+    "allowed_hosts": [
+      "support.kylinos.cn"
+    ],
+    "max_entries": 15,
+    "content_scope": "official_cve_description_metadata",
+    "method": "POST",
+    "request_json": {
+      "row": 15,
+      "page": 1,
+      "query": "",
+      "productId": "",
+      "arch": "",
+      "timeStart": "",
+      "timeEnd": "",
+      "update_time_start": "",
+      "update_time_end": "",
+      "sortord": "public_date",
+      "sortOrder": "desc"
+    }
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "银河麒麟 CVE 安全通告",
+    "source_order": 321
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "致远互联安全补丁公告",
+  "slug": "seeyon_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "43200",
+  "language": "zh",
+  "source": {
+    "publisher": "Seeyon",
+    "homepage": "https://cloud.seeyon.com/community/safety-column/security-patch",
+    "primary_basis": "product maintainer or original publishing organization",
+    "index_url": "https://cloud.seeyon.com/community/safety-column/security-patch",
+    "data_url": "https://supportapi.seeyon.com/security/security/patches/findByTypeList"
+  },
+  "collection": {
+    "adapter": "seeyon",
+    "allowed_hosts": [
+      "cloud.seeyon.com"
+    ],
+    "max_entries": 10,
+    "content_scope": "official_public_patch_advisory_fields"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "致远互联安全补丁公告",
+    "source_order": 349
+  }
+}

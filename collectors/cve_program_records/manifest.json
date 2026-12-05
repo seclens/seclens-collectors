@@ -1,0 +1,36 @@
+{
+  "name": "CVE Program 原始记录",
+  "slug": "cve_program_records",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "CVE Program",
+    "homepage": "https://www.cve.org/Downloads",
+    "primary_basis": "product maintainer or original publishing organization",
+    "index_url": "https://www.cve.org/Downloads",
+    "data_url": "https://api.github.com/repos/CVEProject/cvelistV5/releases?per_page=50"
+  },
+  "collection": {
+    "adapter": "cve_program",
+    "allowed_hosts": [
+      "www.cve.org"
+    ],
+    "max_entries": 30,
+    "content_scope": "official_published_or_rejected_cve_record"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "CVE Program 原始记录",
+    "source_order": 324
+  }
+}

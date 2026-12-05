@@ -1,0 +1,36 @@
+{
+  "name": "Apache Solr 安全公告",
+  "slug": "apache_solr_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "Apache Solr Project",
+    "homepage": "https://solr.apache.org/security-news.html",
+    "primary_basis": "product maintainer or original publishing organization",
+    "index_url": "https://solr.apache.org/security-news.html"
+  },
+  "collection": {
+    "adapter": "sections",
+    "allowed_hosts": [
+      "solr.apache.org"
+    ],
+    "max_entries": 15,
+    "content_scope": "official_vulnerability_section",
+    "heading_selector": "h2,h3"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Apache Solr 安全公告",
+    "source_order": 310
+  }
+}

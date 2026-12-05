@@ -1,0 +1,37 @@
+{
+  "name": "Patchstack 原始漏洞披露与分析",
+  "slug": "patchstack_research",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "Patchstack",
+    "homepage": "https://patchstack.com/feed/1.xml",
+    "primary_basis": "publisher-authored technical research or coordinated disclosure; not a claim that every vulnerability was discovered by this publisher",
+    "feed_url": "https://patchstack.com/feed/1.xml"
+  },
+  "collection": {
+    "adapter": "feed",
+    "allowed_hosts": [
+      "patchstack.com"
+    ],
+    "max_entries": 15,
+    "content_scope": "publisher_vulnerability_disclosure_or_analysis_feed",
+    "match_pattern": "CVE-|Vulnerabilit|RCE|Injection|Escalation|Bypass",
+    "exclude_pattern": "Weekly|Monthly|Roundup"
+  },
+  "topics": [
+    "security-research",
+    "wordpress"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Patchstack 原始漏洞披露与分析",
+    "source_order": 341
+  }
+}

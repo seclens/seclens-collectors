@@ -1,0 +1,50 @@
+{
+  "name": "深信服产品安全公告",
+  "slug": "sangfor_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "43200",
+  "language": "zh",
+  "source": {
+    "publisher": "Sangfor PSIRT",
+    "homepage": "https://www.sangfor.com.cn/sec_center/bulletins",
+    "primary_basis": "product maintainer or original publishing organization",
+    "index_url": "https://www.sangfor.com.cn/sec_center/bulletins",
+    "data_url": "https://www.sangfor.com.cn/api/sf-os-document/openapi/dataManage/list"
+  },
+  "collection": {
+    "adapter": "sangfor",
+    "allowed_hosts": [
+      "www.sangfor.com.cn"
+    ],
+    "max_entries": 15,
+    "content_scope": "official_security_advisory_content",
+    "method": "POST",
+    "request_json": {
+      "moduleType": "91ca821484911ecaac1fefcaa35fd11",
+      "statusFlow": 5,
+      "title": "",
+      "year": "",
+      "pageNo": 1,
+      "pageSize": 15
+    },
+    "request_headers": {
+      "site-id": "1684919726105",
+      "reqbycustom": "reqByCustom",
+      "Referer": "https://www.sangfor.com.cn/sec_center/bulletins"
+    }
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "深信服产品安全公告",
+    "source_order": 320
+  }
+}

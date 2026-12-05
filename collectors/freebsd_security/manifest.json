@@ -1,0 +1,38 @@
+{
+  "name": "FreeBSD 安全公告",
+  "slug": "freebsd_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "FreeBSD Security Team",
+    "homepage": "https://www.freebsd.org/security/feed.xml",
+    "primary_basis": "product maintainer or original publishing organization",
+    "feed_url": "https://www.freebsd.org/security/feed.xml"
+  },
+  "collection": {
+    "adapter": "feed",
+    "allowed_hosts": [
+      "www.freebsd.org",
+      "www.FreeBSD.org"
+    ],
+    "max_entries": 15,
+    "content_scope": "official_signed_advisory_text",
+    "match_pattern": "^FreeBSD-SA-",
+    "text_details": true
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "FreeBSD 安全公告",
+    "source_order": 301
+  }
+}

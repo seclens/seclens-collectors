@@ -1,0 +1,37 @@
+{
+  "name": "Envoy 官方安全公告",
+  "slug": "envoy_security_advisories",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "envoyproxy/envoy",
+    "homepage": "https://github.com/envoyproxy/envoy/security/advisories",
+    "primary_basis": "product maintainer or original publishing organization",
+    "index_url": "https://github.com/envoyproxy/envoy/security/advisories",
+    "repository": "envoyproxy/envoy",
+    "api_url": "https://api.github.com/repos/envoyproxy/envoy/security-advisories"
+  },
+  "collection": {
+    "adapter": "github",
+    "allowed_hosts": [
+      "github.com"
+    ],
+    "max_entries": 15,
+    "content_scope": "official_public_security_content"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Envoy 官方安全公告",
+    "source_order": 318
+  }
+}

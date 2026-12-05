@@ -1,0 +1,38 @@
+{
+  "name": "Wordfence 原始漏洞研究",
+  "slug": "wordfence_research",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "Wordfence",
+    "homepage": "https://www.wordfence.com/blog/feed/",
+    "primary_basis": "publisher-authored technical research or coordinated disclosure; not a claim that every vulnerability was discovered by this publisher",
+    "feed_url": "https://www.wordfence.com/blog/feed/"
+  },
+  "collection": {
+    "adapter": "feed",
+    "allowed_hosts": [
+      "www.wordfence.com",
+      "wordfence.com"
+    ],
+    "max_entries": 10,
+    "content_scope": "publisher_vulnerability_research_feed",
+    "match_pattern": "Vulnerabilit|CVE-|Compromise|Backdoor|Malware|Exploit",
+    "exclude_pattern": "Weekly|Monthly|Roundup|Report \\("
+  },
+  "topics": [
+    "security-research",
+    "wordpress"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Wordfence 原始漏洞研究",
+    "source_order": 339
+  }
+}

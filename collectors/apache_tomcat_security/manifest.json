@@ -1,0 +1,40 @@
+{
+  "name": "Apache Tomcat 9/10/11 安全公告",
+  "slug": "apache_tomcat_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "Apache Tomcat Project",
+    "homepage": "https://tomcat.apache.org/security-11.html",
+    "primary_basis": "product maintainer or original publishing organization",
+    "index_url": "https://tomcat.apache.org/security-11.html"
+  },
+  "collection": {
+    "adapter": "tomcat",
+    "allowed_hosts": [
+      "tomcat.apache.org"
+    ],
+    "max_entries": 15,
+    "content_scope": "official_vulnerability_section",
+    "index_urls": [
+      "https://tomcat.apache.org/security-11.html",
+      "https://tomcat.apache.org/security-10.html",
+      "https://tomcat.apache.org/security-9.html"
+    ]
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Apache Tomcat 9/10/11 安全公告",
+    "source_order": 307
+  }
+}

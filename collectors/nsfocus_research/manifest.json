@@ -1,0 +1,38 @@
+{
+  "name": "绿盟科技原始技术分析摘要",
+  "slug": "nsfocus_research",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "43200",
+  "language": "zh",
+  "source": {
+    "publisher": "NSFOCUS",
+    "homepage": "https://blog.nsfocus.net/",
+    "primary_basis": "product maintainer or original publishing organization",
+    "index_url": "https://blog.nsfocus.net/",
+    "data_url": "https://blog.nsfocus.net/wp-json/wp/v2/posts?per_page=50"
+  },
+  "collection": {
+    "adapter": "wordpress",
+    "allowed_hosts": [
+      "blog.nsfocus.net"
+    ],
+    "max_entries": 10,
+    "content_scope": "publisher_technical_analysis_excerpt",
+    "match_pattern": "研究|分析|威胁狩猎|溯源|技术|实践",
+    "exclude_pattern": "译文|转载|周报|月报|通告|快讯|获奖|亮相|活动|年会"
+  },
+  "topics": [
+    "security-research",
+    "publisher-analysis"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "绿盟科技原始技术分析摘要",
+    "source_order": 337
+  }
+}

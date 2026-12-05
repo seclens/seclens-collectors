@@ -1,0 +1,39 @@
+{
+  "name": "CNCERT 原始预警与研究报告",
+  "slug": "cncert_research",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "43200",
+  "language": "zh",
+  "source": {
+    "publisher": "CNCERT/CC",
+    "homepage": "https://www.cert.org.cn/",
+    "primary_basis": "product maintainer or original publishing organization",
+    "index_url": "https://www.cert.org.cn/"
+  },
+  "collection": {
+    "adapter": "index",
+    "allowed_hosts": [
+      "www.cert.org.cn"
+    ],
+    "max_entries": 8,
+    "content_scope": "issuer_original_public_research_report",
+    "link_selector": "a[href*='/portal/yjtb/eydmtb/'],a[href*='/portal/tsbg/']",
+    "url_pattern": "/20\\d{2}/",
+    "detail_selector": ".detail",
+    "title_selector": ".detail_title"
+  },
+  "topics": [
+    "security-research",
+    "publisher-analysis"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "CNCERT 原始预警与研究报告",
+    "source_order": 335
+  }
+}

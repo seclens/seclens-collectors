@@ -1,0 +1,40 @@
+{
+  "name": "openGauss 产品安全公告",
+  "slug": "opengauss_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "openGauss Security",
+    "homepage": "https://opengauss.org/zh/security-advisories/",
+    "primary_basis": "product maintainer or original publishing organization",
+    "index_url": "https://opengauss.org/zh/security-advisories/",
+    "data_url": "https://opengauss.org/api-cve/v1/gauss/sa?pageNum=1&pageSize=15&searchName=&years=0&cveLevel=0&releaseFlag=2"
+  },
+  "collection": {
+    "adapter": "opengauss",
+    "allowed_hosts": [
+      "opengauss.org"
+    ],
+    "max_entries": 15,
+    "content_scope": "official_security_bulletin_and_fix_metadata",
+    "detail_api": "https://opengauss.org/api-cve/v1/gauss/sa/detail?gaussSaNum=",
+    "request_headers": {
+      "Referer": "https://opengauss.org/zh/security-advisories/"
+    }
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "openGauss 产品安全公告",
+    "source_order": 343
+  }
+}
