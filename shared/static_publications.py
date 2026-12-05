@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 import math
 import re
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from urllib.parse import quote, urljoin, urlsplit
 
 from bs4 import BeautifulSoup
@@ -347,12 +347,21 @@ def cac(manifest, client):
         if byline.get_text("", strip=True).replace(" ", "") != "来源：中国网信网":
             continue
         date = detail.select_one("#pubtime")
+        published = None
+        if date:
+            published = (
+                datetime.strptime(
+                    re.sub(r"\s+", "", date.get_text()), "%Y年%m月%d日%H:%M"
+                )
+                .replace(tzinfo=timezone(timedelta(hours=8)))
+                .isoformat()
+            )
         rows.append(
             {
                 "id": url,
                 "url": url,
                 "title": title,
-                "published": date.get_text(" ", strip=True) if date else None,
+                "published": published,
                 "body": readable(body),
             }
         )

@@ -1,7 +1,7 @@
 {
   "name": "国家网信办原创网络安全公告",
   "slug": "cac_security_notices",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "entrypoint": "collector:main",
   "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
   "schedule": "43200",

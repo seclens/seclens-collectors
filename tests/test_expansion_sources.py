@@ -99,7 +99,7 @@ def test_cac_skips_republished_articles_instead_of_labelling_them_original():
         {
             index: '<li><h5><a href="/one">Original notice</a></h5></li><li><h5><a href="/two">Reprinted story</a></h5></li>',
             index
-            + "one": '<span id="source">来源：中国网信网</span><div id="BodyLabel">Original security notice</div>',
+            + "one": '<span id="source">来源：中国网信网</span><span id="pubtime">2026年08月06日 17:00</span><div id="BodyLabel">Original security notice</div>',
             index
             + "two": '<span id="source">来源：新华社</span><div id="BodyLabel">Reprinted news</div>',
         }
@@ -108,6 +108,7 @@ def test_cac_skips_republished_articles_instead_of_labelling_them_original():
         {"source": {"index_url": index}, "collection": {"max_entries": 8}}, client
     )
     assert [r["title"] for r in rows] == ["Original notice"]
+    assert rows[0]["published"] == "2026-08-06T17:00:00+08:00"
 
 
 def test_struts_sorts_bulletin_numbers_rather_than_unrelated_cms_page_ids():
