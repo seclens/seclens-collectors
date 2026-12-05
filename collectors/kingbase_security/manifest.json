@@ -14,7 +14,8 @@
   "collection": {
     "link_selector": "a[href^=\"/service/details_514_\"]",
     "detail_selector": ".ctn1 .con",
-    "max_entries": 20
+    "max_entries": 20,
+    "row_tag": "ul"
   },
   "topics": [
     "security-advisory"

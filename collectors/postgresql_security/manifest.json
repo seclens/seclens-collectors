@@ -15,7 +15,8 @@
     "link_selector": "a[href^=\"/support/security/CVE-\"]",
     "detail_selector": "#pgContentWrap",
     "detail_title_selector": "#pgContentWrap h1",
-    "max_entries": 20
+    "max_entries": 20,
+    "date_selector": "#pgContentWrap table tbody tr td:last-child"
   },
   "topics": [
     "security-advisory"

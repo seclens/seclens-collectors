@@ -170,7 +170,9 @@ def run_index(slug):
         if urlsplit(url).hostname != urlsplit(index).hostname:
             raise ValueError("Unexpected off-site advisory detail")
         container = (
-            anchor.find_parent(class_=cfg["row_class"])
+            anchor.find_parent(cfg["row_tag"])
+            if cfg.get("row_tag")
+            else anchor.find_parent(class_=cfg["row_class"])
             if cfg.get("row_class")
             else anchor.parent
         )
@@ -209,6 +211,14 @@ def run_index(slug):
             announced = detail.find("dt", string=re.compile("Announced", re.I))
             if announced and (date_node := announced.find_next_sibling("dd")):
                 published = date_node.get_text(" ", strip=True)
+        if not published and cfg.get("date_selector"):
+            dates = [
+                n.get_text(" ", strip=True) for n in detail.select(cfg["date_selector"])
+            ]
+            dates = [
+                value for value in dates if re.fullmatch(r"20\d{2}-\d{2}-\d{2}", value)
+            ]
+            published = min(dates) if dates else None
         identifier = urlsplit(url).path.rstrip("/").rsplit("/", 1)[-1]
         items.append(item(slug, identifier, url, title, body, published))
     finish(slug, items, state)

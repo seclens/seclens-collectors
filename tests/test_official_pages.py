@@ -271,3 +271,33 @@ def test_samr_classifies_real_recall_as_vehicle_safety(runtime, monkeypatch):
     )
     assert captured[0]["topics"] == ["vehicle-safety", "product-recall"]
     assert captured[0]["extra"]["recall_numbers"] == ["S2026M0100V"]
+
+
+@pytest.mark.parametrize(
+    "slug,index,detail,expected",
+    [
+        (
+            "kingbase_security",
+            '<ul><li><a href="/service/details_514_441.html">Kingbase-security-2024-0007</a></li><li>2024-07-08</li></ul>',
+            '<div class="ctn1"><div class="con">Official advisory with affected versions, fixes, and CVE-2024-12345.</div></div>',
+            "2024-07-07T16:00:00+00:00",
+        ),
+        (
+            "postgresql_security",
+            '<a href="/support/security/CVE-2026-12345/">CVE-2026-12345</a>',
+            '<div id="pgContentWrap"><h1>CVE-2026-12345</h1><p>PostgreSQL official affected versions and mitigation.</p><table><tbody><tr><td>18</td><td>18.7</td><td>2026-11-12</td></tr></tbody></table></div>',
+            "2026-11-12T00:00:00+00:00",
+        ),
+    ],
+)
+def test_vendor_publication_dates_are_not_replaced_with_collection_time(
+    runtime, monkeypatch, slug, index, detail, expected
+):
+    replies = [index, detail]
+    monkeypatch.setattr(pages.PublicClient, "get", lambda *a, **kw: replies.pop(0))
+    captured = []
+    monkeypatch.setattr(
+        pages, "finish", lambda slug, records, state: captured.extend(records)
+    )
+    pages.run_index(slug)
+    assert captured[0]["content"]["published_at"] == expected
