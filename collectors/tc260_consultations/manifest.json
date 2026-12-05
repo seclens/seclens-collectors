@@ -1,14 +1,15 @@
 {
   "name": "TC260 Consultations Collector",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "slug": "tc260_consultations",
   "entrypoint": "collector:main",
-  "description": "Collects public consultation notices from TC260.",
+  "description": "Collect all current public TC260 consultations and official project/draft fields through the current website API, with acknowledgment-gated fingerprints.",
   "schedule": "14400",
   "source": {
     "publisher": "全国网络安全标准化技术委员会",
     "homepage": "https://www.tc260.org.cn/",
-    "feed_url": "https://www.tc260.org.cn/portal/suggestion"
+    "feed_url": "https://www.tc260.org.cn/tc260/bzzqyj/yjzj_list.shtml",
+    "data_url": "https://www.tc260.org.cn/tc260-webapp/api/projectOpinion/list"
   },
   "runtime": {},
   "ui": {
@@ -18,5 +19,6 @@
     "group_order": 20,
     "source_title": "TC260 标准征求意见",
     "source_order": 20
-  }
+  },
+  "language": "zh"
 }
