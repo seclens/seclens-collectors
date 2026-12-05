@@ -1,0 +1,31 @@
+{
+  "name": "NGINX 安全技术动态",
+  "version": "1.0.0",
+  "slug": "nginx_security_blog",
+  "entrypoint": "collector:main",
+  "description": "Incremental collection from the official public channel; delivery checkpoints require complete ingest acknowledgement.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "F5 / NGINX",
+    "homepage": "https://blog.nginx.org/",
+    "feed_url": "https://blog.nginx.org/feed"
+  },
+  "topics": [
+    "security-research",
+    "enterprise-infrastructure"
+  ],
+  "collection": {
+    "require_nonempty": true,
+    "max_entries": 30,
+    "match_pattern": "security|vulnerab|CVE-|TLS|crypto|quantum|attack|risk|WAF|auth|supply.chain"
+  },
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "NGINX 安全技术动态",
+    "source_order": 107
+  }
+}

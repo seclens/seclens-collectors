@@ -1,0 +1,33 @@
+{
+  "name": "Jenkins 安全公告",
+  "version": "1.0.0",
+  "slug": "jenkins_security",
+  "entrypoint": "collector:main",
+  "description": "Incremental collection from the official public channel; delivery checkpoints require complete ingest acknowledgement.",
+  "schedule": "14400",
+  "language": "en",
+  "source": {
+    "publisher": "Jenkins Project",
+    "homepage": "https://www.jenkins.io/security/advisories/",
+    "feed_url": "https://www.jenkins.io/security/advisories/rss.xml"
+  },
+  "topics": [
+    "security-advisory",
+    "devsecops"
+  ],
+  "collection": {
+    "require_nonempty": true,
+    "max_entries": 12,
+    "detail_selector": ".body .col-lg-9",
+    "detail_interval_seconds": 1,
+    "detail_cache_seconds": 86400
+  },
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Jenkins 安全公告",
+    "source_order": 104
+  }
+}

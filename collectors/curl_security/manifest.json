@@ -1,0 +1,27 @@
+{
+  "name": "curl / libcurl 安全公告",
+  "version": "1.0.0",
+  "slug": "curl_security",
+  "entrypoint": "collector:main",
+  "description": "Incremental collection from the official public channel; delivery checkpoints require complete ingest acknowledgement.",
+  "schedule": "86400",
+  "language": "en",
+  "source": {
+    "publisher": "curl project",
+    "homepage": "https://curl.se/docs/security.html",
+    "api_url": "https://curl.se/docs/vuln.json"
+  },
+  "topics": [
+    "security-advisory",
+    "open-source"
+  ],
+  "collection": {},
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "curl / libcurl 安全公告",
+    "source_order": 120
+  }
+}

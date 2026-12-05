@@ -1,0 +1,30 @@
+{
+  "name": "AWS 安全研究与实践",
+  "version": "1.0.0",
+  "slug": "aws_security_blog",
+  "entrypoint": "collector:main",
+  "description": "Incremental collection from the official public channel; delivery checkpoints require complete ingest acknowledgement.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Amazon Web Services",
+    "homepage": "https://aws.amazon.com/blogs/security/",
+    "feed_url": "https://aws.amazon.com/blogs/security/feed/"
+  },
+  "topics": [
+    "security-research",
+    "cloud-security"
+  ],
+  "collection": {
+    "require_nonempty": true,
+    "max_entries": 30
+  },
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "AWS 安全研究与实践",
+    "source_order": 102
+  }
+}

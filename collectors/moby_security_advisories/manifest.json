@@ -1,0 +1,31 @@
+{
+  "name": "moby 官方安全公告",
+  "version": "1.0.0",
+  "slug": "moby_security_advisories",
+  "entrypoint": "collector:main",
+  "description": "Incremental collection from the official public channel; delivery checkpoints require complete ingest acknowledgement.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "moby/moby",
+    "homepage": "https://github.com/moby/moby/security/advisories",
+    "repository": "moby/moby",
+    "api_url": "https://api.github.com/repos/moby/moby/security-advisories"
+  },
+  "topics": [
+    "security-advisory",
+    "open-source"
+  ],
+  "collection": {
+    "bootstrap_entries": 20,
+    "max_pages": 5
+  },
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "moby 官方安全公告",
+    "source_order": 114
+  }
+}

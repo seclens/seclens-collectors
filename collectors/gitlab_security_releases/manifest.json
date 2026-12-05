@@ -1,0 +1,30 @@
+{
+  "name": "GitLab 安全版本公告",
+  "version": "1.0.0",
+  "slug": "gitlab_security_releases",
+  "entrypoint": "collector:main",
+  "description": "Incremental collection from the official public channel; delivery checkpoints require complete ingest acknowledgement.",
+  "schedule": "14400",
+  "language": "en",
+  "source": {
+    "publisher": "GitLab",
+    "homepage": "https://about.gitlab.com/releases/categories/releases/",
+    "feed_url": "https://about.gitlab.com/security-releases.xml"
+  },
+  "topics": [
+    "security-advisory",
+    "devsecops"
+  ],
+  "collection": {
+    "require_nonempty": true,
+    "max_entries": 30
+  },
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "GitLab 安全版本公告",
+    "source_order": 105
+  }
+}

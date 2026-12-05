@@ -58,3 +58,12 @@ and memory. Enable the JP02 timer only after successful first ingestion.
 Rollback: stop the JP02 timer and wait for its service, disable JP02 ownership
 of the migrated slugs, then restore domestic ownership. Retain all checkpoints
 and confirmed database records. Revoke the JP02 token if retiring the node.
+
+## December 5 product expansion
+
+The subsequent [product coverage expansion](source-expansion-2026-12.md) adds
+23 sources to this node. The example profile now includes 31 slugs. The eight
+sources above describe the initial handover; retain their production schedule
+overrides and state when extending the profile and the existing scoped token.
+The expansion does not move any additional domestic sources or change this
+node's resource ceilings and protected business services.

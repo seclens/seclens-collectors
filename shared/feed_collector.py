@@ -109,6 +109,11 @@ def run_feed(slug: str) -> None:
     entries = parse_feed(response.text, url)
     if settings.get("require_nonempty") and not entries:
         raise ValueError("Official feed unexpectedly contains no entries")
+    if pattern := settings.get("match_pattern"):
+        entries = [e for e in entries if re.search(pattern, e["title"], re.I)]
+    # Limit initial history, without changing the established feed adapters.
+    if settings.get("max_entries"):
+        entries = entries[: int(settings["max_entries"])]
     detail_cache = state.setdefault("details", {}) if settings else {}
     items = []
     last_detail_request = None
@@ -209,6 +214,6 @@ def build_item(
             "language": manifest.get("language", "en"),
         },
         "labels": ["official-source"],
-        "topics": ["security-advisory"],
+        "topics": manifest.get("topics", ["security-advisory"]),
         "fetched_at": now_utc_iso(),
     }

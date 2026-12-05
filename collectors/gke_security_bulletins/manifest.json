@@ -1,0 +1,31 @@
+{
+  "name": "GKE 安全公告",
+  "version": "1.0.0",
+  "slug": "gke_security_bulletins",
+  "entrypoint": "collector:main",
+  "description": "Incremental collection from the official public channel; delivery checkpoints require complete ingest acknowledgement.",
+  "schedule": "14400",
+  "language": "en",
+  "source": {
+    "publisher": "Google Cloud",
+    "homepage": "https://cloud.google.com/kubernetes-engine",
+    "feed_url": "https://cloud.google.com/feeds/kubernetes-engine-security-bulletins.xml"
+  },
+  "topics": [
+    "security-advisory",
+    "cloud-security",
+    "kubernetes"
+  ],
+  "collection": {
+    "require_nonempty": true,
+    "max_entries": 30
+  },
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "GKE 安全公告",
+    "source_order": 101
+  }
+}

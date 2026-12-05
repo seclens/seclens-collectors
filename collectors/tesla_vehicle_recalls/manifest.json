@@ -1,0 +1,38 @@
+{
+  "name": "Tesla 美国车辆安全召回",
+  "version": "1.0.0",
+  "slug": "tesla_vehicle_recalls",
+  "entrypoint": "collector:main",
+  "description": "Incremental collection from the official public channel; delivery checkpoints require complete ingest acknowledgement.",
+  "schedule": "86400",
+  "language": "en",
+  "source": {
+    "publisher": "NHTSA / Tesla",
+    "homepage": "https://www.nhtsa.gov/recalls",
+    "api_url": "https://api.nhtsa.gov/recalls/recallsByVehicle"
+  },
+  "topics": [
+    "vehicle-safety",
+    "product-recall"
+  ],
+  "collection": {
+    "region": "US",
+    "models": [
+      "MODEL S",
+      "MODEL X",
+      "MODEL 3",
+      "MODEL Y",
+      "CYBERTRUCK"
+    ],
+    "model_years": "first production year through current year + 1",
+    "request_interval_seconds": 1
+  },
+  "runtime": {},
+  "ui": {
+    "group_slug": "vehicle_safety",
+    "group_title": "车辆安全与召回",
+    "group_order": 60,
+    "source_title": "Tesla 美国车辆安全召回",
+    "source_order": 122
+  }
+}

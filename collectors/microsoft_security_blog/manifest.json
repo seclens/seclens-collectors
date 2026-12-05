@@ -1,0 +1,30 @@
+{
+  "name": "Microsoft 安全研究",
+  "version": "1.0.0",
+  "slug": "microsoft_security_blog",
+  "entrypoint": "collector:main",
+  "description": "Incremental collection from the official public channel; delivery checkpoints require complete ingest acknowledgement.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Microsoft",
+    "homepage": "https://www.microsoft.com/en-us/security/blog/",
+    "feed_url": "https://www.microsoft.com/en-us/security/blog/feed/"
+  },
+  "topics": [
+    "security-research",
+    "threat-intelligence"
+  ],
+  "collection": {
+    "require_nonempty": true,
+    "max_entries": 30
+  },
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Microsoft 安全研究",
+    "source_order": 103
+  }
+}

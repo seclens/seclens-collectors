@@ -1,0 +1,31 @@
+{
+  "name": "minio 官方安全公告",
+  "version": "1.0.0",
+  "slug": "minio_security_advisories",
+  "entrypoint": "collector:main",
+  "description": "Incremental collection from the official public channel; delivery checkpoints require complete ingest acknowledgement.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "minio/minio",
+    "homepage": "https://github.com/minio/minio/security/advisories",
+    "repository": "minio/minio",
+    "api_url": "https://api.github.com/repos/minio/minio/security-advisories"
+  },
+  "topics": [
+    "security-advisory",
+    "open-source"
+  ],
+  "collection": {
+    "bootstrap_entries": 20,
+    "max_pages": 5
+  },
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "minio 官方安全公告",
+    "source_order": 117
+  }
+}

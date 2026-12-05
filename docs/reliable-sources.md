@@ -41,3 +41,7 @@ JP02 的首批轻量节点配置、业务服务保留边界及迁移步骤见 `d
 CNNVD 官网前端已将 API 前缀改为 `/cnnvdweb`，接口返回 code=5111 要求签名参数。2026-12-04 已从官方前端还原匿名游客签名流程（`/cnnvdweb/tourist/sign`），公告列表与公告详情可用，见 `shared/cnnvd_signing.py` 和 `collectors/cnnvd_announcement/`。漏洞库旧列表接口已退役；新链路为 `POST /homePage/searchVul`（签名 + `pv_code` Cookie，支持分页，total≈42.8 万）+ `POST /homePage/searchVulById`（记录 `id` 即详情 `vulId`），已实测可匿名采集；注意 `filterVul` 的 `id` 与详情 `vulId` 不是同一 ID 空间。XML 整包下载仍受权限控制。仍不能将业务错误码 200 HTTP 响应当成成功空数据。
 腾讯云对采集器返回 EO_Bot_Ssid 校验脚本，保持失败并等待官方接口/白名单；不执行校验脚本来绕过限制。其游标仅在入库确认后推进。
 政府采购返回 403，Seebug 上游返回 521；Chrome/THN 的现有网络出口不可达。需要来源授权/恢复或具备可达性的采集节点后再验收。
+
+## 主流企业与产品覆盖扩展
+
+2026-12 的 23 个新增来源、近期漏洞依据、尚未稳定接入的厂商清单、Tesla 地区与安全类别边界，以及 JP02 错峰/资源/回滚方式见 [覆盖扩展说明](source-expansion-2026-12.md)。JP02 example profile 扩为 31 个来源；实际启用数量以生产验收回执为准。

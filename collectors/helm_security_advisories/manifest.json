@@ -1,0 +1,31 @@
+{
+  "name": "helm 官方安全公告",
+  "version": "1.0.0",
+  "slug": "helm_security_advisories",
+  "entrypoint": "collector:main",
+  "description": "Incremental collection from the official public channel; delivery checkpoints require complete ingest acknowledgement.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "helm/helm",
+    "homepage": "https://github.com/helm/helm/security/advisories",
+    "repository": "helm/helm",
+    "api_url": "https://api.github.com/repos/helm/helm/security-advisories"
+  },
+  "topics": [
+    "security-advisory",
+    "open-source"
+  ],
+  "collection": {
+    "bootstrap_entries": 20,
+    "max_pages": 5
+  },
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "helm 官方安全公告",
+    "source_order": 115
+  }
+}

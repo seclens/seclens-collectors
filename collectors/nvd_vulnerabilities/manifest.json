@@ -1,0 +1,32 @@
+{
+  "name": "NVD CVE 漏洞与产品信息",
+  "version": "1.0.0",
+  "slug": "nvd_vulnerabilities",
+  "entrypoint": "collector:main",
+  "description": "Incremental collection from the official public channel; delivery checkpoints require complete ingest acknowledgement.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "NIST / NVD",
+    "homepage": "https://nvd.nist.gov/",
+    "api_url": "https://services.nvd.nist.gov/rest/json/cves/2.0"
+  },
+  "topics": [
+    "vulnerability"
+  ],
+  "collection": {
+    "bootstrap_lookback_hours": 1,
+    "max_window_hours": 6,
+    "window_max_records": 200,
+    "overlap_minutes": 5,
+    "request_interval_seconds": 6.2
+  },
+  "runtime": {},
+  "ui": {
+    "group_slug": "national_platforms",
+    "group_title": "国家级平台",
+    "group_order": 20,
+    "source_title": "NVD CVE 漏洞与产品信息",
+    "source_order": 121
+  }
+}
