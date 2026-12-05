@@ -1,0 +1,30 @@
+{
+  "name": "金仓数据库安全公告",
+  "version": "1.0.0",
+  "slug": "kingbase_security",
+  "entrypoint": "collector:main",
+  "description": "Official public channel with acknowledgement-gated incremental delivery.",
+  "schedule": "86400",
+  "language": "zh",
+  "source": {
+    "publisher": "Kingbase / 电科金仓",
+    "homepage": "https://www.kingbase.com.cn/service/notice.html",
+    "index_url": "https://www.kingbase.com.cn/service/notice.html"
+  },
+  "collection": {
+    "link_selector": "a[href^=\"/service/details_514_\"]",
+    "detail_selector": ".ctn1 .con",
+    "max_entries": 20
+  },
+  "topics": [
+    "security-advisory"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "金仓数据库安全公告",
+    "source_order": 200
+  }
+}

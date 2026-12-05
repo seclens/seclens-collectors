@@ -1,0 +1,31 @@
+{
+  "name": "PostgreSQL 安全漏洞公告",
+  "version": "1.0.0",
+  "slug": "postgresql_security",
+  "entrypoint": "collector:main",
+  "description": "Official public channel with acknowledgement-gated incremental delivery.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "PostgreSQL Global Development Group",
+    "homepage": "https://www.postgresql.org/support/security/",
+    "index_url": "https://www.postgresql.org/support/security/"
+  },
+  "collection": {
+    "link_selector": "a[href^=\"/support/security/CVE-\"]",
+    "detail_selector": "#pgContentWrap",
+    "detail_title_selector": "#pgContentWrap h1",
+    "max_entries": 20
+  },
+  "topics": [
+    "security-advisory"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "PostgreSQL 安全漏洞公告",
+    "source_order": 203
+  }
+}

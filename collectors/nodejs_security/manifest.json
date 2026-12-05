@@ -1,0 +1,33 @@
+{
+  "name": "Node.js 安全更新",
+  "version": "1.0.0",
+  "slug": "nodejs_security",
+  "entrypoint": "collector:main",
+  "description": "Incremental official feed; original content type and scope are retained.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Node.js Project",
+    "homepage": "https://nodejs.org/en/blog/vulnerability/",
+    "feed_url": "https://nodejs.org/en/feed/vulnerability.xml"
+  },
+  "collection": {
+    "require_nonempty": true,
+    "max_entries": 10,
+    "detail_selector": "main#main",
+    "detail_interval_seconds": 1,
+    "detail_cache_seconds": 86400
+  },
+  "topics": [
+    "security-advisory",
+    "open-source"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Node.js 安全更新",
+    "source_order": 220
+  }
+}

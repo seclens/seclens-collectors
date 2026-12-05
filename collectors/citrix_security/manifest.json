@@ -1,0 +1,29 @@
+{
+  "name": "Citrix / NetScaler / XenServer 安全公告",
+  "version": "1.0.0",
+  "slug": "citrix_security",
+  "entrypoint": "collector:main",
+  "description": "Uses the current public portal bulletin list and full public article API, not retired RSS. Anonymous domain routing header; no account credentials. Latest 30 listed bulletins, full issue/affected versions/resolution, cached details 24 hours. Public list completeness depends on the vendor portal.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Cloud Software Group / Citrix",
+    "homepage": "https://support.citrix.com/support-home/topic-article-list?trendingCategory=20&trendingTopicName=Security%20Bulletin"
+  },
+  "topics": [
+    "security-advisory",
+    "enterprise-infrastructure"
+  ],
+  "collection": {
+    "detail_cache_seconds": 86400,
+    "request_interval_seconds": 1
+  },
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Citrix / NetScaler / XenServer 安全公告",
+    "source_order": 240
+  }
+}

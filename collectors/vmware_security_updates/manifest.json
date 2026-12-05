@@ -1,0 +1,31 @@
+{
+  "name": "VMware 官方安全动态与 VMSA 修复指南",
+  "version": "1.0.0",
+  "slug": "vmware_security_updates",
+  "entrypoint": "collector:main",
+  "description": "Official VMware security blog and selected VMSA remediation guidance; not a complete VMSA index.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "VMware / Broadcom",
+    "homepage": "https://blogs.vmware.com/security/",
+    "feed_url": "https://blogs.vmware.com/security/feed/",
+    "guidance_repository": "vmware/vcf-security-and-compliance-guidelines"
+  },
+  "collection": {
+    "require_nonempty": true,
+    "max_entries": 20
+  },
+  "topics": [
+    "security-research",
+    "enterprise-infrastructure"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "VMware 官方安全动态与 VMSA 修复指南",
+    "source_order": 224
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "SAP 公开补丁日安全公告",
+  "version": "1.0.0",
+  "slug": "sap_security_notes",
+  "entrypoint": "collector:main",
+  "description": "Official public channel with acknowledgement-gated incremental delivery.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "SAP",
+    "homepage": "https://support.sap.com/en/my-support/knowledge-base/security-notes-news.html",
+    "index_url": "https://support.sap.com/en/my-support/knowledge-base/security-notes-news.html"
+  },
+  "collection": {
+    "recent_patch_months": 2,
+    "full_notes_require_customer_access": true
+  },
+  "topics": [
+    "security-advisory"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "SAP 公开补丁日安全公告",
+    "source_order": 206
+  }
+}

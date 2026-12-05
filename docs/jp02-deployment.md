@@ -67,3 +67,8 @@ sources above describe the initial handover; retain their production schedule
 overrides and state when extending the profile and the existing scoped token.
 The expansion does not move any additional domestic sources or change this
 node's resource ceilings and protected business services.
+
+The [second expansion](source-expansion-wave2-2026-12.md) adds 17 further
+public vendor, open-source and Chinese vehicle recall channels. The example
+profile now contains 48 sources. Preserve all existing 31 schedules and state;
+retain the same bounded service and protected Caddy/tfLink configuration.

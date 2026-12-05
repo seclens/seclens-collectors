@@ -1,0 +1,29 @@
+{
+  "name": "F5 BIG-IP / NGINX 产品安全公告",
+  "version": "1.0.0",
+  "slug": "f5_security",
+  "entrypoint": "collector:main",
+  "description": "Uses the current MyF5 public search and full public Knowledge article APIs. Retrieves anonymous framework metadata and the scoped public search grant fresh each run; no user login, persisted credentials or browser runtime. Includes the public weekly window, up to 500 results, full advisory and product/version tables. Fails if any detail is missing, restricted, unpublished or mismatched. A broken generated RSS URL is not used.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "F5 SIRT",
+    "homepage": "https://my.f5.com/manage/s/new-updated-articles"
+  },
+  "topics": [
+    "security-advisory",
+    "enterprise-infrastructure"
+  ],
+  "collection": {
+    "detail_cache_seconds": 86400,
+    "request_interval_seconds": 1
+  },
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "F5 BIG-IP / NGINX 产品安全公告",
+    "source_order": 241
+  }
+}

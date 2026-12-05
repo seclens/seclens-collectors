@@ -1,0 +1,31 @@
+{
+  "name": "Mozilla Firefox / Thunderbird 安全公告",
+  "version": "1.0.0",
+  "slug": "mozilla_security",
+  "entrypoint": "collector:main",
+  "description": "Official public channel with acknowledgement-gated incremental delivery.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Mozilla Foundation",
+    "homepage": "https://www.mozilla.org/en-US/security/advisories/",
+    "index_url": "https://www.mozilla.org/en-US/security/advisories/"
+  },
+  "collection": {
+    "link_selector": "article a[href*=\"/security/advisories/mfsa\"]",
+    "detail_selector": "article.mzp-c-article",
+    "detail_title_selector": "h1",
+    "max_entries": 15
+  },
+  "topics": [
+    "security-advisory"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Mozilla Firefox / Thunderbird 安全公告",
+    "source_order": 202
+  }
+}

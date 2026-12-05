@@ -1,0 +1,29 @@
+{
+  "name": "Siemens 工业产品安全公告",
+  "version": "1.0.0",
+  "slug": "siemens_security",
+  "entrypoint": "collector:main",
+  "description": "Official public channel with acknowledgement-gated incremental delivery.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Siemens ProductCERT",
+    "homepage": "https://cert-portal.siemens.com/productcert/csaf/provider-metadata.json",
+    "index_url": "https://cert-portal.siemens.com/productcert/csaf/provider-metadata.json"
+  },
+  "collection": {
+    "bootstrap_latest": 20,
+    "format": "CSAF 2.0 / ROLIE"
+  },
+  "topics": [
+    "security-advisory"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Siemens 工业产品安全公告",
+    "source_order": 209
+  }
+}

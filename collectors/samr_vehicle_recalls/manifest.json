@@ -1,0 +1,30 @@
+{
+  "name": "中国市场汽车安全召回",
+  "version": "1.0.0",
+  "slug": "samr_vehicle_recalls",
+  "entrypoint": "collector:main",
+  "description": "Official public channel with acknowledgement-gated incremental delivery.",
+  "schedule": "43200",
+  "language": "zh",
+  "source": {
+    "publisher": "市场监管总局缺陷产品召回技术中心",
+    "homepage": "https://www.samrdprc.org.cn/zhxx/jdczh/jdczh/index.html",
+    "index_url": "https://www.samrdprc.org.cn/zhxx/jdczh/jdczh/index.html"
+  },
+  "collection": {
+    "region": "CN",
+    "detail_cache_seconds": 86400
+  },
+  "topics": [
+    "vehicle-safety",
+    "product-recall"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vehicle_safety",
+    "group_title": "车辆安全与召回",
+    "group_order": 60,
+    "source_title": "中国市场汽车安全召回",
+    "source_order": 208
+  }
+}

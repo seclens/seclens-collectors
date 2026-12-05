@@ -1,0 +1,33 @@
+{
+  "name": "东方通产品安全升级公告",
+  "version": "1.0.0",
+  "slug": "tongtech_security",
+  "entrypoint": "collector:main",
+  "description": "Official public channel with acknowledgement-gated incremental delivery.",
+  "schedule": "43200",
+  "language": "zh",
+  "source": {
+    "publisher": "Tongtech / 东方通",
+    "homepage": "https://www.tongtech.com/news.html",
+    "index_url": "https://www.tongtech.com/news.html"
+  },
+  "collection": {
+    "link_selector": ".wenzi a[href*=\"newsDetail/\"]",
+    "row_class": "wenzi",
+    "title_selector": ".biaoti2",
+    "match_pattern": "安全|漏洞|补丁|加固",
+    "detail_selector": ".neirongxq",
+    "max_entries": 20
+  },
+  "topics": [
+    "security-advisory"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "东方通产品安全升级公告",
+    "source_order": 201
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "RustSec Rust 组件安全公告",
+  "version": "1.0.0",
+  "slug": "rustsec_advisories",
+  "entrypoint": "collector:main",
+  "description": "Incremental official feed; original content type and scope are retained.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Rust Secure Code Working Group",
+    "homepage": "https://rustsec.org/",
+    "feed_url": "https://rustsec.org/feed.xml"
+  },
+  "collection": {
+    "require_nonempty": true,
+    "max_entries": 30
+  },
+  "topics": [
+    "security-advisory",
+    "open-source"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "RustSec Rust 组件安全公告",
+    "source_order": 223
+  }
+}

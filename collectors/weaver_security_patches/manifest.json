@@ -1,0 +1,26 @@
+{
+  "name": "泛微 OA 安全补丁与版本更新",
+  "version": "1.0.0",
+  "slug": "weaver_security_patches",
+  "entrypoint": "collector:main",
+  "description": "Official public channel with acknowledgement-gated incremental delivery.",
+  "schedule": "43200",
+  "language": "zh",
+  "source": {
+    "publisher": "Weaver / 泛微",
+    "homepage": "https://www.weaver.com.cn/cs/securityDownload.html?src=cn",
+    "index_url": "https://www.weaver.com.cn/cs/securityDownload.html?src=cn"
+  },
+  "collection": {},
+  "topics": [
+    "security-advisory"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "泛微 OA 安全补丁与版本更新",
+    "source_order": 205
+  }
+}

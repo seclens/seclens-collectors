@@ -1,0 +1,26 @@
+{
+  "name": "OpenSSL 安全漏洞公告",
+  "version": "1.0.0",
+  "slug": "openssl_security",
+  "entrypoint": "collector:main",
+  "description": "Official public channel with acknowledgement-gated incremental delivery.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "OpenSSL Project",
+    "homepage": "https://openssl-library.org/news/vulnerabilities/",
+    "index_url": "https://openssl-library.org/news/vulnerabilities/"
+  },
+  "collection": {},
+  "topics": [
+    "security-advisory"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "OpenSSL 安全漏洞公告",
+    "source_order": 204
+  }
+}

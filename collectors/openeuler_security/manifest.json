@@ -1,0 +1,29 @@
+{
+  "name": "openEuler 操作系统安全公告",
+  "version": "1.0.0",
+  "slug": "openeuler_security",
+  "entrypoint": "collector:main",
+  "description": "Official public channel with acknowledgement-gated incremental delivery.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "openEuler Community",
+    "homepage": "https://www.openeuler.org/zh/security/security-bulletins/",
+    "index_url": "https://www.openeuler.org/zh/security/security-bulletins/"
+  },
+  "collection": {
+    "bootstrap_latest": 30,
+    "detail_cache_seconds": 86400
+  },
+  "topics": [
+    "security-advisory"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "openEuler 操作系统安全公告",
+    "source_order": 207
+  }
+}
