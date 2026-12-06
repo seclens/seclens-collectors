@@ -1,13 +1,24 @@
 {
   "ready_slugs": [
+    "nutanix_security",
     "veeam_security",
     "barracuda_security",
-    "dlink_security"
+    "dlink_security",
+    "ubiquiti_security",
+    "progress_security",
+    "manageengine_security",
+    "netskope_security"
   ],
   "overseas_slugs": [
+    "nutanix_security",
     "veeam_security",
     "barracuda_security",
-    "dlink_security"
+    "dlink_security",
+    "ubiquiti_security",
+    "manageengine_security",
+    "netskope_security"
   ],
-  "domestic_browser_slugs": []
+  "domestic_browser_slugs": [
+    "progress_security"
+  ]
 }

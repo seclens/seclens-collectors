@@ -1,0 +1,38 @@
+{
+  "name": "Progress 产品安全公告",
+  "slug": "progress_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Bounded first-party security publication catalog with acknowledgement-gated incremental delivery.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "Progress Software",
+    "homepage": "https://community.progress.com/",
+    "index_url": "https://community.progress.com/s/sitemap.xml",
+    "primary_basis": "Publisher-operated public product security advisories",
+    "candidate_id": 32
+  },
+  "collection": {
+    "mode": "progress_sitemap",
+    "allowed_hosts": [
+      "community.progress.com"
+    ],
+    "max_entries": 3,
+    "max_catalog_pages": 6,
+    "browser_required": true,
+    "link_pattern": "/s/article/[^/]*(?:security[-_ ](?:advisory|bulletin)|critical-security|CSB-|critical-vulnerabilit|product-alert)"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Progress 产品安全公告",
+    "source_order": 550
+  }
+}

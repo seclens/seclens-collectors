@@ -1,0 +1,36 @@
+{
+  "name": "Nutanix 产品安全公告",
+  "slug": "nutanix_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Bounded first-party security publication catalog with acknowledgement-gated incremental delivery.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "Nutanix",
+    "homepage": "https://www.nutanix.com/trust/security-advisories",
+    "index_url": "https://portal.nutanix.com/api/v1/pages/securityAdvisories",
+    "primary_basis": "Publisher-operated public product security advisories",
+    "candidate_id": 20
+  },
+  "collection": {
+    "mode": "nutanix_api",
+    "allowed_hosts": [
+      "portal.nutanix.com",
+      "download.nutanix.com"
+    ],
+    "max_entries": 5
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Nutanix 产品安全公告",
+    "source_order": 550
+  }
+}

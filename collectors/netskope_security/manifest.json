@@ -1,0 +1,39 @@
+{
+  "name": "Netskope 产品安全公告",
+  "slug": "netskope_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Bounded first-party security publication catalog with acknowledgement-gated incremental delivery.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "Netskope",
+    "homepage": "https://www.netskope.com/company/security-compliance-and-assurance/security-advisories-and-disclosures",
+    "index_url": "https://www.netskope.com/resources-sitemap.xml",
+    "primary_basis": "Publisher-operated public product security advisories",
+    "candidate_id": 37
+  },
+  "collection": {
+    "mode": "netskope_sitemap",
+    "allowed_hosts": [
+      "www.netskope.com"
+    ],
+    "link_pattern": "/resources/netskope-resources/[^/]*(?:security-advisory|nskpsa)",
+    "detail_selectors": [
+      ".netskope-component--full-width-content"
+    ],
+    "max_entries": 5
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Netskope 产品安全公告",
+    "source_order": 550
+  }
+}

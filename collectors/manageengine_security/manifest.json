@@ -1,0 +1,39 @@
+{
+  "name": "ManageEngine 产品安全公告",
+  "slug": "manageengine_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Bounded first-party security publication catalog with acknowledgement-gated incremental delivery.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "ManageEngine",
+    "homepage": "https://www.manageengine.com/security/advisory/",
+    "index_url": "https://securitycontact.manageengine.com/publiccve",
+    "primary_basis": "Publisher-operated public product security advisories",
+    "candidate_id": 33
+  },
+  "collection": {
+    "mode": "manageengine_api",
+    "allowed_hosts": [
+      "securitycontact.manageengine.com",
+      "www.manageengine.com",
+      "manageengine.com",
+      "pitstop.manageengine.com"
+    ],
+    "max_catalog_pages": 12,
+    "max_entries": 5
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "ManageEngine 产品安全公告",
+    "source_order": 550
+  }
+}
