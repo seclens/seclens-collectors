@@ -1,0 +1,30 @@
+[Unit]
+Description=SecLens JP01 collectors (bounded publication worker)
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/home/ubuntu/seclens-collectors/profiles/default.json
+ConditionPathExists=/home/ubuntu/seclens-collectors/.env
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/seclens-collectors
+EnvironmentFile=/home/ubuntu/seclens-collectors/.env
+Environment=PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+ExecStart=/home/ubuntu/seclens-collectors/.venv/bin/python /home/ubuntu/seclens-collectors/run_collectors.py --profile profiles/default.json
+TimeoutStartSec=50min
+MemoryAccounting=true
+MemoryHigh=192M
+MemoryMax=256M
+MemorySwapMax=0
+CPUAccounting=true
+CPUQuota=25%
+TasksMax=48
+Nice=15
+IOSchedulingClass=idle
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/ubuntu/seclens-collectors/.state

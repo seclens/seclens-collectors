@@ -1,0 +1,10 @@
+[Unit]
+Description=Schedule SecLens JP01 collectors
+
+[Timer]
+OnCalendar=*:2/5
+Persistent=true
+Unit=seclens-collectors-jp01.service
+
+[Install]
+WantedBy=timers.target
