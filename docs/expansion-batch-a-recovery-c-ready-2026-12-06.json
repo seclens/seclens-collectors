@@ -9,7 +9,7 @@
   "blocked": [],
   "helper": "shared/expansion_batch_a_mobile.py",
   "tests": "tests/test_expansion_batch_a_mobile.py",
-  "test_result": "18 focused tests passed; Ruff passed; 4 sources each have two actual records; OPPO verified on domestic node; no ingest by subagent",
+  "test_result": "27 focused tests passed; Ruff passed; 4 ready sources. OPPO readiness is explicitly public catalog metadata only, not monthly patch/full-text recovery.",
   "additional_helpers": [
     "shared/expansion_oppo.py"
   ],
@@ -18,12 +18,20 @@
   ],
   "oppo_runtime": {
     "timeout_seconds": 420,
-    "browser_wall_seconds": 180,
+    "browser_wall_seconds": 90,
     "requires": [
       "Google Chrome",
       "websocket-client"
     ],
-    "scope": "official_monthly_security_patch_table",
-    "publisher_date": "not supplied; published_at remains null"
+    "scope": "official_public_advisory_catalog_metadata",
+    "publisher_date": "not supplied; published_at remains null",
+    "status": "ready_catalog_metadata",
+    "followup_receipt": "/Users/william/seclens-ops/20261206-global-expansion/oppo-formal-followup-summary.json",
+    "detail_fetched": false,
+    "coverage_limitations": [
+      "monthly patch API intermittent HTTP 200 empty",
+      "full-text collection not restored",
+      "current official first-page CVE notice window"
+    ]
   }
 }

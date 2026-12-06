@@ -1,25 +1,26 @@
 {
-  "name": "OPPO 官方手机安全补丁公告",
+  "name": "OPPO 官方安全公告目录",
   "slug": "oppo_security",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "entrypoint": "collector:main",
-  "description": "Official public monthly patch publications fetched through ordinary anonymous OPPO website month selection.",
+  "description": "Official public OPPO vulnerability notice catalog metadata: exact title, publisher date, original detail URL and publisher teaser. No detail fetch; monthly patch/full-text coverage remains unresolved.",
   "schedule": "43200",
   "language": "zh",
   "source": {
     "publisher": "OPPO / OSRC",
-    "homepage": "https://security.oppo.com/cn/mend",
+    "homepage": "https://security.oppo.com/cn/notice",
     "primary_basis": "manufacturer-operated original monthly security patch table",
     "candidate_id": 12
   },
   "collection": {
-    "adapter": "oppo_public_monthly_browser",
+    "adapter": "oppo_public_notice_catalog",
     "allowed_hosts": [
       "security.oppo.com"
     ],
     "max_months": 3,
-    "browser_wall_seconds": 180,
-    "content_scope": "official_monthly_security_patch_table"
+    "browser_wall_seconds": 90,
+    "content_scope": "official_public_advisory_catalog_metadata",
+    "max_entries": 20
   },
   "topics": [
     "security-advisory",
@@ -32,7 +33,7 @@
     "group_slug": "vendor_security",
     "group_title": "厂商与开源安全",
     "group_order": 30,
-    "source_title": "OPPO 官方手机安全补丁公告",
+    "source_title": "OPPO 官方安全公告目录",
     "source_order": 512
   }
 }

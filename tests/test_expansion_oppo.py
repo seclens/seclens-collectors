@@ -103,7 +103,8 @@ def test_month_selection_parameters_are_bounded_and_calendar_rolls_back():
         oppo.collect(client=Browser(), months=["202611"] * 7)
 
 
-def test_empty_or_failed_browser_client_results_are_rejected():
+def test_empty_or_failed_browser_client_results_are_rejected(monkeypatch):
+    monkeypatch.setattr(oppo.time, "sleep", lambda _: None)
     browser = oppo.PublicBrowser()
     browser.call = lambda *a, **k: {"result": {"type": "string", "value": ""}}
     with pytest.raises(ValueError, match="no JSON table"):
@@ -111,6 +112,92 @@ def test_empty_or_failed_browser_client_results_are_rejected():
     browser.call = lambda *a, **k: {"exceptionDetails": {"text": "failed"}}
     with pytest.raises(RuntimeError, match="monthly client failed"):
         browser.fetch_month("202611")
+
+
+def test_transient_empty_http200_is_retried_then_real_month_returned(monkeypatch):
+    browser = oppo.PublicBrowser()
+    responses = iter(
+        [
+            {"status": 200, "payload": ""},
+            {"status": 200, "payload": publication()},
+        ]
+    )
+    waits = []
+    browser.call = lambda *a, **kw: {"result": {"value": next(responses)}}
+    monkeypatch.setattr(oppo.time, "sleep", waits.append)
+    assert browser.fetch_month("202611") == publication()
+    assert waits == [5]
+
+
+def test_empty_body_retry_is_bounded_and_never_means_unpublished(monkeypatch):
+    browser = oppo.PublicBrowser()
+    calls, waits = [], []
+
+    def empty(*args, **kwargs):
+        calls.append(1)
+        return {"result": {"value": {"status": 200, "payload": ""}}}
+
+    browser.call = empty
+    monkeypatch.setattr(oppo.time, "sleep", waits.append)
+    with pytest.raises(ValueError, match="empty HTTP 200"):
+        browser.fetch_month("202612")
+    assert len(calls) == 3
+    assert waits == [5, 15]
+
+
+@pytest.mark.parametrize(
+    "status,payload", [(403, ""), (200, "<html>verification</html>")]
+)
+def test_http_errors_and_nonempty_nonjson_pages_are_not_retried(
+    monkeypatch, status, payload
+):
+    browser = oppo.PublicBrowser()
+    calls, waits = [], []
+
+    def response(*args, **kwargs):
+        calls.append(1)
+        return {"result": {"value": {"status": status, "payload": payload}}}
+
+    browser.call = response
+    monkeypatch.setattr(oppo.time, "sleep", waits.append)
+    with pytest.raises(ValueError, match="no JSON table"):
+        browser.fetch_month("202611")
+    assert len(calls) == 1
+    assert waits == []
+
+
+def test_confirmed_empty_current_month_json_does_not_retry(monkeypatch):
+    browser = oppo.PublicBrowser()
+    payload = {"status": "200", "success": True, "data": None}
+    calls, waits = [], []
+
+    def response(*args, **kwargs):
+        calls.append(1)
+        return {"result": {"value": {"status": 200, "payload": payload}}}
+
+    browser.call = response
+    monkeypatch.setattr(oppo.time, "sleep", waits.append)
+    assert oppo.normalize_month("202612", browser.fetch_month("202612")) is None
+    assert len(calls) == 1
+    assert waits == []
+
+
+def test_native_month_requests_are_spaced_without_changing_the_month(monkeypatch):
+    clock, waits = [100.0], []
+    monkeypatch.setattr(oppo.time, "monotonic", lambda: clock[0])
+
+    def sleep(seconds):
+        waits.append(seconds)
+        clock[0] += seconds
+
+    monkeypatch.setattr(oppo.time, "sleep", sleep)
+    browser = oppo.PublicBrowser()
+    browser.call = lambda *a, **kw: {
+        "result": {"value": {"status": 200, "payload": publication()}}
+    }
+    assert browser.fetch_month("202611") == publication()
+    assert browser.fetch_month("202611") == publication()
+    assert waits == [5]
 
 
 def test_partial_ack_preserves_checkpoint_for_retry(tmp_path, monkeypatch):
@@ -135,3 +222,50 @@ def test_partial_ack_preserves_checkpoint_for_retry(tmp_path, monkeypatch):
     with pytest.raises(RuntimeError, match="Incomplete"):
         oppo.run()
     assert not (tmp_path / ".state/oppo_security.json").exists()
+
+
+def test_original_notice_catalog_retains_title_date_url_and_metadata_scope():
+    html = '<a class="notice-item" href="/cn/noticeDetail?notice_only_key=123"><div class="notice-title">CVE-2026-22072 official advisory</div><div class="pc-only">Original publisher acknowledgement.</div><div class="time-text">2026-08-17</div></a>'
+    records = oppo.notice_catalog_items(html)
+    assert len(records) == 1
+    record = records[0]
+    assert (
+        record["source"]["origin_url"]
+        == "https://security.oppo.com/cn/noticeDetail?notice_only_key=123"
+    )
+    assert record["content"]["published_at"] == "2026-08-16T16:00:00+00:00"
+    assert record["extra"]["detail_fetched"] is False
+    assert (
+        record["extra"]["content_scope"] == "official_public_advisory_catalog_metadata"
+    )
+    assert "Original publisher acknowledgement." in record["content"]["body_text"]
+
+
+def test_notice_catalog_rejects_missing_dates_and_nonoriginal_links():
+    html = '<a class="notice-item" href="https://other.test/detail"><div class="notice-title">CVE-2026-22072 official</div><div class="time-text">2026-08-17</div></a>'
+    with pytest.raises(ValueError, match="outside"):
+        oppo.notice_catalog_items(html)
+    with pytest.raises(ValueError, match="publication date"):
+        oppo.notice_catalog_items(html.replace("2026-08-17", ""))
+
+
+def test_catalog_delivery_persists_checkpoint_only_after_full_ack(
+    tmp_path, monkeypatch
+):
+    monkeypatch.setattr(delivery, "ROOT", tmp_path)
+    monkeypatch.setenv("SECLENS_URL", "https://ingest.test")
+    monkeypatch.setenv("SECLENS_TOKEN", "test-token")
+    html = '<a class="notice-item" href="/cn/noticeDetail?notice_only_key=123"><div class="notice-title">CVE-2026-22072 official advisory</div><div class="time-text">2026-08-17</div></a>'
+    records = oppo.notice_catalog_items(html)
+    monkeypatch.setattr(
+        oppo, "collect", lambda *a: {"items": records, "empty_months": []}
+    )
+    monkeypatch.setattr(
+        delivery.requests,
+        "post",
+        lambda *a, **kw: SimpleNamespace(
+            raise_for_status=lambda: None, json=lambda: {"accepted": 1, "duplicates": 0}
+        ),
+    )
+    assert oppo.run()["accepted"] == 1
+    assert "notice:123" in delivery.load_state("oppo_security")["records"]

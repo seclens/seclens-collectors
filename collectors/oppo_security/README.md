@@ -1,10 +1,9 @@
-# OPPO 官方手机安全补丁公告
+# OPPO official vulnerability notice catalog
 
-Official page: https://security.oppo.com/cn/mend
+Official page: https://security.oppo.com/cn/notice
 
-Requires installed Google Chrome and websocket-client on the domestic collector.
-One fresh temporary profile reads the current and two preceding months using the page's own `$fetch` and exact published `onRequest` hook. This avoids the public UI's cached initial-month POST body. Its native JavaScript generates ordinary anonymous headers inside the page; no signature is guessed or persisted, no account profile is imported, and TLS checks stay enabled.
+Default scheduled collection reads only public first-page CVE vulnerability notice metadata through ordinary anonymous browser navigation: exact title, publisher date, original detail URL and original publisher teaser. `content_scope=official_public_advisory_catalog_metadata`, `detail_fetched=false`. Body text explicitly identifies catalog information and links to the original article. There are no detail requests or monthly patch API calls in this default path. Dates use the Chinese publisher timezone; original notice identifiers remain stable.
 
-Published months retain their exact original CVE grouping and reporting month. The website supplies no day of publication, so `published_at` remains null. Empty months do not count as publications; at least one real month is required. Browser process group and temporary profile are cleaned on success and failure.
+Two independent full read-only runs under the production EnvironmentFile/user/cwd passed with two actual CVE notices each. Chrome and websocket-client are required. An owned browser process group/disposable profile is cleaned on success and failure, with a 90-second browser bound and 420-second source timeout. No failed collection or partial ingest acknowledgement advances durable state.
 
-Read-only: `shared.expansion_oppo.collect(limit=2)`. Runtime per-source timeout is 420 seconds; browser wall limit is 180 seconds; each native request times out after 20 seconds.
+Monthly patch and full-text coverage are **not restored**. The explicit monthly diagnostic still rejects empty HTTP 200 bodies, spaces reads by five seconds and permits only three empty-body reads with 5/15-second waits. It is not part of scheduled catalog collection. Manual original article: https://security.oppo.com/cn/noticeDetail?notice_only_key=20261786950432017 .
