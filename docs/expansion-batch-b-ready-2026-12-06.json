@@ -29,7 +29,8 @@
     "sec_consult_research",
     "searchlight_research",
     "watchtowr_research",
-    "reversinglabs_research"
+    "reversinglabs_research",
+    "abb_security"
   ],
   "overseas_slugs": [
     "schneider_security",
@@ -68,5 +69,6 @@
   "blocked_candidates": [
     40,
     41
-  ]
+  ],
+  "blocked": []
 }

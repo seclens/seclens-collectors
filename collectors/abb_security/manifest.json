@@ -1,0 +1,29 @@
+{
+  "name": "ABB / B&R 产品安全公告",
+  "slug": "abb_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Public ABB PSIRT CSAF documents from the publisher-operated ROLIE feed.",
+  "schedule": "14400",
+  "language": "en",
+  "source": {
+    "publisher": "ABB / B&R PSIRT",
+    "homepage": "https://psirt.abb.com/",
+    "feed_url": "https://psirt.abb.com/csaf/abb-csaf-feed-tlp-white.json",
+    "candidate_id": 40
+  },
+  "collection": {
+    "max_entries": 5,
+    "allowed_hosts": ["psirt.abb.com"],
+    "content_scope": "official_csaf_document"
+  },
+  "topics": ["security-advisory", "vulnerability", "industrial-security"],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "ABB / B&R 产品安全公告",
+    "source_order": 540
+  }
+}
