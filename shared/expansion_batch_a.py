@@ -16,7 +16,7 @@ import shutil
 import subprocess
 import tempfile
 import time
-from datetime import UTC, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
@@ -26,6 +26,8 @@ from shared.feed_collector import parse_feed
 from shared.manifest import load_manifest_for_slug
 from shared.official_pages import item, parsed_date
 from shared.vendor_research import PublisherClient, validate_url
+
+UTC = timezone(timedelta(0))  # Python 3.10 on production collector nodes.
 
 logger = logging.getLogger(__name__)
 
