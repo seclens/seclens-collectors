@@ -43,7 +43,7 @@
 
 ## 人工跟进
 
-见 `vendor-channel-access-issues-2026-12-06.csv`。Trellix ARC 直连 JP02 返回 HTTP 403；本机 Chrome HTTP/2 协议错误，禁用 HTTP/2 后仍超时。产品 PSIRT 的存在已由厂商流程资料确认，但稳定公开列表未确认；`/support/security-bulletins/` 只是失败的候选路径，不能当作已验证目录。后续可人工核对地区访问、公开订阅入口和支持门户公开内容。不会用其他媒体转载充当 FireEye/Trellix 官方原文。
+见 `vendor-channel-access-issues-2026-12-06.csv`。用户提供的浏览器网络记录已确认 Trellix 研究页及文章目录返回 HTTP 200；同一目录在本机、JP02 和国内采集节点无 Cookie 请求仍返回 HTTP 403。状态应为“用户浏览器可访问，自动采集访问受限”，不能写成网站整体不可达。具体接口、数据范围和复测结果见 [Trellix 浏览器证据](trellix-browser-evidence-2026-12-06.md)。研究页与 support 产品支持门户分开跟踪，后者的公开公告列表及认证范围尚待确认；不会用其他媒体转载充当 FireEye/Trellix 官方原文。
 
 原调研里 Proofpoint 的两个推测 RSS 地址为 404，现改为已验证公开 HTML 列表；因此它不是待接入失败源。
 
