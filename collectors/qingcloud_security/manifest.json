@@ -1,0 +1,44 @@
+{
+  "name": "青云安全通告",
+  "slug": "qingcloud_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Publisher-operated original publications; bounded catalogs and acknowledgement-gated incremental delivery.",
+  "schedule": "3600",
+  "language": "zh",
+  "source": {
+    "publisher": "QingCloud",
+    "homepage": "https://www.qingcloud.com/company-activities/security-notice/",
+    "index_url": "https://www.qingcloud.com/company-activities/security-notice/",
+    "primary_basis": "Publisher-operated product security announcements or original research",
+    "candidate_id": 5
+  },
+  "collection": {
+    "mode": "html",
+    "link_pattern": "/qingcloud_log/",
+    "detail_selector": ".entry-content",
+    "link_selector": "article h5 a",
+    "detail_title_selector": "h1",
+    "row_tag": "article",
+    "allowed_hosts": [
+      "www.qingcloud.com"
+    ],
+    "max_entries": 15,
+    "row_date_parts": [
+      ".meta-data",
+      ".meta-date"
+    ]
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "青云安全通告",
+    "source_order": 505
+  }
+}

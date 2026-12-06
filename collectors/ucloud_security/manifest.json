@@ -1,0 +1,42 @@
+{
+  "name": "UCloud安全公告",
+  "slug": "ucloud_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Publisher-operated original publications; bounded catalogs and acknowledgement-gated incremental delivery.",
+  "schedule": "3600",
+  "language": "zh",
+  "source": {
+    "publisher": "UCloud",
+    "homepage": "https://m.ucloud.cn/mobile/ucsafe/",
+    "index_url": "https://m.ucloud.cn/mobile/ucsafe/",
+    "primary_basis": "Publisher-operated product security announcements or original research",
+    "candidate_id": 4
+  },
+  "collection": {
+    "mode": "html",
+    "link_pattern": "/site/ucsafe/\\d+\\.html",
+    "detail_selector": "article",
+    "row_tag": "li",
+    "title_selector": "h3",
+    "detail_title_selector": "h1",
+    "allowed_hosts": [
+      "m.ucloud.cn",
+      "www.ucloud.cn",
+      "www-waf.ucloud.cn"
+    ],
+    "max_entries": 15
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "UCloud安全公告",
+    "source_order": 504
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "WatchGuard产品安全公告",
+  "slug": "watchguard_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Publisher-operated original publications; bounded catalogs and acknowledgement-gated incremental delivery.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "WatchGuard",
+    "homepage": "https://psirt.watchguard.com/",
+    "index_url": "https://psirt.watchguard.com/",
+    "primary_basis": "Publisher-operated product security announcements or original research",
+    "candidate_id": 24
+  },
+  "collection": {
+    "mode": "html",
+    "link_pattern": "^/CVE-\\d{4}-\\d+/",
+    "detail_selector": "article.wg-cve",
+    "row_tag": "tr",
+    "detail_title_selector": "h1",
+    "allowed_hosts": [
+      "psirt.watchguard.com"
+    ],
+    "max_entries": 15
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "WatchGuard产品安全公告",
+    "source_order": 524
+  }
+}

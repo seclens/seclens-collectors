@@ -1,0 +1,40 @@
+{
+  "name": "Arista产品安全公告",
+  "slug": "arista_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Publisher-operated original publications; bounded catalogs and acknowledgement-gated incremental delivery.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "Arista Networks",
+    "homepage": "https://www.arista.com/en/support/advisories-notices/securityadvisory",
+    "index_url": "https://www.arista.com/en/support/advisories-notices/securityadvisory",
+    "primary_basis": "Publisher-operated product security announcements or original research",
+    "candidate_id": 30
+  },
+  "collection": {
+    "mode": "html",
+    "link_pattern": "/security-advisory/\\d+-security-advisory-\\d+",
+    "detail_selector": ".item-page",
+    "link_selector": "h2 a,h3 a,a[href]",
+    "detail_title_selector": "h2.pageTitle",
+    "date_selector": ".item-page",
+    "allowed_hosts": [
+      "www.arista.com"
+    ],
+    "max_entries": 15
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Arista产品安全公告",
+    "source_order": 530
+  }
+}

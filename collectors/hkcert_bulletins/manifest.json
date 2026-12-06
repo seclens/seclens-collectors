@@ -1,0 +1,42 @@
+{
+  "name": "HKCERT安全公告",
+  "slug": "hkcert_bulletins",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Publisher-operated original publications; bounded catalogs and acknowledgement-gated incremental delivery.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "HKCERT",
+    "homepage": "https://www.hkcert.org/security-bulletin",
+    "index_url": "https://www.hkcert.org/security-bulletin",
+    "primary_basis": "Publisher-operated product security announcements or original research",
+    "candidate_id": 17
+  },
+  "collection": {
+    "mode": "html",
+    "link_pattern": "^/security-bulletin/[^#]+$",
+    "detail_selector": ".inner-content",
+    "link_selector": "a.listingcard__item",
+    "title_selector": ".listingcard__title",
+    "detail_title_selector": "h1",
+    "date_selector": ".inner-content",
+    "allowed_hosts": [
+      "www.hkcert.org"
+    ],
+    "max_entries": 15,
+    "row_date_selector": ".listingcard__info"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "HKCERT安全公告",
+    "source_order": 517
+  }
+}

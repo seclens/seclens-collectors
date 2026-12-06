@@ -1,0 +1,39 @@
+{
+  "name": "ConnectWise安全公告",
+  "slug": "connectwise_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Publisher-operated original publications; bounded catalogs and acknowledgement-gated incremental delivery.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "ConnectWise",
+    "homepage": "https://www.connectwise.com/company/trust/security-bulletins",
+    "index_url": "https://www.connectwise.com/company/trust/security-bulletins",
+    "primary_basis": "Publisher-operated product security announcements or original research",
+    "candidate_id": 38
+  },
+  "collection": {
+    "mode": "feed",
+    "catalog_url": "https://www.connectwise.com/company/trust/security-bulletins/rss",
+    "detail_selector": "main",
+    "detail_title_selector": "h1",
+    "allowed_hosts": [
+      "www.connectwise.com"
+    ],
+    "max_entries": 15,
+    "sort_by_date": true
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "ConnectWise安全公告",
+    "source_order": 538
+  }
+}

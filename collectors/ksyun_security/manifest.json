@@ -1,0 +1,41 @@
+{
+  "name": "金山云安全公告",
+  "slug": "ksyun_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Publisher-operated original publications; bounded catalogs and acknowledgement-gated incremental delivery.",
+  "schedule": "3600",
+  "language": "zh",
+  "source": {
+    "publisher": "Kingsoft Cloud",
+    "homepage": "https://www.ksyun.com/cms/noticelist_p1_t3",
+    "index_url": "https://www.ksyun.com/cms/noticelist_p1_t3",
+    "primary_basis": "Publisher-operated product security announcements or original research",
+    "candidate_id": 3
+  },
+  "collection": {
+    "mode": "html",
+    "link_pattern": "/cms/notice/\\d+\\.html",
+    "detail_selector": ".ks-news-body",
+    "title_pattern": "漏洞|安全|CVE|风险",
+    "detail_title_selector": ".ks-notice-content h3.title",
+    "minimum_body_chars": 60,
+    "allowed_hosts": [
+      "www.ksyun.com"
+    ],
+    "max_entries": 15,
+    "date_selector": ".news-date"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "金山云安全公告",
+    "source_order": 503
+  }
+}

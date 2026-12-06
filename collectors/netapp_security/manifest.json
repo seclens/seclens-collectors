@@ -1,0 +1,37 @@
+{
+  "name": "NetApp产品安全公告",
+  "slug": "netapp_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Bounded first-party security publication catalog with acknowledgement-gated incremental delivery.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "NetApp",
+    "homepage": "https://security.netapp.com/",
+    "index_url": "https://security.netapp.com/",
+    "primary_basis": "Publisher-operated public product security advisories",
+    "candidate_id": 19
+  },
+  "collection": {
+    "mode": "netapp",
+    "catalog_url": "https://security.netapp.com/adv_api/advisory/?limit=30&skip=0&sort_by=published_date&order=desc",
+    "content_scope": "official_security_advisory_api",
+    "allowed_hosts": [
+      "security.netapp.com"
+    ],
+    "max_entries": 15
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "NetApp产品安全公告",
+    "source_order": 550
+  }
+}

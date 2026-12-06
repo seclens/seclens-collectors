@@ -1,0 +1,38 @@
+{
+  "name": "Zscaler产品安全公告",
+  "slug": "zscaler_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Bounded first-party security publication catalog with acknowledgement-gated incremental delivery.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "Zscaler",
+    "homepage": "https://www.zscaler.com/security-advisories",
+    "index_url": "https://www.zscaler.com/security-advisories",
+    "primary_basis": "Publisher-operated public product security advisories",
+    "candidate_id": 35
+  },
+  "collection": {
+    "mode": "feed",
+    "catalog_url": "https://trust.zscaler.com/rss-feed/advisories?cloud=zscaler.net",
+    "allowed_hosts": [
+      "www.zscaler.com",
+      "trust.zscaler.com"
+    ],
+    "content_scope": "official_advisory_feed",
+    "max_entries": 15
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Zscaler产品安全公告",
+    "source_order": 550
+  }
+}

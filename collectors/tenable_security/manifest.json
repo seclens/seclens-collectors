@@ -1,0 +1,40 @@
+{
+  "name": "Tenable产品安全公告",
+  "slug": "tenable_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Publisher-operated original publications; bounded catalogs and acknowledgement-gated incremental delivery.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "Tenable",
+    "homepage": "https://www.tenable.com/security",
+    "index_url": "https://www.tenable.com/security",
+    "primary_basis": "Publisher-operated product security announcements or original research",
+    "candidate_id": 34
+  },
+  "collection": {
+    "mode": "html",
+    "link_pattern": "^/security/tns-\\d{4}-\\d+$",
+    "detail_selector": "main article",
+    "detail_title_selector": "h1",
+    "row_tag": "tr",
+    "date_selector": "main article",
+    "allowed_hosts": [
+      "www.tenable.com"
+    ],
+    "max_entries": 15
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Tenable产品安全公告",
+    "source_order": 534
+  }
+}

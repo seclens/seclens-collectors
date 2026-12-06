@@ -1,0 +1,40 @@
+{
+  "name": "Zyxel产品安全公告",
+  "slug": "zyxel_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Publisher-operated original publications; bounded catalogs and acknowledgement-gated incremental delivery.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "Zyxel Networks",
+    "homepage": "https://www.zyxel.com/global/en/support/security-advisories",
+    "index_url": "https://www.zyxel.com/global/en/support/security-advisories",
+    "primary_basis": "Publisher-operated product security announcements or original research",
+    "candidate_id": 25
+  },
+  "collection": {
+    "mode": "html",
+    "link_pattern": "/security-advisories/[^/?#]+$",
+    "detail_selector": "section.security-advisory .content",
+    "link_selector": "td.views-field-title a",
+    "row_tag": "tr",
+    "detail_title_selector": "h1",
+    "allowed_hosts": [
+      "www.zyxel.com"
+    ],
+    "max_entries": 15
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Zyxel产品安全公告",
+    "source_order": 525
+  }
+}

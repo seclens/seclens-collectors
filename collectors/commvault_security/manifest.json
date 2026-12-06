@@ -1,0 +1,43 @@
+{
+  "name": "Commvault Cloud安全公告",
+  "slug": "commvault_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Publisher-operated original publications; bounded catalogs and acknowledgement-gated incremental delivery.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "Commvault",
+    "homepage": "https://documentation.commvault.com/securityadvisories",
+    "index_url": "https://documentation.commvault.com/securityadvisories",
+    "primary_basis": "Publisher-operated product security announcements or original research",
+    "candidate_id": 22
+  },
+  "collection": {
+    "mode": "html",
+    "link_pattern": "^CV_\\d{4}_\\d+_\\d+\\.html$",
+    "detail_selector": ".content",
+    "base_url": "https://documentation.commvault.com/securityadvisories/",
+    "detail_title_selector": "h1",
+    "row_tag": "tr",
+    "reverse_catalog": true,
+    "date_selector": ".content",
+    "allowed_hosts": [
+      "documentation.commvault.com"
+    ],
+    "max_entries": 15,
+    "sort_by_date": true
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Commvault Cloud安全公告",
+    "source_order": 522
+  }
+}

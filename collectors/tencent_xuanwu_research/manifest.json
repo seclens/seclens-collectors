@@ -1,0 +1,40 @@
+{
+  "name": "腾讯玄武实验室原创研究",
+  "slug": "tencent_xuanwu_research",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Publisher-operated original publications; bounded catalogs and acknowledgement-gated incremental delivery.",
+  "schedule": "7200",
+  "language": "zh",
+  "source": {
+    "publisher": "Tencent Xuanwu Lab",
+    "homepage": "https://xlab.tencent.com/cn/",
+    "index_url": "https://xlab.tencent.com/cn/",
+    "primary_basis": "Publisher-operated product security announcements or original research",
+    "candidate_id": 15
+  },
+  "collection": {
+    "mode": "feed",
+    "catalog_url": "https://xlab.tencent.com/cn/atom.xml",
+    "content_scope": "original_research",
+    "content_type": "research",
+    "detail_selector": ".post-body,.post-content,.article-content",
+    "detail_title_selector": ".post-title,h1",
+    "allowed_hosts": [
+      "xlab.tencent.com"
+    ],
+    "max_entries": 15
+  },
+  "topics": [
+    "security-research",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "腾讯玄武实验室原创研究",
+    "source_order": 515
+  }
+}

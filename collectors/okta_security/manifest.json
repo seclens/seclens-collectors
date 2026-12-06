@@ -1,0 +1,40 @@
+{
+  "name": "Okta与Auth0产品安全公告",
+  "slug": "okta_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Publisher-operated original publications; bounded catalogs and acknowledgement-gated incremental delivery.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "Okta",
+    "homepage": "https://trust.okta.com/security-advisories/",
+    "index_url": "https://trust.okta.com/security-advisories/",
+    "primary_basis": "Publisher-operated product security announcements or original research",
+    "candidate_id": 36
+  },
+  "collection": {
+    "mode": "html",
+    "link_pattern": "^/security-advisories/[^/?#]+$",
+    "detail_selector": "main",
+    "detail_title_selector": "h1",
+    "row_tag": "li",
+    "date_selector": "h1",
+    "allowed_hosts": [
+      "trust.okta.com"
+    ],
+    "max_entries": 15
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Okta与Auth0产品安全公告",
+    "source_order": 536
+  }
+}

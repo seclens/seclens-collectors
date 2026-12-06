@@ -1,0 +1,37 @@
+{
+  "name": "QNAP产品安全公告",
+  "slug": "qnap_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Bounded first-party security publication catalog with acknowledgement-gated incremental delivery.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "QNAP",
+    "homepage": "https://www.qnap.com/en/security-advisories/",
+    "index_url": "https://www.qnap.com/en/security-advisories/",
+    "primary_basis": "Publisher-operated public product security advisories",
+    "candidate_id": 26
+  },
+  "collection": {
+    "mode": "qnap",
+    "catalog_url": "https://www.qnap.com/api/v1/security-advisory/get-list?no_paginate=1&locale=en",
+    "content_scope": "official_security_advisory_api",
+    "allowed_hosts": [
+      "www.qnap.com"
+    ],
+    "max_entries": 15
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "QNAP产品安全公告",
+    "source_order": 550
+  }
+}

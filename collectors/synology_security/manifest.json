@@ -1,0 +1,42 @@
+{
+  "name": "Synology产品安全公告",
+  "slug": "synology_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Publisher-operated original publications; bounded catalogs and acknowledgement-gated incremental delivery.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "Synology",
+    "homepage": "https://www.synology.com/en-us/security/advisory",
+    "index_url": "https://www.synology.com/en-us/security/advisory",
+    "primary_basis": "Publisher-operated product security announcements or original research",
+    "candidate_id": 27
+  },
+  "collection": {
+    "mode": "html",
+    "link_pattern": "Synology_SA_\\d+_\\d+$",
+    "detail_selector": "#security_advisory_show",
+    "base_url": "https://www.synology.com/en-us/",
+    "link_selector": "td:first-child a",
+    "row_tag": "tr",
+    "detail_title_selector": "h1",
+    "allowed_hosts": [
+      "www.synology.com"
+    ],
+    "max_entries": 15,
+    "row_date_selector": "td:last-child"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Synology产品安全公告",
+    "source_order": 527
+  }
+}

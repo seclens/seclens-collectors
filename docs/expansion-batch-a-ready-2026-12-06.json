@@ -1,0 +1,24 @@
+{
+  "ready_slugs": [
+    "baidu_cloud_security",
+    "ksyun_security",
+    "ucloud_security",
+    "qingcloud_security",
+    "honor_security",
+    "tencent_xuanwu_research",
+    "tencent_keen_research",
+    "hkcert_bulletins",
+    "twcert_vulnerability_notes",
+    "netapp_security",
+    "commvault_security",
+    "watchguard_security",
+    "zyxel_security",
+    "qnap_security",
+    "synology_security",
+    "arista_security",
+    "tenable_security",
+    "zscaler_security",
+    "okta_security",
+    "connectwise_security"
+  ]
+}

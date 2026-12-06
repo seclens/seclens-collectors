@@ -1,0 +1,42 @@
+{
+  "name": "腾讯科恩实验室原创研究",
+  "slug": "tencent_keen_research",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Publisher-operated original publications; bounded catalogs and acknowledgement-gated incremental delivery.",
+  "schedule": "7200",
+  "language": "zh",
+  "source": {
+    "publisher": "Tencent Keen Lab",
+    "homepage": "https://keenlab.tencent.com/",
+    "index_url": "https://keenlab.tencent.com/",
+    "primary_basis": "Publisher-operated product security announcements or original research",
+    "candidate_id": 16
+  },
+  "collection": {
+    "mode": "html",
+    "link_pattern": "^/zh/20\\d{2}/\\d{2}/\\d{2}/[^#]+/$",
+    "detail_selector": ".article-entry",
+    "catalog_url": "https://keenlab.tencent.com/zh/",
+    "link_selector": "a.article-title",
+    "detail_title_selector": "h1[itemprop=name]",
+    "content_scope": "original_research",
+    "content_type": "research",
+    "allowed_hosts": [
+      "keenlab.tencent.com"
+    ],
+    "max_entries": 15
+  },
+  "topics": [
+    "security-research",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "腾讯科恩实验室原创研究",
+    "source_order": 516
+  }
+}
