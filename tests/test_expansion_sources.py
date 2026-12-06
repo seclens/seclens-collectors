@@ -222,6 +222,44 @@ def test_tomcat_keeps_each_cve_and_its_own_explanation():
     assert "second fix" in rows[1]["body"]
 
 
+def test_tomcat_retains_old_branch_only_cves_beyond_newest_branch_window(monkeypatch):
+    manifest, _, _ = expansion.load_manifest_for_slug("apache_tomcat_security")
+    manifest = json.loads(json.dumps(manifest))
+    manifest["collection"]["max_entries"] = 1
+    monkeypatch.setattr(
+        expansion, "load_manifest_for_slug", lambda _: (manifest, "", "")
+    )
+
+    def page(cve, text):
+        return f'<div class="text"><p><strong>High: Vulnerability {cve}</strong></p><p>{text}</p></div>'
+
+    urls = manifest["collection"]["index_urls"]
+    client = Client(
+        {
+            urls[0]: page(
+                "CVE-2026-11111",
+                "Tomcat 11 affected and fixed version details from its publisher.",
+            ),
+            urls[1]: page(
+                "CVE-2026-22222",
+                "Tomcat 10 exclusive vulnerability with affected and fixed versions.",
+            ),
+            urls[2]: page(
+                "CVE-2026-11111",
+                "Tomcat 9 affected and fixed versions for the shared vulnerability.",
+            ),
+        }
+    )
+    rows = expansion.collect("apache_tomcat_security", {}, client)
+    assert [r["source"]["external_id"] for r in rows] == [
+        "CVE-2026-11111",
+        "CVE-2026-22222",
+    ]
+    assert "Tomcat 11" in rows[0]["content"]["body_text"]
+    assert "Tomcat 9" in rows[0]["content"]["body_text"]
+    assert "Tomcat 10 exclusive" in rows[1]["content"]["body_text"]
+
+
 def test_aria_security_table_skips_headers_and_preserves_fixed_versions():
     soup = BeautifulSoup(
         '<div role="row"><div role="columnheader">CVE</div></div><div role="row"><div role="cell">CVE-2026-12345</div><div role="cell">Fixed in MariaDB 11.8.1; older supported branches need their listed patches.</div></div>',

@@ -1,7 +1,7 @@
 {
   "name": "Apache Tomcat 9/10/11 安全公告",
   "slug": "apache_tomcat_security",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "entrypoint": "collector:main",
   "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
   "schedule": "43200",

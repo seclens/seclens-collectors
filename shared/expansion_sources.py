@@ -320,6 +320,9 @@ def collect(slug, state=None, client=None):
                     else:
                         combined[entry["id"]] = entry
             rows = list(combined.values())
+            # max_entries is the window PER branch. Applying it a second time
+            # drops vulnerabilities exclusive to older supported branches.
+            cfg = {**cfg, "max_entries": max(len(rows), cfg["max_entries"])}
         elif mode == "table":
             rows = table_rows(soup, cfg, index)
         elif mode == "mongodb":
