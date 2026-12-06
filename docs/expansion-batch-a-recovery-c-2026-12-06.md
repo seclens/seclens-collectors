@@ -46,21 +46,45 @@ same-CVE distinct identities, publication/revision date separation, restricted
 ZTE details never being fetched, correct vivo markup and rejection of verification
 pages. Ruff passes for the new helper and tests.
 
-## OPPO follow-up
+## OPPO recovered: official public monthly patches
 
-The Mac's isolated browser was blocked while fetching the public global WASM
-resource. On the domestic node, a disposable ordinary headless Chrome profile
-successfully rendered the official Chinese monthly update page and its complete
-device rollout list. The default December 2026 detail table currently has no
-CVE rows. The public frontend identifies a signed monthly JSON request and
-normal month-selection controls. Anonymous direct requests return empty bodies
-or HTTP 404, and historical monthly patch content has not yet passed validation.
+`shared.expansion_oppo.py` and `collectors/oppo_security/` are independent of
+all frozen batch helpers. On the domestic node, a fresh anonymous Chrome
+profile reads the official page and waits for Nuxt hydration to finish. The
+website's month selector updates the displayed month but can retain the
+initial POST body in its cached `useFetch` options. The collector therefore
+uses the page's own `$fetch` client with a fresh public `safetyKey=YYYYMM` body
+and the exact `onRequest` hook from its published `Details` JavaScript. The
+website's already-loaded `bspWwas.random` function generates its ordinary
+anonymous headers inside the page; no signature is guessed, hand-written,
+exported or persisted, and no user cookies, account profile or credentials
+are imported. This is the same public monthly endpoint as the website UI.
 
-OPPO remains outside the ready list until an actual monthly patch publication
-can be fetched. A populated device list and a month selector alone are not
-reported as a verified CVE feed. No CAPTCHA is bypassed, no login state is
-imported and TLS checks remain enabled.
+The actual production collector node passed a read-only complete default run:
+December 2026 returns confirmed success with all patch fields null, so it is
+skipped as unpublished; November and October return actual matching monthly
+JSON tables. These are **two monthly publications**, containing respectively
+217 and 29 CVE IDs, with body lengths 3341 and 525 characters. The original
+severity grouping is retained. The publisher supplies only the reporting month,
+so `published_at` remains null and `extra.report_month` records 2026-11 / 2026-10.
+A mismatched response month, failed response or empty non-JSON body is rejected.
+
+Chrome and websocket-client are required only on the preferred domestic node.
+One owned browser process group and disposable profile have a 180-second wall
+limit; the source manifest allows 420 seconds. Each native public request has a
+20-second timeout and no automatic retry. The browser and profile are cleaned
+on success and failure. At least one actual published monthly table is required
+before delivery/checkpoint. Eight focused OPPO tests pass; the combined mobile
+recovery suite has 18 tests. No ingest, token or node profile change was made by
+this subagent.
+
+The Chinese public `/cn/notice` catalog also renders current SRC notices and
+original vulnerability acknowledgements (including CVE-2026-22072 and
+CVE-2026-22078). It is recorded as a future enrichment path; the present source
+scope is monthly original patch tables only. The empty English catalog is not
+used as evidence that OPPO has no announcements.
 
 Read-only receipts, source-script excerpts and samples are under
-`/tmp/seclens-mobile-c/`; original A-group discovery evidence remains under
+`/Users/william/seclens-ops/20261206-expansion-c-mobile/`; original A-group
+discovery evidence remains under
 `/Users/william/seclens-ops/20261206-expansion-a/`.

@@ -2,25 +2,28 @@
   "ready_slugs": [
     "zte_security",
     "xiaomi_security",
+    "oppo_security",
     "vivo_security"
   ],
   "preferred_node": "domestic",
-  "blocked": [
-    {
-      "candidate_id": 12,
-      "name": "oppo_security",
-      "slug": "oppo_security",
-      "homepage": "https://security.oppo.com/cn/mend",
-      "region": "CN",
-      "preferred_node": "domestic",
-      "status": "blocked",
-      "fetch_method": "browser_investigation",
-      "validation_result": "{}",
-      "blocker": "Domestic disposable Chrome renders the update device list, but default current-month CVE detail is empty; investigating previous-month public UI before enabling.",
-      "next_step": "Validate actual historical monthly patch content through ordinary public browser navigation."
-    }
-  ],
+  "blocked": [],
   "helper": "shared/expansion_batch_a_mobile.py",
   "tests": "tests/test_expansion_batch_a_mobile.py",
-  "test_result": "10 focused tests passed; Ruff passed; 3 sources have two real sample records each; no ingest by subagent"
+  "test_result": "18 focused tests passed; Ruff passed; 4 sources each have two actual records; OPPO verified on domestic node; no ingest by subagent",
+  "additional_helpers": [
+    "shared/expansion_oppo.py"
+  ],
+  "additional_tests": [
+    "tests/test_expansion_oppo.py"
+  ],
+  "oppo_runtime": {
+    "timeout_seconds": 420,
+    "browser_wall_seconds": 180,
+    "requires": [
+      "Google Chrome",
+      "websocket-client"
+    ],
+    "scope": "official_monthly_security_patch_table",
+    "publisher_date": "not supplied; published_at remains null"
+  }
 }
