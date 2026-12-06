@@ -1,0 +1,40 @@
+{
+  "name": "Barracuda产品安全公告",
+  "slug": "barracuda_security",
+  "version": "1.0.1",
+  "entrypoint": "collector:main",
+  "description": "Bounded first-party security publication catalog with acknowledgement-gated incremental delivery.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "Barracuda Networks",
+    "homepage": "https://trust.barracuda.com/security",
+    "index_url": "https://trust.barracuda.com/security",
+    "primary_basis": "Publisher-operated public product security advisories",
+    "candidate_id": 23
+  },
+  "collection": {
+    "mode": "html",
+    "link_pattern": "^https://trust.barracuda.com/security/[^#]+$",
+    "title_pattern": "vulnerabilit|CVE|hotfix|security advisory",
+    "detail_selector": "main",
+    "detail_title_selector": "h1",
+    "allowed_hosts": [
+      "trust.barracuda.com"
+    ],
+    "max_entries": 5,
+    "row_tag": "tr"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Barracuda产品安全公告",
+    "source_order": 550
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Veeam产品安全公告",
+  "slug": "veeam_security",
+  "version": "1.0.1",
+  "entrypoint": "collector:main",
+  "description": "Bounded first-party security publication catalog with acknowledgement-gated incremental delivery.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "Veeam",
+    "homepage": "https://www.veeam.com/knowledge-base.html?type=security",
+    "index_url": "https://www.veeam.com/knowledge-base.html?type=security",
+    "primary_basis": "Publisher-operated public product security advisories",
+    "candidate_id": 21
+  },
+  "collection": {
+    "mode": "feed",
+    "catalog_url": "https://www.veeam.com/services/open/kb/rss-feed?type=security",
+    "title_pattern": "CVE-|Security (?:Fix|Update|Advisory|Vulnerabilit)|Vulnerabilit",
+    "detail_selector": "main",
+    "detail_title_selector": "h1",
+    "allowed_hosts": [
+      "www.veeam.com"
+    ],
+    "max_entries": 15,
+    "sort_by_date": true
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Veeam产品安全公告",
+    "source_order": 550
+  }
+}

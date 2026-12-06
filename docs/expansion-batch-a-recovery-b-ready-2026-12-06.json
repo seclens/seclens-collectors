@@ -1,0 +1,13 @@
+{
+  "ready_slugs": [
+    "veeam_security",
+    "barracuda_security",
+    "dlink_security"
+  ],
+  "overseas_slugs": [
+    "veeam_security",
+    "barracuda_security",
+    "dlink_security"
+  ],
+  "domestic_browser_slugs": []
+}
