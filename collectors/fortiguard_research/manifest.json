@@ -1,0 +1,43 @@
+{
+  "name": "FortiGuard Labs 威胁研究",
+  "slug": "fortiguard_research",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party vendor publications; bounded incremental collection with confirmed ingest checkpoints.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Fortinet / FortiGuard Labs",
+    "homepage": "https://www.fortinet.com/blog/threat-research",
+    "feed_url": "https://feeds.fortinet.com/fortinet/blog/threat-research",
+    "primary_basis": "product maintainer or authoring security research team"
+  },
+  "collection": {
+    "adapter": "feed",
+    "allowed_hosts": [
+      "feeds.fortinet.com",
+      "www.fortinet.com"
+    ],
+    "path_pattern": "^/~/.*fortinet/blog/threat-research",
+    "max_entries": 25,
+    "content_scope": "original_publisher_feed_content",
+    "content_type": "research",
+    "exclude_title": "Gartner|Magic Quadrant|Frost Radar|named (?:a |an )?(?:Leader|Visionary)|\\bwebinar\\b|\\bawards?\\b|\\bre:Invent\\b",
+    "detail_selector": ".b3-blog-list__column-right, div.cmp-text",
+    "canonical_path_pattern": "^/blog/threat-research/"
+  },
+  "topics": [
+    "research",
+    "security-research",
+    "threat-intel"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "group_description": "官方发布、原创研究及技术分析，保留发布者与原文链接。",
+    "source_title": "FortiGuard Labs 威胁研究",
+    "source_order": 412
+  }
+}

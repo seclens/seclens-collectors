@@ -1,0 +1,3 @@
+﻿publisher,url,status,evidence,next_action
+Trellix ARC,https://www.trellix.com/blogs/research/,not_enabled,JP02 HTTP 403; Chrome HTTP/2 error; HTTP/1.1 timeout,Manually verify public research access and an official feed; preserve original publisher provenance.
+Trellix PSIRT,https://support.trellix.com/,not_enabled,PSIRT documented; stable public bulletin index not confirmed; guessed /support/security-bulletins/ returned 403,Locate official public bulletin list or documented subscription; check public vs authenticated coverage.

@@ -1,0 +1,44 @@
+{
+  "name": "Cisco Talos 原创安全研究",
+  "slug": "cisco_talos",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party vendor publications; bounded incremental collection with confirmed ingest checkpoints.",
+  "schedule": "14400",
+  "language": "en",
+  "source": {
+    "publisher": "Cisco Talos",
+    "homepage": "https://blog.talosintelligence.com/",
+    "feed_url": "https://blog.talosintelligence.com/rss/",
+    "primary_basis": "product maintainer or authoring security research team"
+  },
+  "collection": {
+    "adapter": "feed",
+    "allowed_hosts": [
+      "blog.talosintelligence.com"
+    ],
+    "path_pattern": "^/[^/]+/",
+    "max_entries": 25,
+    "content_scope": "original_publisher_feed_content",
+    "content_type": "research",
+    "exclude_title": "Gartner|Magic Quadrant|Frost Radar|named (?:a |an )?(?:Leader|Visionary)|\\bwebinar\\b|\\bawards?\\b|\\bre:Invent\\b",
+    "exclude_categories": [
+      "Threat Source newsletter",
+      "Humans of Talos"
+    ]
+  },
+  "topics": [
+    "research",
+    "security-research",
+    "threat-intel"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "group_description": "官方发布、原创研究及技术分析，保留发布者与原文链接。",
+    "source_title": "Cisco Talos 原创安全研究",
+    "source_order": 404
+  }
+}

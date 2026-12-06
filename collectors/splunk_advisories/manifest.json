@@ -1,0 +1,40 @@
+{
+  "name": "Splunk 产品安全公告",
+  "slug": "splunk_advisories",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party vendor publications; bounded incremental collection with confirmed ingest checkpoints.",
+  "schedule": "7200",
+  "language": "en",
+  "source": {
+    "publisher": "Splunk",
+    "homepage": "https://advisory.splunk.com/",
+    "feed_url": "https://advisory.splunk.com/feed.xml",
+    "primary_basis": "product maintainer or authoring security research team"
+  },
+  "collection": {
+    "adapter": "feed",
+    "allowed_hosts": [
+      "advisory.splunk.com"
+    ],
+    "path_pattern": "^/advisories/SVD-",
+    "max_entries": 25,
+    "content_scope": "original_publisher_feed_content",
+    "content_type": "security-advisory",
+    "exclude_title": "Gartner|Magic Quadrant|Frost Radar|named (?:a |an )?(?:Leader|Visionary)|\\bwebinar\\b|\\bawards?\\b|\\bre:Invent\\b",
+    "detail_selector": "#advisory"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "group_description": "官方发布、原创研究及技术分析，保留发布者与原文链接。",
+    "source_title": "Splunk 产品安全公告",
+    "source_order": 401
+  }
+}

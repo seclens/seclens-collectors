@@ -1,0 +1,39 @@
+{
+  "name": "Splunk 检测规则与分析故事",
+  "slug": "splunk_research",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party vendor publications; bounded incremental collection with confirmed ingest checkpoints.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "Splunk Threat Research",
+    "homepage": "https://research.splunk.com/",
+    "feed_url": "https://research.splunk.com/index.xml",
+    "primary_basis": "product maintainer or authoring security research team"
+  },
+  "collection": {
+    "adapter": "feed",
+    "allowed_hosts": [
+      "research.splunk.com"
+    ],
+    "path_pattern": "^/(?:stories|endpoint|network|cloud|application|web|identity|linux|experimental|data_access|discovery)/",
+    "max_entries": 25,
+    "content_scope": "original_publisher_feed_content",
+    "content_type": "detection-engineering",
+    "detail_selector": "main.content"
+  },
+  "topics": [
+    "detection-engineering",
+    "security-research"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "detection_engineering",
+    "group_title": "检测与分析",
+    "group_order": 37,
+    "group_description": "官方发布、原创研究及技术分析，保留发布者与原文链接。",
+    "source_title": "Splunk 检测规则与分析故事",
+    "source_order": 402
+  }
+}

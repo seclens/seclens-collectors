@@ -51,3 +51,7 @@ CNNVD 官网前端已将 API 前缀改为 `/cnnvdweb`，接口返回 code=5111 �
 ## 机构与一手研究发布流
 
 原始研究、协调披露、机构标准与报告、网络犯罪预警和 FIRST 风险评分的接入依据、范围、摘要/全文边界、未接入原因及回滚见 [一手渠道清单](primary-channels-2026-12.md)。不能把官网转载自动当一手，也不能把风险评分或草案当作新漏洞。
+
+## 海外安全厂商研究补充
+
+新增 Unit 42、Splunk、Google/Mandiant、Talos、Check Point Research、SentinelLABS、CrowdStrike、Sophos、Securelist、ESET、Rapid7、FortiGuard Labs、Proofpoint，内容和访问缺口见 [本批接入文档](vendor-security-expansion-2026-12-06.md)。

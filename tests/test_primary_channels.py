@@ -5,8 +5,8 @@ from types import SimpleNamespace
 import pytest
 from bs4 import BeautifulSoup
 
-from shared import delivery, primary_channels as primary
-
+from shared import delivery
+from shared import primary_channels as primary
 
 CFG = {"allowed_hosts": ["publisher.test"], "path_pattern": r"^/research/"}
 
@@ -212,17 +212,25 @@ def test_new_channels_have_explicit_original_publisher_metadata():
     from pathlib import Path
 
     root = Path(__file__).resolve().parents[1]
-    enabled = json.loads((root / "profiles/jp02.example.json").read_text())["enabled"][
-        48:
-    ]
-    enabled = [
-        s
-        for s in enabled
-        if json.loads((root / "collectors" / s / "manifest.json").read_text())
-        .get("source", {})
-        .get("primary_basis")
-    ]
-    assert len(enabled) == 12
+    all_enabled = set(
+        json.loads((root / "profiles/jp02.example.json").read_text())["enabled"]
+    )
+    # This test covers the original 12-channel batch, independent of later additions.
+    enabled = {
+        "certcc_vulnerability_notes",
+        "citizenlab_research",
+        "projectzero_research",
+        "zdi_disclosures",
+        "ncsc_reports",
+        "nist_csrc_drafts",
+        "amnesty_securitylab",
+        "fbi_ic3_alerts",
+        "enisa_publications",
+        "tc260_notices",
+        "first_epss",
+        "qax_xlab_research",
+    }
+    assert enabled <= all_enabled
     for slug in enabled:
         manifest = json.loads(
             (root / "collectors" / slug / "manifest.json").read_text()

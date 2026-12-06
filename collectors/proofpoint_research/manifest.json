@@ -1,0 +1,41 @@
+{
+  "name": "Proofpoint Threat Insight 原创研究",
+  "slug": "proofpoint_research",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party vendor publications; bounded incremental collection with confirmed ingest checkpoints.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Proofpoint Threat Research Team",
+    "homepage": "https://www.proofpoint.com/us/blog/threat-insight",
+    "index_url": "https://www.proofpoint.com/us/blog/threat-insight",
+    "primary_basis": "authoring security research team"
+  },
+  "collection": {
+    "adapter": "index",
+    "allowed_hosts": [
+      "www.proofpoint.com"
+    ],
+    "path_pattern": "^/us/blog/threat-insight/[^/]+",
+    "link_selector": "a[href*=\"/us/blog/threat-insight/\"]",
+    "detail_selector": ".blog-content__body",
+    "date_selector": ".blog-content__date",
+    "max_entries": 15,
+    "content_type": "research"
+  },
+  "topics": [
+    "research",
+    "security-research",
+    "threat-intel"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "group_description": "官方发布、原创研究及技术分析，保留发布者与原文链接。",
+    "source_title": "Proofpoint Threat Insight 原创研究",
+    "source_order": 413
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "name": "Rapid7 原创研究与漏洞披露",
+  "slug": "rapid7_research",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party vendor publications; bounded incremental collection with confirmed ingest checkpoints.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Rapid7",
+    "homepage": "https://www.rapid7.com/blog/",
+    "feed_url": "https://www.rapid7.com/rss.xml",
+    "primary_basis": "product maintainer or authoring security research team"
+  },
+  "collection": {
+    "adapter": "feed",
+    "allowed_hosts": [
+      "www.rapid7.com"
+    ],
+    "path_pattern": "^/blog/post/",
+    "max_entries": 25,
+    "content_scope": "original_publisher_feed_content",
+    "content_type": "research",
+    "exclude_title": "Gartner|Magic Quadrant|Frost Radar|named (?:a |an )?(?:Leader|Visionary)|\\bwebinar\\b|\\bawards?\\b|\\bre:Invent\\b",
+    "detail_selector": "article",
+    "exclude_categories": [
+      "Events",
+      "Awards",
+      "MDR Must-Haves"
+    ],
+    "include_categories": [
+      "Research",
+      "Vulnerability Disclosure",
+      "Emergent Threat Response",
+      "Rapid7 Analysis",
+      "Metasploit Weekly Wrapup",
+      "Metasploit",
+      "Threat Intel",
+      "Artificial Intelligence",
+      "Rapid7 Intelligence"
+    ]
+  },
+  "topics": [
+    "research",
+    "security-research",
+    "threat-intel"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "group_description": "官方发布、原创研究及技术分析，保留发布者与原文链接。",
+    "source_title": "Rapid7 原创研究与漏洞披露",
+    "source_order": 411
+  }
+}
