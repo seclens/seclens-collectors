@@ -1,7 +1,7 @@
 {
   "name": "Barracuda产品安全公告",
   "slug": "barracuda_security",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "entrypoint": "collector:main",
   "description": "Bounded first-party security publication catalog with acknowledgement-gated incremental delivery.",
   "schedule": "3600",

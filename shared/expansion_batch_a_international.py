@@ -7,6 +7,7 @@ Catalog-only fallbacks are explicit metadata, never presented as full articles.
 
 import logging
 import re
+import time
 from datetime import datetime, timedelta, timezone
 
 import requests
@@ -21,6 +22,21 @@ logger = logging.getLogger(__name__)
 UTC = timezone(timedelta(0))
 
 
+def barracuda_article(entry, cfg, client):
+    """Retry two transient gateway failures without treating them as HTML."""
+    for attempt in range(3):
+        try:
+            return base.article(entry, cfg, client)
+        except requests.HTTPError as exc:
+            status = exc.response.status_code if exc.response is not None else None
+            if status not in {502, 503} or attempt == 2:
+                raise
+            logger.warning(
+                "Barracuda transient HTTP%s; retrying article %s", status, entry["url"]
+            )
+            time.sleep(attempt + 1)
+
+
 def collect_barracuda(slug, client=None, limit=None):
     manifest, _, _ = load_manifest_for_slug(slug)
     cfg = manifest["collection"]
@@ -33,22 +49,26 @@ def collect_barracuda(slug, client=None, limit=None):
         entry = dict(original)
         detail_error, alias = None, None
         try:
-            text, published = base.article(entry, cfg, client)
+            text, published = barracuda_article(entry, cfg, client)
         except requests.HTTPError as exc:
-            if exc.response is None or exc.response.status_code != 404:
+            if exc.response is None or exc.response.status_code not in {404, 502, 503}:
                 raise
             alternate = {**entry, "url": entry["url"] + ".html"}
             try:
-                text, published = base.article(alternate, cfg, client)
+                text, published = barracuda_article(alternate, cfg, client)
                 entry = alternate
                 alias = original["url"]
             except requests.HTTPError as alternate_error:
                 if (
                     alternate_error.response is None
-                    or alternate_error.response.status_code != 404
+                    or alternate_error.response.status_code not in {404, 502, 503}
                 ):
                     raise
-                detail_error = "HTTP 404 on official catalog URL and public .html alias"
+                detail_error = (
+                    f"HTTP {exc.response.status_code} on official catalog URL; "
+                    f"HTTP {alternate_error.response.status_code} on public .html alias "
+                    "after bounded gateway retries"
+                )
                 published = entry.get("published_at")
                 text = (
                     "Official Barracuda security advisory catalog entry.\nTitle: "
@@ -107,9 +127,7 @@ def collect_dlink(slug, client=None, limit=None):
         if match:
             stamp = match.group(1) + (" " + match.group(2) if match.group(2) else "")
             fmt = "%d %B %Y %H:%M" if match.group(2) else "%d %B %Y"
-            published = (
-                datetime.strptime(stamp, fmt).replace(tzinfo=UTC).isoformat()
-            )
+            published = datetime.strptime(stamp, fmt).replace(tzinfo=UTC).isoformat()
         records.append(
             item(
                 slug,

@@ -101,3 +101,33 @@ def test_partial_ingest_ack_retains_checkpoint(tmp_path, monkeypatch):
     with pytest.raises(RuntimeError, match="Incomplete"):
         intl.run("barracuda_security")
     assert not delivery.load_state("barracuda_security")
+
+
+def test_barracuda_gateway_retries_are_bounded_and_visible(monkeypatch):
+    monkeypatch.setattr(intl.time, "sleep", lambda _: None)
+    index = "https://trust.barracuda.com/security"
+    article = index + "/java-vulnerability"
+    html = (
+        '<table><tr><td><a href="'
+        + article
+        + '">Java Vulnerability CVE-2026-114938</a></td><td>November 18, 2026</td></tr></table>'
+    )
+
+    class Gateway:
+        def __init__(self):
+            self.calls = []
+
+        def get(self, url, hosts):
+            if url == index:
+                return html.encode(), url, {}, 200
+            self.calls.append(url)
+            raise requests.HTTPError(
+                "gateway", response=SimpleNamespace(status_code=502)
+            )
+
+    client = Gateway()
+    records = intl.collect("barracuda_security", client=client)
+    assert len(client.calls) == 6  # Original + alias, each at most two retries.
+    assert records[0]["extra"]["content_scope"] == "official_advisory_catalog_metadata"
+    assert "HTTP 502" in records[0]["extra"]["article_fetch_error"]
+    assert records[0]["extra"]["detail_fetched"] is False
