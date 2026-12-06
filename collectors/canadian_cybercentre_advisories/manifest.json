@@ -1,0 +1,37 @@
+{
+  "name": "加拿大 Cyber Centre 安全公告",
+  "slug": "canadian_cybercentre_advisories",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party security publication; bounded fetches and acknowledgement-gated incremental delivery.",
+  "schedule": "7200",
+  "language": "en",
+  "source": {
+    "publisher": "Canadian Centre for Cyber Security",
+    "homepage": "https://www.cyber.gc.ca/en/alerts-advisories",
+    "data_url": "https://www.cyber.gc.ca/api/cccs/atom/v1/get?feed=alerts_advisories&lang=en",
+    "primary_basis": "original publishing organization or project maintainer",
+    "candidate_id": 72
+  },
+  "collection": {
+    "adapter": "feed",
+    "allowed_hosts": [
+      "www.cyber.gc.ca",
+      "cyber.gc.ca"
+    ],
+    "max_entries": 20,
+    "content_scope": "official_publisher_feed_content"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "national_platforms",
+    "group_title": "国家级平台",
+    "group_order": 20,
+    "source_title": "加拿大 Cyber Centre 安全公告",
+    "source_order": 672
+  }
+}

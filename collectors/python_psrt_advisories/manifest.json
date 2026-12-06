@@ -1,0 +1,37 @@
+{
+  "name": "Python PSRT 官方安全公告",
+  "slug": "python_psrt_advisories",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party security publication; bounded fetches and acknowledgement-gated incremental delivery.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Python Software Foundation / PSRT",
+    "homepage": "https://mail.python.org/archives/list/security-announce@python.org/",
+    "data_url": "https://mail.python.org/archives/list/security-announce@python.org/feed/",
+    "primary_basis": "original publishing organization or project maintainer",
+    "candidate_id": 86
+  },
+  "collection": {
+    "adapter": "feed",
+    "allowed_hosts": [
+      "mail.python.org"
+    ],
+    "max_entries": 20,
+    "content_scope": "official_publisher_feed_content",
+    "title_pattern": "CVE-|security|vulnerab|\\[Security-announce\\]"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Python PSRT 官方安全公告",
+    "source_order": 686
+  }
+}

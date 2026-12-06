@@ -1,0 +1,38 @@
+{
+  "name": "Ollama 官方安全修复说明",
+  "slug": "ollama_security_updates",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Official first-party security publications with acknowledgement-gated delivery.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "ollama/ollama",
+    "homepage": "https://github.com/ollama/ollama/releases",
+    "data_url": "https://api.github.com/repos/ollama/ollama/releases?per_page=100",
+    "primary_basis": "original publishing organization or project maintainer",
+    "candidate_id": 98
+  },
+  "collection": {
+    "adapter": "releases",
+    "allowed_hosts": [
+      "api.github.com",
+      "github.com"
+    ],
+    "max_entries": 20,
+    "content_scope": "official_publisher_security_record",
+    "security_pattern": "\\bsecurity\\b|vulnerab|CVE-\\d{4}-|path traversal|arbitrary code|denial.of.service|untrusted.models?"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Ollama 官方安全修复说明",
+    "source_order": 698
+  }
+}

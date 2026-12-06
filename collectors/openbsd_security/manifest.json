@@ -1,0 +1,36 @@
+{
+  "name": "OpenBSD 官方安全修复",
+  "slug": "openbsd_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party security publication; bounded fetches and acknowledgement-gated incremental delivery.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "OpenBSD Project",
+    "homepage": "https://www.openbsd.org/security.html",
+    "data_url": "https://www.openbsd.org/security.html",
+    "primary_basis": "original publishing organization or project maintainer",
+    "candidate_id": 92
+  },
+  "collection": {
+    "adapter": "openbsd",
+    "allowed_hosts": [
+      "www.openbsd.org"
+    ],
+    "max_entries": 20,
+    "content_scope": "official_publisher_security_record"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "OpenBSD 官方安全修复",
+    "source_order": 692
+  }
+}

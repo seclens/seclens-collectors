@@ -1,0 +1,51 @@
+{
+  "name": "韩国 KrCERT / KISA 安全公告",
+  "slug": "krcert_security_notices",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Official first-party security publications with acknowledgement-gated delivery.",
+  "schedule": "7200",
+  "language": "ko",
+  "source": {
+    "publisher": "KISA / KrCERT",
+    "homepage": "https://www.boho.or.kr/kr/bbs/list.do?bbsId=B0000133&menuNo=205020",
+    "data_url": "https://www.boho.or.kr/kr/bbs/list.do?bbsId=B0000133&menuNo=205020",
+    "primary_basis": "original publishing organization or project maintainer",
+    "candidate_id": 74
+  },
+  "collection": {
+    "adapter": "index",
+    "allowed_hosts": [
+      "www.boho.or.kr"
+    ],
+    "max_entries": 20,
+    "content_scope": "official_publisher_security_record",
+    "link_selector": "td.sbj a[href]",
+    "path_pattern": "^/kr/bbs/view\\.do$",
+    "identity_query_keys": [
+      "bbsId",
+      "nttId",
+      "menuNo"
+    ],
+    "row_tag": "tr",
+    "date_selectors": [
+      "td.date",
+      ".b_title span"
+    ],
+    "date_pattern": "(\\d{4}-\\d{2}-\\d{2})",
+    "heading_selector": ".b_title h2",
+    "detail_selector": ".board > .content"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "national_platforms",
+    "group_title": "国家级平台",
+    "group_order": 20,
+    "source_title": "韩国 KrCERT / KISA 安全公告",
+    "source_order": 674
+  }
+}

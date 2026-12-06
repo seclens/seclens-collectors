@@ -1,0 +1,36 @@
+{
+  "name": "意大利 CSIRT Italia 安全公告",
+  "slug": "csirt_italia_advisories",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party security publication; bounded fetches and acknowledgement-gated incremental delivery.",
+  "schedule": "7200",
+  "language": "it",
+  "source": {
+    "publisher": "ACN / CSIRT Italia",
+    "homepage": "https://www.acn.gov.it/portale/csirt-italia/alert-e-bollettini",
+    "data_url": "https://www.acn.gov.it/portale/feedrss/-/journal/rss/20119/723192",
+    "primary_basis": "original publishing organization or project maintainer",
+    "candidate_id": 80
+  },
+  "collection": {
+    "adapter": "feed",
+    "allowed_hosts": [
+      "www.acn.gov.it"
+    ],
+    "max_entries": 20,
+    "content_scope": "official_publisher_feed_content"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "national_platforms",
+    "group_title": "国家级平台",
+    "group_order": 20,
+    "source_title": "意大利 CSIRT Italia 安全公告",
+    "source_order": 680
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "新西兰 NCSC 安全预警",
+  "slug": "ncsc_nz_alerts",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Official first-party security publications with acknowledgement-gated delivery.",
+  "schedule": "7200",
+  "language": "en",
+  "source": {
+    "publisher": "NCSC New Zealand",
+    "homepage": "https://www.ncsc.govt.nz/alerts/",
+    "data_url": "https://www.ncsc.govt.nz/alerts/",
+    "primary_basis": "original publishing organization or project maintainer",
+    "candidate_id": 83
+  },
+  "collection": {
+    "adapter": "index",
+    "allowed_hosts": [
+      "www.ncsc.govt.nz"
+    ],
+    "max_entries": 20,
+    "content_scope": "official_publisher_security_record",
+    "link_selector": "a[href]",
+    "path_pattern": "^/alerts/[^/]+/$",
+    "date_selectors": [
+      ".content__detail--date"
+    ],
+    "date_pattern": "(\\d{1,2} [A-Za-z]+ \\d{4})",
+    "heading_selector": ".advisory-page-title",
+    "detail_selector": "article.main"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "national_platforms",
+    "group_title": "国家级平台",
+    "group_order": 20,
+    "source_title": "新西兰 NCSC 安全预警",
+    "source_order": 683
+  }
+}

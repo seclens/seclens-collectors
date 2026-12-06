@@ -1,0 +1,36 @@
+{
+  "name": "瑞典 CERT-SE 安全公告",
+  "slug": "cert_se_advisories",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party security publication; bounded fetches and acknowledgement-gated incremental delivery.",
+  "schedule": "7200",
+  "language": "sv",
+  "source": {
+    "publisher": "CERT-SE / NCSC Sweden",
+    "homepage": "https://www.cert.se/",
+    "data_url": "https://www.cert.se/feed/atom.xml",
+    "primary_basis": "original publishing organization or project maintainer",
+    "candidate_id": 84
+  },
+  "collection": {
+    "adapter": "feed",
+    "allowed_hosts": [
+      "www.cert.se"
+    ],
+    "max_entries": 20,
+    "content_scope": "official_publisher_feed_content"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "national_platforms",
+    "group_title": "国家级平台",
+    "group_order": 20,
+    "source_title": "瑞典 CERT-SE 安全公告",
+    "source_order": 684
+  }
+}

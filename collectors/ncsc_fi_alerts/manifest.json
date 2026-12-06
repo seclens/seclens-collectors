@@ -1,0 +1,36 @@
+{
+  "name": "芬兰 NCSC-FI 官方漏洞通报",
+  "slug": "ncsc_fi_alerts",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Official first-party security publications with acknowledgement-gated delivery.",
+  "schedule": "7200",
+  "language": "fi",
+  "source": {
+    "publisher": "Traficom / NCSC-FI",
+    "homepage": "https://www.kyberturvallisuuskeskus.fi/fi/haavoittuvuudet",
+    "data_url": "https://www.kyberturvallisuuskeskus.fi/feed/rss/fi/400",
+    "primary_basis": "original publishing organization or project maintainer",
+    "candidate_id": 82
+  },
+  "collection": {
+    "adapter": "feed",
+    "allowed_hosts": [
+      "www.kyberturvallisuuskeskus.fi"
+    ],
+    "max_entries": 20,
+    "content_scope": "official_publisher_security_record"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "national_platforms",
+    "group_title": "国家级平台",
+    "group_order": 20,
+    "source_title": "芬兰 NCSC-FI 官方漏洞通报",
+    "source_order": 682
+  }
+}

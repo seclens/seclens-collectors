@@ -1,0 +1,36 @@
+{
+  "name": "CERT Polska 原创研究与预警",
+  "slug": "cert_pl_research",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party security publication; bounded fetches and acknowledgement-gated incremental delivery.",
+  "schedule": "7200",
+  "language": "en",
+  "source": {
+    "publisher": "CERT Polska",
+    "homepage": "https://cert.pl/en/",
+    "data_url": "https://cert.pl/en/rss.xml",
+    "primary_basis": "original publishing organization or project maintainer",
+    "candidate_id": 81
+  },
+  "collection": {
+    "adapter": "feed",
+    "allowed_hosts": [
+      "cert.pl"
+    ],
+    "max_entries": 20,
+    "content_scope": "official_publisher_feed_content"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "national_platforms",
+    "group_title": "国家级平台",
+    "group_order": 20,
+    "source_title": "CERT Polska 原创研究与预警",
+    "source_order": 681
+  }
+}

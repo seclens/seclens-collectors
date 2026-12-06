@@ -1,0 +1,36 @@
+{
+  "name": "德国 BSI CERT-Bund 安全公告",
+  "slug": "bsi_cert_bund_advisories",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Official first-party security publications with acknowledgement-gated delivery.",
+  "schedule": "1800",
+  "language": "de",
+  "source": {
+    "publisher": "BSI / CERT-Bund",
+    "homepage": "https://wid.cert-bund.de/portal/wid",
+    "data_url": "https://wid.cert-bund.de/content/public/securityAdvisory/rss",
+    "primary_basis": "original publishing organization or project maintainer",
+    "candidate_id": 76
+  },
+  "collection": {
+    "adapter": "feed",
+    "allowed_hosts": [
+      "wid.cert-bund.de"
+    ],
+    "max_entries": 100,
+    "content_scope": "official_publisher_security_record"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "national_platforms",
+    "group_title": "国家级平台",
+    "group_order": 20,
+    "source_title": "德国 BSI CERT-Bund 安全公告",
+    "source_order": 676
+  }
+}

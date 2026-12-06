@@ -1,0 +1,36 @@
+{
+  "name": "Joomla 官方安全公告",
+  "slug": "joomla_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party security publication; bounded fetches and acknowledgement-gated incremental delivery.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Joomla Security Strike Team",
+    "homepage": "https://developer.joomla.org/security-centre.html",
+    "data_url": "https://developer.joomla.org/security-centre.html?format=feed&type=rss",
+    "primary_basis": "original publishing organization or project maintainer",
+    "candidate_id": 94
+  },
+  "collection": {
+    "adapter": "feed",
+    "allowed_hosts": [
+      "developer.joomla.org"
+    ],
+    "max_entries": 20,
+    "content_scope": "official_publisher_feed_content"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Joomla 官方安全公告",
+    "source_order": 694
+  }
+}

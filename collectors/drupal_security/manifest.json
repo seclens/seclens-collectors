@@ -1,0 +1,36 @@
+{
+  "name": "Drupal 官方安全公告",
+  "slug": "drupal_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party security publication; bounded fetches and acknowledgement-gated incremental delivery.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Drupal Security Team",
+    "homepage": "https://www.drupal.org/security",
+    "data_url": "https://www.drupal.org/security/rss.xml",
+    "primary_basis": "original publishing organization or project maintainer",
+    "candidate_id": 95
+  },
+  "collection": {
+    "adapter": "feed",
+    "allowed_hosts": [
+      "www.drupal.org"
+    ],
+    "max_entries": 20,
+    "content_scope": "official_publisher_feed_content"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Drupal 官方安全公告",
+    "source_order": 695
+  }
+}

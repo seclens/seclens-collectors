@@ -1,0 +1,282 @@
+[
+  [
+    72,
+    "canadian_cybercentre_advisories",
+    "加拿大 Cyber Centre 安全公告",
+    "Canadian Centre for Cyber Security",
+    "https://www.cyber.gc.ca/en/alerts-advisories",
+    "https://www.cyber.gc.ca/api/cccs/atom/v1/get?feed=alerts_advisories&lang=en",
+    "feed",
+    "en"
+  ],
+  [
+    73,
+    "singcert_advisories",
+    "新加坡 SingCERT 安全公告",
+    "CSA / SingCERT",
+    "https://www.csa.gov.sg/alerts-and-advisories/advisories/",
+    "https://www.csa.gov.sg/alerts-and-advisories/advisories/rss.xml",
+    "feed",
+    "en"
+  ],
+  [
+    74,
+    "krcert_security_notices",
+    "韩国 KrCERT / KISA 安全公告",
+    "KISA / KrCERT",
+    "https://www.boho.or.kr/kr/bbs/list.do?bbsId=B0000133&menuNo=205020",
+    "https://www.boho.or.kr/kr/bbs/list.do?bbsId=B0000133&menuNo=205020",
+    "index",
+    "ko"
+  ],
+  [
+    75,
+    "certin_vulnerability_notes",
+    "印度 CERT-In 官方漏洞通报",
+    "CERT-In",
+    "https://www.cert-in.org.in/s2cMainServlet?pageid=VLNLIST02",
+    "https://www.cert-in.org.in/s2cMainServlet?pageid=VLNLIST02",
+    "index",
+    "en"
+  ],
+  [
+    76,
+    "bsi_cert_bund_advisories",
+    "德国 BSI CERT-Bund 安全公告",
+    "BSI / CERT-Bund",
+    "https://wid.cert-bund.de/portal/wid",
+    "https://wid.cert-bund.de/content/public/securityAdvisory/rss",
+    "feed",
+    "de"
+  ],
+  [
+    77,
+    "ncsc_nl_advisories",
+    "荷兰 NCSC 安全公告",
+    "NCSC Netherlands",
+    "https://advisories.ncsc.nl/",
+    "https://advisories.ncsc.nl/rss/advisories",
+    "feed",
+    "nl"
+  ],
+  [
+    78,
+    "swiss_bacs_alerts",
+    "瑞士 BACS / NCSC 原始安全预警",
+    "BACS / NCSC Switzerland",
+    "https://www.bacs.admin.ch/en/news",
+    "https://www.bacs.admin.ch/en/news",
+    "swiss",
+    "en"
+  ],
+  [
+    80,
+    "csirt_italia_advisories",
+    "意大利 CSIRT Italia 安全公告",
+    "ACN / CSIRT Italia",
+    "https://www.acn.gov.it/portale/csirt-italia/alert-e-bollettini",
+    "https://www.acn.gov.it/portale/feedrss/-/journal/rss/20119/723192",
+    "feed",
+    "it"
+  ],
+  [
+    81,
+    "cert_pl_research",
+    "CERT Polska 原创研究与预警",
+    "CERT Polska",
+    "https://cert.pl/en/",
+    "https://cert.pl/en/rss.xml",
+    "feed",
+    "en"
+  ],
+  [
+    82,
+    "ncsc_fi_alerts",
+    "芬兰 NCSC-FI 官方漏洞通报",
+    "Traficom / NCSC-FI",
+    "https://www.kyberturvallisuuskeskus.fi/fi/haavoittuvuudet",
+    "https://www.kyberturvallisuuskeskus.fi/feed/rss/fi/400",
+    "feed",
+    "fi"
+  ],
+  [
+    83,
+    "ncsc_nz_alerts",
+    "新西兰 NCSC 安全预警",
+    "NCSC New Zealand",
+    "https://www.ncsc.govt.nz/alerts/",
+    "https://www.ncsc.govt.nz/alerts/",
+    "index",
+    "en"
+  ],
+  [
+    84,
+    "cert_se_advisories",
+    "瑞典 CERT-SE 安全公告",
+    "CERT-SE / NCSC Sweden",
+    "https://www.cert.se/",
+    "https://www.cert.se/feed/atom.xml",
+    "feed",
+    "sv"
+  ],
+  [
+    85,
+    "cert_br_statistics",
+    "巴西 CERT.br 原始威胁统计",
+    "CERT.br / NIC.br",
+    "https://stats.cert.br/",
+    "https://stats.cert.br/rss/stats-rss.xml",
+    "feed",
+    "pt"
+  ],
+  [
+    86,
+    "python_psrt_advisories",
+    "Python PSRT 官方安全公告",
+    "Python Software Foundation / PSRT",
+    "https://mail.python.org/archives/list/security-announce@python.org/",
+    "https://mail.python.org/archives/list/security-announce@python.org/feed/",
+    "feed",
+    "en"
+  ],
+  [
+    87,
+    "php_security_releases",
+    "PHP 官方版本与安全修复",
+    "PHP Group",
+    "https://www.php.net/releases/",
+    "https://www.php.net/releases/feed.php",
+    "feed",
+    "en"
+  ],
+  [
+    88,
+    "go_vulnerability_database",
+    "Go 官方漏洞数据库",
+    "Go Security Team",
+    "https://pkg.go.dev/vuln/",
+    "https://vuln.go.dev/index/vulns.json",
+    "go",
+    "en"
+  ],
+  [
+    89,
+    "rails_security_announcements",
+    "Ruby on Rails 官方安全公告",
+    "Ruby on Rails Security Team",
+    "https://discuss.rubyonrails.org/c/security-announcements/9",
+    "https://discuss.rubyonrails.org/c/security-announcements/9.rss",
+    "feed",
+    "en"
+  ],
+  [
+    90,
+    "spring_security_advisories",
+    "Spring 官方安全公告",
+    "Spring Security Team",
+    "https://spring.io/security/",
+    "https://spring.io/security.atom",
+    "feed",
+    "en"
+  ],
+  [
+    91,
+    "openssh_security",
+    "OpenSSH 官方安全公告",
+    "OpenSSH Project",
+    "https://www.openssh.org/security.html",
+    "https://www.openssh.org/security.html",
+    "openssh",
+    "en"
+  ],
+  [
+    92,
+    "openbsd_security",
+    "OpenBSD 官方安全修复",
+    "OpenBSD Project",
+    "https://www.openbsd.org/security.html",
+    "https://www.openbsd.org/security.html",
+    "openbsd",
+    "en"
+  ],
+  [
+    93,
+    "wordpress_core_security",
+    "WordPress 核心安全公告",
+    "WordPress Security Team",
+    "https://wordpress.org/news/category/security/",
+    "https://wordpress.org/news/category/security/feed/",
+    "feed",
+    "en"
+  ],
+  [
+    94,
+    "joomla_security",
+    "Joomla 官方安全公告",
+    "Joomla Security Strike Team",
+    "https://developer.joomla.org/security-centre.html",
+    "https://developer.joomla.org/security-centre.html?format=feed&type=rss",
+    "feed",
+    "en"
+  ],
+  [
+    95,
+    "drupal_security",
+    "Drupal 官方安全公告",
+    "Drupal Security Team",
+    "https://www.drupal.org/security",
+    "https://www.drupal.org/security/rss.xml",
+    "feed",
+    "en"
+  ],
+  [
+    96,
+    "langchain_security_advisories",
+    "LangChain 维护者安全公告",
+    "langchain-ai/langchain",
+    "https://github.com/langchain-ai/langchain/security/advisories",
+    "https://api.github.com/repos/langchain-ai/langchain/security-advisories?per_page=100&sort=updated&direction=desc",
+    "github",
+    "en"
+  ],
+  [
+    97,
+    "dify_security_advisories",
+    "Dify 维护者安全公告",
+    "langgenius/dify",
+    "https://github.com/langgenius/dify/security/advisories",
+    "https://api.github.com/repos/langgenius/dify/security-advisories?per_page=100&sort=updated&direction=desc",
+    "github",
+    "en"
+  ],
+  [
+    98,
+    "ollama_security_updates",
+    "Ollama 官方安全修复说明",
+    "ollama/ollama",
+    "https://github.com/ollama/ollama/releases",
+    "https://api.github.com/repos/ollama/ollama/releases?per_page=100",
+    "releases",
+    "en"
+  ],
+  [
+    99,
+    "vllm_security_advisories",
+    "vLLM 维护者安全公告",
+    "vllm-project/vllm",
+    "https://github.com/vllm-project/vllm/security/advisories",
+    "https://api.github.com/repos/vllm-project/vllm/security-advisories?per_page=100&sort=updated&direction=desc",
+    "github",
+    "en"
+  ],
+  [
+    100,
+    "comfyui_security_advisories",
+    "ComfyUI 维护者安全公告",
+    "Comfy-Org/ComfyUI",
+    "https://github.com/Comfy-Org/ComfyUI/security/advisories",
+    "https://api.github.com/repos/Comfy-Org/ComfyUI/security-advisories?per_page=100&sort=updated&direction=desc",
+    "github",
+    "en"
+  ]
+]

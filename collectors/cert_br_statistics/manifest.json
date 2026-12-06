@@ -1,0 +1,36 @@
+{
+  "name": "巴西 CERT.br 原始威胁统计",
+  "slug": "cert_br_statistics",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party security publication; bounded fetches and acknowledgement-gated incremental delivery.",
+  "schedule": "86400",
+  "language": "pt",
+  "source": {
+    "publisher": "CERT.br / NIC.br",
+    "homepage": "https://stats.cert.br/vulns/",
+    "data_url": "https://stats.cert.br/data/vulns/summary_stats.txt",
+    "primary_basis": "original publishing organization or project maintainer",
+    "candidate_id": 85
+  },
+  "collection": {
+    "adapter": "certbr",
+    "allowed_hosts": [
+      "stats.cert.br"
+    ],
+    "max_entries": 12,
+    "content_scope": "official_monthly_exposure_measurement"
+  },
+  "topics": [
+    "threat-intel",
+    "research"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "national_platforms",
+    "group_title": "国家级平台",
+    "group_order": 20,
+    "source_title": "巴西 CERT.br 原始威胁统计",
+    "source_order": 685
+  }
+}

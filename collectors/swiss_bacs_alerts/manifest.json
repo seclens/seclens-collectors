@@ -1,0 +1,37 @@
+{
+  "name": "瑞士 BACS / NCSC 原始安全预警",
+  "slug": "swiss_bacs_alerts",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Official first-party security publications with acknowledgement-gated delivery.",
+  "schedule": "7200",
+  "language": "en",
+  "source": {
+    "publisher": "BACS / NCSC Switzerland",
+    "homepage": "https://www.bacs.admin.ch/en/news",
+    "data_url": "https://www.bacs.admin.ch/en",
+    "primary_basis": "original publishing organization or project maintainer",
+    "candidate_id": 78
+  },
+  "collection": {
+    "adapter": "swiss",
+    "allowed_hosts": [
+      "www.bacs.admin.ch"
+    ],
+    "max_entries": 20,
+    "content_scope": "official_publisher_security_record",
+    "path_pattern": "^/en/(?:\\d{2}(?:w|[-])|warnung-|newnsb/)"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "national_platforms",
+    "group_title": "国家级平台",
+    "group_order": 20,
+    "source_title": "瑞士 BACS / NCSC 原始安全预警",
+    "source_order": 678
+  }
+}

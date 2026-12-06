@@ -1,0 +1,270 @@
+{
+  "candidate_ids": [
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100
+  ],
+  "ready_slugs": [
+    "canadian_cybercentre_advisories",
+    "singcert_advisories",
+    "krcert_security_notices",
+    "certin_vulnerability_notes",
+    "bsi_cert_bund_advisories",
+    "ncsc_nl_advisories",
+    "swiss_bacs_alerts",
+    "csirt_italia_advisories",
+    "cert_pl_research",
+    "ncsc_fi_alerts",
+    "ncsc_nz_alerts",
+    "cert_se_advisories",
+    "cert_br_statistics",
+    "python_psrt_advisories",
+    "php_security_releases",
+    "go_vulnerability_database",
+    "rails_security_announcements",
+    "spring_security_advisories",
+    "openssh_security",
+    "openbsd_security",
+    "wordpress_core_security",
+    "joomla_security",
+    "drupal_security",
+    "langchain_security_advisories",
+    "dify_security_advisories",
+    "ollama_security_updates",
+    "vllm_security_advisories",
+    "comfyui_security_advisories"
+  ],
+  "blocked": [
+    {
+      "candidate_id": "71",
+      "name": "澳大利亚 ACSC 安全公告",
+      "slug": "acsc_alerts",
+      "homepage": "https://www.cyber.gov.au/alerts-and-advisories",
+      "region": "overseas",
+      "preferred_node": "overseas",
+      "status": "blocked",
+      "fetch_method": "",
+      "validation_result": "{}",
+      "blocker": "Index and candidate feed requests time out on local Mac, JP02 and JP01; no login bypass or TLS downgrade attempted.",
+      "next_step": "Browser/manual inspection and source-side network policy follow-up; no collector enabled."
+    },
+    {
+      "candidate_id": "79",
+      "name": "西班牙 INCIBE-CERT 安全公告",
+      "slug": "incibe_cert_advisories",
+      "homepage": "https://www.incibe.es/incibe-cert/alerta-temprana/avisos",
+      "region": "overseas",
+      "preferred_node": "overseas",
+      "status": "blocked",
+      "fetch_method": "",
+      "validation_result": "{}",
+      "blocker": "Index and candidate feed requests time out on local Mac, JP02 and JP01; no login bypass or TLS downgrade attempted.",
+      "next_step": "Browser/manual inspection and source-side network policy follow-up; no collector enabled."
+    }
+  ],
+  "validation": "read-only live collect samples; 15 focused tests pass; no ingest or production changes by subagent",
+  "preferred_jp01": [
+    "langchain_security_advisories",
+    "dify_security_advisories",
+    "ollama_security_updates",
+    "vllm_security_advisories",
+    "comfyui_security_advisories"
+  ],
+  "sources": [
+    {
+      "candidate_id": 72,
+      "slug": "canadian_cybercentre_advisories",
+      "preferred_node": "overseas",
+      "language": "en"
+    },
+    {
+      "candidate_id": 73,
+      "slug": "singcert_advisories",
+      "preferred_node": "overseas",
+      "language": "en"
+    },
+    {
+      "candidate_id": 74,
+      "slug": "krcert_security_notices",
+      "preferred_node": "overseas",
+      "language": "ko"
+    },
+    {
+      "candidate_id": 75,
+      "slug": "certin_vulnerability_notes",
+      "preferred_node": "overseas",
+      "language": "en"
+    },
+    {
+      "candidate_id": 76,
+      "slug": "bsi_cert_bund_advisories",
+      "preferred_node": "overseas",
+      "language": "de"
+    },
+    {
+      "candidate_id": 77,
+      "slug": "ncsc_nl_advisories",
+      "preferred_node": "overseas",
+      "language": "nl"
+    },
+    {
+      "candidate_id": 78,
+      "slug": "swiss_bacs_alerts",
+      "preferred_node": "overseas",
+      "language": "en"
+    },
+    {
+      "candidate_id": 80,
+      "slug": "csirt_italia_advisories",
+      "preferred_node": "overseas",
+      "language": "it"
+    },
+    {
+      "candidate_id": 81,
+      "slug": "cert_pl_research",
+      "preferred_node": "overseas",
+      "language": "en"
+    },
+    {
+      "candidate_id": 82,
+      "slug": "ncsc_fi_alerts",
+      "preferred_node": "overseas",
+      "language": "fi"
+    },
+    {
+      "candidate_id": 83,
+      "slug": "ncsc_nz_alerts",
+      "preferred_node": "overseas",
+      "language": "en"
+    },
+    {
+      "candidate_id": 84,
+      "slug": "cert_se_advisories",
+      "preferred_node": "overseas",
+      "language": "sv"
+    },
+    {
+      "candidate_id": 85,
+      "slug": "cert_br_statistics",
+      "preferred_node": "overseas",
+      "language": "pt"
+    },
+    {
+      "candidate_id": 86,
+      "slug": "python_psrt_advisories",
+      "preferred_node": "overseas",
+      "language": "en"
+    },
+    {
+      "candidate_id": 87,
+      "slug": "php_security_releases",
+      "preferred_node": "overseas",
+      "language": "en"
+    },
+    {
+      "candidate_id": 88,
+      "slug": "go_vulnerability_database",
+      "preferred_node": "overseas",
+      "language": "en"
+    },
+    {
+      "candidate_id": 89,
+      "slug": "rails_security_announcements",
+      "preferred_node": "overseas",
+      "language": "en"
+    },
+    {
+      "candidate_id": 90,
+      "slug": "spring_security_advisories",
+      "preferred_node": "overseas",
+      "language": "en"
+    },
+    {
+      "candidate_id": 91,
+      "slug": "openssh_security",
+      "preferred_node": "overseas",
+      "language": "en"
+    },
+    {
+      "candidate_id": 92,
+      "slug": "openbsd_security",
+      "preferred_node": "overseas",
+      "language": "en"
+    },
+    {
+      "candidate_id": 93,
+      "slug": "wordpress_core_security",
+      "preferred_node": "overseas",
+      "language": "en"
+    },
+    {
+      "candidate_id": 94,
+      "slug": "joomla_security",
+      "preferred_node": "overseas",
+      "language": "en"
+    },
+    {
+      "candidate_id": 95,
+      "slug": "drupal_security",
+      "preferred_node": "overseas",
+      "language": "en"
+    },
+    {
+      "candidate_id": 96,
+      "slug": "langchain_security_advisories",
+      "preferred_node": "jp01",
+      "language": "en"
+    },
+    {
+      "candidate_id": 97,
+      "slug": "dify_security_advisories",
+      "preferred_node": "jp01",
+      "language": "en"
+    },
+    {
+      "candidate_id": 98,
+      "slug": "ollama_security_updates",
+      "preferred_node": "jp01",
+      "language": "en"
+    },
+    {
+      "candidate_id": 99,
+      "slug": "vllm_security_advisories",
+      "preferred_node": "jp01",
+      "language": "en"
+    },
+    {
+      "candidate_id": 100,
+      "slug": "comfyui_security_advisories",
+      "preferred_node": "jp01",
+      "language": "en"
+    }
+  ]
+}

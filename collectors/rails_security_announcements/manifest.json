@@ -1,0 +1,36 @@
+{
+  "name": "Ruby on Rails 官方安全公告",
+  "slug": "rails_security_announcements",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party security publication; bounded fetches and acknowledgement-gated incremental delivery.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Ruby on Rails Security Team",
+    "homepage": "https://discuss.rubyonrails.org/c/security-announcements/9",
+    "data_url": "https://discuss.rubyonrails.org/c/security-announcements/9.rss",
+    "primary_basis": "original publishing organization or project maintainer",
+    "candidate_id": 89
+  },
+  "collection": {
+    "adapter": "feed",
+    "allowed_hosts": [
+      "discuss.rubyonrails.org"
+    ],
+    "max_entries": 20,
+    "content_scope": "official_publisher_feed_content"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Ruby on Rails 官方安全公告",
+    "source_order": 689
+  }
+}
