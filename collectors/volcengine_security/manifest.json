@@ -1,0 +1,37 @@
+{
+  "name": "火山引擎安全公告",
+  "slug": "volcengine_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Public first-party security publications with complete bounded catalogs and acknowledgement-gated delivery.",
+  "schedule": "3600",
+  "language": "zh",
+  "source": {
+    "publisher": "Volcano Engine",
+    "homepage": "https://www.volcengine.com/notice/187",
+    "index_url": "https://www.volcengine.com/notice/187",
+    "primary_basis": "publisher-operated security announcement, remediation or original research channel"
+  },
+  "collection": {
+    "adapter": "volc_notices",
+    "content_scope": "official_security_advisory",
+    "content_type": "security-advisory",
+    "categories": [
+      187,
+      189
+    ]
+  },
+  "topics": [
+    "security-advisory",
+    "bytedance",
+    "volcengine"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "火山引擎安全公告",
+    "source_order": 420
+  }
+}

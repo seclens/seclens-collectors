@@ -1,0 +1,5 @@
+渠道,状态,问题类型,人工检查入口,核验结果,后续建议
+字节技术官网,已接入,历史栏目更新较慢,https://security.bytedance.com/techs/,当前官网最新文章为2024-12-23；共30篇历史技术文章；不是采集日期解析成2024。,持续低频监控；近期活动另查ByteSRC及官方公众号。
+ByteSRC外链正文,目录已接入,外链正文未采集,https://src.bytedance.com/announcement,28条公开目录可匿名读取；多数原文为飞书文档或微信公众号；没有把目录记录称为全文。,需要全文时按官方原文链接人工核验其公开性和访问权限；不模拟用户登录。
+veLinux旧文档链接,已接入,域名及文档地址迁移,https://docs.volcengine.com/docs/ecs/security-advisory?lang=zh,部分旧www数值链接会返回等待页；改用官方docs域名及canonical地址和lang=zh；12条正文样本可读。,如再次出现等待页或正文渲染变化则人工核验原文；匹配到文档身份但无正文时只保留标注的目录元数据。
+veLinux泛CVE库,本轮未启用,不等同于产品影响公告,https://security-volc.openve.cn/velinux-list,公开目录约8万条；本轮优先接入veLinux产品修复说明。,若后续需要独立CVE跟踪源再规划历史回填和产品影响字段校验。

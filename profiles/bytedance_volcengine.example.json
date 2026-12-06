@@ -1,0 +1,18 @@
+{
+  "run_mode": "enabled_only",
+  "enabled": [
+    "volcengine_security",
+    "volcengine_security_reports",
+    "bytedance_security_research",
+    "volcengine_velinux_security",
+    "bytesrc_announcements"
+  ],
+  "disabled": [],
+  "concurrency": 1,
+  "timeout_seconds": 300,
+  "continue_on_error": true,
+  "emit_empty_heartbeat": true,
+  "state_file": ".state/bytedance_volcengine_scheduler.json",
+  "default_interval_minutes": 60,
+  "min_interval_minutes": 60
+}

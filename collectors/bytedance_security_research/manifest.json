@@ -1,0 +1,33 @@
+{
+  "name": "字节跳动安全技术研究",
+  "slug": "bytedance_security_research",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Public first-party security publications with complete bounded catalogs and acknowledgement-gated delivery.",
+  "schedule": "86400",
+  "language": "zh",
+  "source": {
+    "publisher": "ByteDance Security",
+    "homepage": "https://security.bytedance.com/techs/",
+    "index_url": "https://security.bytedance.com/techs/",
+    "primary_basis": "publisher-operated security announcement, remediation or original research channel"
+  },
+  "collection": {
+    "adapter": "byte_research",
+    "content_scope": "publisher_original_research_content",
+    "content_type": "research"
+  },
+  "topics": [
+    "security-research",
+    "bytedance",
+    "volcengine"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "字节跳动安全技术研究",
+    "source_order": 422
+  }
+}

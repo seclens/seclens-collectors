@@ -1,0 +1,33 @@
+{
+  "name": "字节跳动 ByteSRC 公告",
+  "slug": "bytesrc_announcements",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Public first-party security publications with complete bounded catalogs and acknowledgement-gated delivery.",
+  "schedule": "43200",
+  "language": "zh",
+  "source": {
+    "publisher": "ByteDance / ByteSRC",
+    "homepage": "https://src.bytedance.com/announcement",
+    "index_url": "https://src.bytedance.com/announcement",
+    "primary_basis": "publisher-operated security announcement, remediation or original research channel"
+  },
+  "collection": {
+    "adapter": "bytesrc_notices",
+    "content_scope": "official_announcement_metadata",
+    "content_type": "official-announcement"
+  },
+  "topics": [
+    "security-advisory",
+    "bytedance",
+    "volcengine"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "字节跳动 ByteSRC 公告",
+    "source_order": 424
+  }
+}

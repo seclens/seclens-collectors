@@ -1,0 +1,36 @@
+{
+  "name": "火山引擎 AI 安全态势",
+  "slug": "volcengine_security_reports",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Public first-party security publications with complete bounded catalogs and acknowledgement-gated delivery.",
+  "schedule": "43200",
+  "language": "zh",
+  "source": {
+    "publisher": "Volcano Engine Security",
+    "homepage": "https://www.volcengine.com/notice/208",
+    "index_url": "https://www.volcengine.com/notice/208",
+    "primary_basis": "publisher-operated security announcement, remediation or original research channel"
+  },
+  "collection": {
+    "adapter": "volc_notices",
+    "content_scope": "official_security_research_report",
+    "content_type": "research",
+    "categories": [
+      208
+    ]
+  },
+  "topics": [
+    "security-research",
+    "bytedance",
+    "volcengine"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "火山引擎 AI 安全态势",
+    "source_order": 421
+  }
+}

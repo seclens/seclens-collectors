@@ -1,0 +1,33 @@
+{
+  "name": "火山引擎 veLinux 安全修复",
+  "slug": "volcengine_velinux_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Public first-party security publications with complete bounded catalogs and acknowledgement-gated delivery.",
+  "schedule": "43200",
+  "language": "zh",
+  "source": {
+    "publisher": "Volcano Engine / veLinux",
+    "homepage": "https://docs.volcengine.com/docs/ecs/security-advisory?lang=zh",
+    "index_url": "https://docs.volcengine.com/docs/ecs/security-advisory?lang=zh",
+    "primary_basis": "publisher-operated security announcement, remediation or original research channel"
+  },
+  "collection": {
+    "adapter": "velinux_fixes",
+    "content_scope": "official_security_remediation",
+    "content_type": "security-advisory"
+  },
+  "topics": [
+    "security-advisory",
+    "bytedance",
+    "volcengine"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "火山引擎 veLinux 安全修复",
+    "source_order": 423
+  }
+}
