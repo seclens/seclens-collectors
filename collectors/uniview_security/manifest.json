@@ -1,0 +1,42 @@
+{
+  "name": "宇视产品安全公告",
+  "slug": "uniview_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Publisher-operated original publications; bounded catalogs and acknowledgement-gated incremental delivery.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "Uniview",
+    "homepage": "https://global.uniview.com/About_Us/Security/Notice/",
+    "index_url": "https://global.uniview.com/About_Us/Security/Notice/",
+    "primary_basis": "Publisher-operated product security announcements or original research",
+    "candidate_id": 9
+  },
+  "collection": {
+    "mode": "html",
+    "link_pattern": "/About_Us/Security/Notice/\\d+/\\d+_\\d+_\\d+\\.htm",
+    "detail_selector": ".news-info .ctn",
+    "catalog_url": "https://global.uniview.com/About_Us/Security/Notice/",
+    "allowed_hosts": [
+      "global.uniview.com",
+      "www.uniview.com"
+    ],
+    "title_pattern": "Security (?:Notice|Advisory)",
+    "max_entries": 15,
+    "detail_title_selector": ".news-info .unv-tit",
+    "date_selector": ".news-info .time"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "宇视产品安全公告",
+    "source_order": 509
+  }
+}

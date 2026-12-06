@@ -1,0 +1,41 @@
+{
+  "name": "天翼云安全公告",
+  "slug": "ctyun_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Publisher-operated original publications; bounded catalogs and acknowledgement-gated incremental delivery.",
+  "schedule": "3600",
+  "language": "zh",
+  "source": {
+    "publisher": "China Telecom Cloud",
+    "homepage": "https://www.ctyun.cn/notice/security",
+    "index_url": "https://www.ctyun.cn/notice/security",
+    "primary_basis": "Publisher-operated product security announcements or original research",
+    "candidate_id": 1
+  },
+  "collection": {
+    "mode": "html",
+    "link_pattern": "^/notice/detail/",
+    "detail_selector": ".detail .article .content",
+    "link_selector": "#notice-list a.item",
+    "title_selector": ".titleItem",
+    "date_selector": ".detail .article-date",
+    "allowed_hosts": [
+      "www.ctyun.cn"
+    ],
+    "max_entries": 15,
+    "detail_title_selector": ".detail h4.headline"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "天翼云安全公告",
+    "source_order": 501
+  }
+}

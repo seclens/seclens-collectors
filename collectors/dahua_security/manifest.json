@@ -1,0 +1,39 @@
+{
+  "name": "大华产品安全公告目录",
+  "slug": "dahua_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Bounded first-party security publication catalog with acknowledgement-gated incremental delivery.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "candidate_id": 8,
+    "publisher": "Dahua Technology",
+    "homepage": "https://www.dahuasecurity.com/uk/about-dahua/trust-center/dahua-psirt",
+    "index_url": "https://www.dahuasecurity.com/uk/about-dahua/trust-center/dahua-psirt",
+    "primary_basis": "Publisher-operated public security advisory catalog; original article access is restricted"
+  },
+  "collection": {
+    "mode": "dahua_catalog",
+    "catalog_url": "https://www.dahuasecurity.com/api/uk/psirt/list?page=1&page_num=100&menu_id=22",
+    "allowed_hosts": [
+      "www.dahuasecurity.com",
+      "www.dahuatech.com"
+    ],
+    "max_entries": 100,
+    "content_scope": "official_advisory_catalog_metadata",
+    "detail_unavailable_reason": "Original articles redirect by region and return HTTP 403 on tested nodes; official title, date, description and original article link retained."
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "大华产品安全公告目录",
+    "source_order": 508
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "TP-Link产品安全公告",
+  "slug": "tplink_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Bounded first-party security publication catalog with acknowledgement-gated incremental delivery.",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "TP-Link",
+    "homepage": "https://www.tp-link.com/us/product-security/",
+    "index_url": "https://www.tp-link.com/us/product-security/",
+    "primary_basis": "Publisher-operated public product security advisories",
+    "candidate_id": 10
+  },
+  "collection": {
+    "mode": "tplink",
+    "catalog_url": "https://www.tp-link.com/us/product-security/security-advisory/",
+    "detail_selector": "main#main-content .content,.article-main article.article",
+    "detail_title_selector": "h1",
+    "allowed_hosts": [
+      "www.tp-link.com",
+      "support.omadanetworks.com"
+    ],
+    "max_entries": 15
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "TP-Link产品安全公告",
+    "source_order": 550
+  }
+}

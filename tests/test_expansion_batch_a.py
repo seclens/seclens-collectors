@@ -1,7 +1,9 @@
 """Regressions for publisher catalogs, provenance, dates and failed delivery."""
 
+import ast
 import copy
 import json
+from pathlib import Path
 
 import pytest
 
@@ -11,6 +13,20 @@ from shared.manifest import load_manifest_for_slug
 
 def config(slug):
     return copy.deepcopy(load_manifest_for_slug(slug)[0]["collection"])
+
+
+def test_production_python310_import_contract():
+    """Local formatter upgrades must not introduce datetime.UTC into JP nodes."""
+    source = Path(batch.__file__).read_text()
+    tree = ast.parse(source, feature_version=(3, 10))
+    imported = [
+        alias.name
+        for node in ast.walk(tree)
+        if isinstance(node, ast.ImportFrom) and node.module == "datetime"
+        for alias in node.names
+    ]
+    assert "UTC" not in imported
+    assert batch.UTC.utcoffset(None).total_seconds() == 0
 
 
 @pytest.mark.parametrize(
@@ -133,6 +149,37 @@ def test_tp_link_inline_catalog_is_parsed_as_data():
             + json.dumps(value)
             + ";</script>",
             config("tplink_security"),
+        )
+
+
+def test_dahua_catalog_is_explicit_metadata_and_never_claims_article_text():
+    row = {
+        "id": "790",
+        "title": "DHCC-SA-202606-001: Security Advisory",
+        "description": "CVE-2026-29114, CVE-2026-29115",
+        "detail_url": "/uk/about-dahua/trust-center/dahua-psirt/original-advisory",
+        "post_date": "2026-06-10 00:00:00",
+    }
+
+    class Client:
+        def get(self, url, hosts):
+            return (
+                json.dumps({"code": "200", "data": {"total": 1, "list": [row]}}),
+                url,
+                {},
+                200,
+            )
+
+    records = batch.collect("dahua_security", client=Client())
+    assert records[0]["source"]["external_id"] == "790"
+    assert records[0]["extra"]["content_scope"] == "official_advisory_catalog_metadata"
+    assert records[0]["extra"]["detail_fetched"] is False
+    assert "403" in records[0]["extra"]["detail_unavailable_reason"]
+    assert records[0]["content"]["published_at"] == "2026-06-10T00:00:00+00:00"
+    with pytest.raises(ValueError, match="bounded page"):
+        batch.dahua_candidates(
+            json.dumps({"code": "200", "data": {"total": 2, "list": [row]}}),
+            config("dahua_security"),
         )
 
 

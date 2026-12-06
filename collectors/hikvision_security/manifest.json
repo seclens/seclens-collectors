@@ -1,0 +1,43 @@
+{
+  "name": "海康威视产品安全公告",
+  "slug": "hikvision_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Publisher-operated original publications; bounded catalogs and acknowledgement-gated incremental delivery.",
+  "schedule": "7200",
+  "language": "en",
+  "source": {
+    "publisher": "Hikvision",
+    "candidate_id": 7,
+    "homepage": "https://www.hikvision.com/en/support/cybersecurity/security-advisory/",
+    "index_url": "https://www.hikvision.com/en/support/cybersecurity/security-advisory/",
+    "primary_basis": "Publisher-operated security announcements rendered by a disposable anonymous browser"
+  },
+  "collection": {
+    "mode": "html",
+    "browser": true,
+    "link_selector": "a[href]",
+    "link_pattern": "^/en/support/cybersecurity/security-advisory/[^/?#]+/$",
+    "detail_selector": "div.text.aem-GridColumn--default--8 .cmp-text,.rte .rich-text-desc",
+    "allowed_hosts": [
+      "www.hikvision.com"
+    ],
+    "max_entries": 5,
+    "detail_title_selector": "h1"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {
+    "timeout_seconds": 420,
+    "requires_browser": true
+  },
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "海康威视产品安全公告",
+    "source_order": 507
+  }
+}

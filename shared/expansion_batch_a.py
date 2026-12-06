@@ -13,6 +13,7 @@ import logging
 import os
 import re
 import shutil
+import signal
 import subprocess
 import tempfile
 import time
@@ -43,7 +44,8 @@ DATE = re.compile(
 class BrowserClient:
     """Read public pages in a disposable browser profile, never a user's profile."""
 
-    def __init__(self):
+    def __init__(self, ready_selector=None):
+        self.ready_selector = ready_selector
         self.binary = os.environ.get("SECLENS_BROWSER_BIN") or shutil.which(
             "google-chrome"
         )
@@ -57,12 +59,16 @@ class BrowserClient:
         self.last = None
 
     def get(self, url, hosts):
+        import requests
+        import websocket
+
         validate_url(url, hosts)
         if self.last is not None:
             time.sleep(max(0, 1 - (time.monotonic() - self.last)))
         self.last = time.monotonic()
+        deadline = time.monotonic() + 45
         with tempfile.TemporaryDirectory(prefix="seclens-public-browser-") as directory:
-            result = subprocess.run(
+            process = subprocess.Popen(
                 [
                     self.binary,
                     "--headless=new",
@@ -71,21 +77,103 @@ class BrowserClient:
                     "--no-first-run",
                     "--no-default-browser-check",
                     "--renderer-process-limit=2",
+                    "--remote-debugging-address=127.0.0.1",
+                    "--remote-debugging-port=0",
                     "--user-data-dir=" + directory,
-                    "--dump-dom",
-                    "--timeout=25000",
-                    "--virtual-time-budget=12000",
-                    url,
+                    "about:blank",
                 ],
-                capture_output=True,
-                timeout=45,
-                check=False,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True,
             )
-        if result.returncode or not result.stdout or len(result.stdout) > 10_000_000:
-            raise RuntimeError(
-                "Public browser response failed or exceeded its size bound"
-            )
-        return result.stdout, url, {}, 200
+            connection = None
+            try:
+                active_port = os.path.join(directory, "DevToolsActivePort")
+                while not os.path.exists(active_port):
+                    if process.poll() is not None or time.monotonic() >= deadline:
+                        raise RuntimeError(
+                            "Public browser failed to expose its isolated debugging port"
+                        )
+                    time.sleep(0.1)
+                with open(active_port, encoding="utf-8") as stream:
+                    port = int(stream.readline().strip())
+                with requests.Session() as local:
+                    # This session talks only to the owned browser on loopback.
+                    local.trust_env = False
+                    response = local.get(
+                        f"http://127.0.0.1:{port}/json/list", timeout=3
+                    )
+                    response.raise_for_status()
+                    target = next(
+                        target for target in response.json() if target["type"] == "page"
+                    )
+                connection = websocket.create_connection(
+                    target["webSocketDebuggerUrl"], timeout=1, suppress_origin=True
+                )
+                connection.send(
+                    json.dumps(
+                        {"id": 1, "method": "Page.navigate", "params": {"url": url}}
+                    )
+                )
+                sequence = 1
+                selector_ready = (
+                    (
+                        " || !!document.querySelector("
+                        + json.dumps(self.ready_selector)
+                        + ")"
+                    )
+                    if self.ready_selector
+                    else ""
+                )
+                while time.monotonic() < deadline:
+                    sequence += 1
+                    connection.send(
+                        json.dumps(
+                            {
+                                "id": sequence,
+                                "method": "Runtime.evaluate",
+                                "params": {
+                                    "expression": "JSON.stringify({ready:!!document.body && document.body.innerText.length>200 && (document.body.innerText.includes('CVE-')"
+                                    + selector_ready
+                                    + "),url:location.href,html:document.documentElement.outerHTML})",
+                                    "returnByValue": True,
+                                },
+                            }
+                        )
+                    )
+                    while time.monotonic() < deadline:
+                        try:
+                            message = json.loads(connection.recv())
+                        except websocket.WebSocketTimeoutException:
+                            continue
+                        if message.get("id") != sequence:
+                            continue
+                        value = message.get("result", {}).get("result", {}).get("value")
+                        page = json.loads(value) if isinstance(value, str) else {}
+                        if page.get("ready"):
+                            final_url = page["url"]
+                            validate_url(final_url, hosts)
+                            body = page["html"].encode("utf-8")
+                            if len(body) > 10_000_000:
+                                raise RuntimeError(
+                                    "Public browser response exceeds size limit"
+                                )
+                            return body, final_url, {}, 200
+                        break
+                    time.sleep(0.5)
+                raise RuntimeError(
+                    "Public browser timed out before real CVE publication content appeared"
+                )
+            finally:
+                if connection is not None:
+                    connection.close()
+                if process.poll() is None:
+                    os.killpg(process.pid, signal.SIGTERM)
+                    try:
+                        process.wait(timeout=5)
+                    except subprocess.TimeoutExpired:
+                        os.killpg(process.pid, signal.SIGKILL)
+                        process.wait(timeout=5)
 
 
 def clean(node):
@@ -267,7 +355,11 @@ def collect(slug, *, client=None, limit=None):
     if not manifest:
         raise ValueError("Missing collector manifest")
     cfg = manifest["collection"]
-    client = client or (BrowserClient() if cfg.get("browser") else PublisherClient())
+    client = client or (
+        BrowserClient(cfg.get("browser_ready_selector"))
+        if cfg.get("browser")
+        else PublisherClient()
+    )
     language = manifest.get("language", "en")
     index = manifest["source"]["index_url"]
     body, index = read(client, cfg.get("catalog_url", index), cfg)
@@ -288,6 +380,8 @@ def collect(slug, *, client=None, limit=None):
         entries = honor_candidates(body, index, cfg)
     elif mode in {"netapp", "qnap"}:
         entries = api_candidates(body, cfg, mode)
+    elif mode == "dahua_catalog":
+        entries = dahua_candidates(body, cfg)
     elif mode == "tplink":
         entries = tplink_candidates(body, cfg)
     else:
@@ -329,6 +423,11 @@ def collect(slug, *, client=None, limit=None):
                     "detail_fetched": bool(cfg.get("detail_selector"))
                     or mode == "sections",
                     "date_unavailable": published is None,
+                    **(
+                        {"detail_unavailable_reason": cfg["detail_unavailable_reason"]}
+                        if cfg.get("detail_unavailable_reason")
+                        else {}
+                    ),
                 },
             )
         )
@@ -432,6 +531,39 @@ def tplink_candidates(body, cfg):
                 "id": row["faqId"],
                 "title": row["question"],
                 "published_at": None,
+            }
+        )
+    return result
+
+
+def dahua_candidates(body, cfg):
+    """Keep the publisher's directory metadata while original article access is blocked."""
+    payload = json.loads(body)
+    if str(payload.get("code")) != "200":
+        raise ValueError("Dahua public catalog API reported failure")
+    data = payload.get("data", {})
+    rows = data.get("list")
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("Dahua public catalog API is empty")
+    if data.get("total", 0) > len(rows):
+        raise ValueError(
+            "Dahua catalog exceeds configured bounded page; increase pagination before advancing"
+        )
+    result = []
+    for row in rows:
+        title = row["title"].strip()
+        url = urljoin("https://www.dahuasecurity.com/", row["detail_url"])
+        validate_url(url, cfg["allowed_hosts"])
+        text = "\n".join(
+            [title, clean(row.get("description", "")), row.get("post_date", ""), url]
+        )
+        result.append(
+            {
+                "id": str(row["id"]),
+                "url": url,
+                "title": title,
+                "body": text,
+                "published_at": parsed_date(row.get("post_date")),
             }
         )
     return result
