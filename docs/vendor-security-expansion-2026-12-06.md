@@ -48,3 +48,5 @@
 原调研里 Proofpoint 的两个推测 RSS 地址为 404，现改为已验证公开 HTML 列表；因此它不是待接入失败源。
 
 真实取数补充：ESET 的部分研究文章从 WeLiveSecurity 跳转到 `www.eset.com/blog/en/research/`，两者均为厂商原始域名；白名单逐跳验证后保留新 canonical。Fortinet 兼容旧版分栏正文和新版 cmp-text，Rapid7 兼容旧版固定 ID 与新版 article 模板，避免把模板迁移误记为无内容。
+
+预发真实取数验收：14 个渠道全部通过，共 189 条不入库样本；Splunk 混合 RSS 的 5,058 条中，当前路径筛选后有 2,725 条规则与故事候选，每轮按 25 条逐步排空。该数字不是漏洞数，也不是本次已入库数量。
