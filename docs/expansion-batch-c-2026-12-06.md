@@ -81,3 +81,12 @@ does not block the verified current measurement dataset described above.
 ACSC and INCIBE currently time out from the Mac and both overseas nodes. CERT-In
 has answered from JP01/JP02 but is intermittent; a nominal HTTP 200 RSS URL can
 return an HTML script page. Do not count that response as a valid RSS feed.
+
+An additional isolated headless Google Chrome attempt used a fresh temporary
+profile for each of ACSC and INCIBE, without imported cookies, stealth options
+or disabled certificate validation. It did not produce a readable DOM within
+40 seconds; no task-specific browser process remained afterward. This is a
+browser attempt without a usable result, not proof that either site is
+permanently unreachable. The two candidates remain blocked for manual/network
+follow-up; evidence is in `/tmp/seclens-batch-c/browser_probe.py` and the saved
+HTTP probe receipts.

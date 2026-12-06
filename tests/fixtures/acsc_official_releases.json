@@ -1,0 +1,24 @@
+{
+  "ism-oscal": {
+    "id": 381786234,
+    "html_url": "https://github.com/AustralianCyberSecurityCentre/ism-oscal/releases/tag/v2026.09.4",
+    "name": "v2026.09.4",
+    "tag_name": "v2026.09.4",
+    "body": "This version is based on the September 2026 Information security manual (ISM) and OSCAL version 1.1.2.\r\n\r\n# September 2026 ISM changes\r\n## Guidelines for cyber security incidents\r\n\r\n### Handling and containing intrusions\r\n\r\nThe existing security control recommending the use of a separate system for planning and coordination of intrusion remediation activities to the system which has been compromised, was amended to recommend using trusted systems separate from a compromised system. **[`ISM-1731`]**\r\n\r\nThe existing security control recommending all intrusion activities be conducted in the same planned outage window was amended to recommend intrusion remediation activities be coordinated and sequenced to minimise opportunities for re-compromise of a system while balancing operational risk and business continuity requirements. **[`ISM-1732`]**\r\n\r\nThe existing security control recommending the capture of full network traffic for at least seven days following intrusion remediation activities was amended to recommend conducting enhanced monitoring until there is sufficient evidence-based confidence that malicious actors have been eradicated from a system and have not re-established access. **[`ISM-1213`]**\r\n\r\n## Guidelines for procurement and outsourcing\r\n\r\n### Access to systems by service providers\r\n\r\nA new security control was introduced recommending access by a service provider to an organisation’s systems be restricted to remote management tools, source network addresses and ti",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-09-03T23:39:10Z",
+    "updated_at": "2026-09-03T23:51:36Z"
+  },
+  "e4eit-oscal": {
+    "id": 413307884,
+    "html_url": "https://github.com/AustralianCyberSecurityCentre/e4eit-oscal/releases/tag/v2026.10.15",
+    "name": "v2026.10.15",
+    "tag_name": "v2026.10.15",
+    "body": "This version is based on 15 Oct 2026 version of the Assessment evidence guide for enterprise IT and OSCAL version 1.2.3.",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-10-15T00:46:37Z",
+    "updated_at": "2026-10-15T00:46:37Z"
+  }
+}

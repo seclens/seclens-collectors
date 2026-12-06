@@ -1,0 +1,44 @@
+{
+  "ready_slugs": [
+    "acsc_security_publications"
+  ],
+  "preferred_node": "jp01",
+  "candidate_id": 71,
+  "original_candidate_status": "blocked",
+  "coverage_status": "extra_policy_channel",
+  "helper": "shared/expansion_acsc.py",
+  "tests": "tests/test_expansion_acsc.py",
+  "fixture": "tests/fixtures/acsc_official_releases.json",
+  "validation": {
+    "node": "JP01 152.70.108.37",
+    "http_status": 200,
+    "actual_module_records": 11,
+    "sources": [
+      "AustralianCyberSecurityCentre/ism-oscal",
+      "AustralianCyberSecurityCentre/e4eit-oscal"
+    ],
+    "samples": [
+      {
+        "release_tag": "v2026.10.15",
+        "repository": "AustralianCyberSecurityCentre/e4eit-oscal",
+        "published_at": "2026-10-15T00:46:37+00:00",
+        "body_length": 120
+      },
+      {
+        "release_tag": "v2026.09.4",
+        "repository": "AustralianCyberSecurityCentre/ism-oscal",
+        "published_at": "2026-09-03T23:39:10+00:00",
+        "body_length": 19468
+      },
+      {
+        "release_tag": "v2026.06.18",
+        "repository": "AustralianCyberSecurityCentre/ism-oscal",
+        "published_at": "2026-06-18T09:23:52+00:00",
+        "body_length": 10441
+      }
+    ],
+    "scope": "complete original publisher Markdown release notes; no full OSCAL catalog",
+    "tests": "7 focused tests passed; Ruff passed",
+    "ingest": false
+  }
+}

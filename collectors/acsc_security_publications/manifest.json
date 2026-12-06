@@ -1,0 +1,43 @@
+{
+  "name": "澳大利亚 ASD / ACSC 官方安全标准发布",
+  "slug": "acsc_security_publications",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Original ASD/ACSC ISM and E4EIT release notes from explicitly linked official GitHub mirrors; additional policy coverage, not recovery of blocked alerts.",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "Australian Signals Directorate / ACSC",
+    "homepage": "https://www.cyber.gov.au/ism/oscal",
+    "data_url": "https://api.github.com/repos/AustralianCyberSecurityCentre/ism-oscal/releases?per_page=10",
+    "candidate_id": 71,
+    "coverage_status": "extra_policy_channel",
+    "original_alert_channel_status": "blocked_network_timeout",
+    "official_mirror_references": [
+      "https://www.cyber.gov.au/ism/oscal",
+      "https://www.cyber.gov.au/e4eit/oscal"
+    ]
+  },
+  "collection": {
+    "adapter": "official_acsc_github_release_notes",
+    "allowed_hosts": [
+      "api.github.com",
+      "github.com"
+    ],
+    "max_entries_per_repository": 10,
+    "content_scope": "official_security_standard_release_notes"
+  },
+  "topics": [
+    "policy",
+    "standards",
+    "security-guidance"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "policy_standards",
+    "group_title": "政策与标准",
+    "group_order": 20,
+    "source_title": "澳大利亚 ASD / ACSC 安全标准发布",
+    "source_order": 271
+  }
+}

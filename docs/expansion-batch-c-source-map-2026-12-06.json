@@ -65,7 +65,7 @@
     "瑞士 BACS / NCSC 原始安全预警",
     "BACS / NCSC Switzerland",
     "https://www.bacs.admin.ch/en/news",
-    "https://www.bacs.admin.ch/en/news",
+    "https://www.bacs.admin.ch/en",
     "swiss",
     "en"
   ],
@@ -124,9 +124,9 @@
     "cert_br_statistics",
     "巴西 CERT.br 原始威胁统计",
     "CERT.br / NIC.br",
-    "https://stats.cert.br/",
-    "https://stats.cert.br/rss/stats-rss.xml",
-    "feed",
+    "https://stats.cert.br/vulns/",
+    "https://stats.cert.br/data/vulns/summary_stats.txt",
+    "certbr",
     "pt"
   ],
   [
@@ -146,7 +146,7 @@
     "PHP Group",
     "https://www.php.net/releases/",
     "https://www.php.net/releases/feed.php",
-    "feed",
+    "php",
     "en"
   ],
   [
