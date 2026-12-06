@@ -1,0 +1,48 @@
+{
+  "name": "Sonatype Security Advisories 产品安全公告",
+  "slug": "sonatype_research",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party security publications with bounded fetches and acknowledged delivery checkpoints.",
+  "schedule": "14400",
+  "language": "en",
+  "source": {
+    "publisher": "Sonatype Security Advisories",
+    "homepage": "https://www.sonatype.com/security-advisories",
+    "primary_basis": "official product security team or original authoring security research team",
+    "index_url": "https://www.sonatype.com/security-advisories"
+  },
+  "collection": {
+    "adapter": "index",
+    "link_pattern": "/(?:security-advisories/cve-|blog/)",
+    "allowed_hosts": [
+      "www.sonatype.com"
+    ],
+    "detail_selectors": [
+      "main",
+      "article",
+      ".content"
+    ],
+    "max_entries": 5,
+    "refresh_seconds": 86400,
+    "content_type": "security-advisory",
+    "candidate_id": 56,
+    "exclude_title": "Gartner|Magic Quadrant|\\bwebinar\\b|\\bawards?\\b|named (?:a |an )?(?:leader|challenger)|generally available|Introducing (?:Wiz|Sysdig)|fund,? fix,? kill|MSSP|Our Partnership|Named to|Why (?:Wiz|Huntress)",
+    "additional_feed_urls": [
+      "https://www.sonatype.com/blog/tag/security-research/rss.xml"
+    ]
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability",
+    "industrial-security"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Sonatype Security Advisories 产品安全公告",
+    "source_order": 556
+  }
+}

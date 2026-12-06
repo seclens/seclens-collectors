@@ -1,0 +1,44 @@
+{
+  "name": "Recorded Future Insikt Group 原创安全研究",
+  "slug": "recordedfuture_research",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party security publications with bounded fetches and acknowledged delivery checkpoints.",
+  "schedule": "14400",
+  "language": "en",
+  "source": {
+    "publisher": "Recorded Future / Insikt Group",
+    "homepage": "https://www.recordedfuture.com/research/insikt-group",
+    "index_url": "https://www.recordedfuture.com/query-index.json",
+    "primary_basis": "original authoring security research team"
+  },
+  "collection": {
+    "candidate_id": 62,
+    "adapter": "aem_index",
+    "allowed_hosts": [
+      "www.recordedfuture.com"
+    ],
+    "link_pattern": "/research/(?!insikt-group$)[^/]+$",
+    "max_entries": 5,
+    "refresh_seconds": 86400,
+    "detail_selectors": [
+      "main",
+      ".default-content-wrapper",
+      "article"
+    ],
+    "content_type": "research"
+  },
+  "topics": [
+    "research",
+    "security-research",
+    "threat-intel"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "Recorded Future Insikt Group 原创安全研究",
+    "source_order": 562
+  }
+}

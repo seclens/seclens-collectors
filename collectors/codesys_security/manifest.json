@@ -1,0 +1,42 @@
+{
+  "name": "CODESYS 产品安全公告",
+  "slug": "codesys_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party security publications with bounded fetches and acknowledged delivery checkpoints.",
+  "schedule": "14400",
+  "language": "en",
+  "source": {
+    "publisher": "CODESYS",
+    "homepage": "https://www.codesys.com/ecosystem/security/latest-codesys-security-advisories/",
+    "index_url": "https://api-www.codesys.com/ecosystem/security/latest-codesys-security-advisories/",
+    "primary_basis": "official product security team or original authoring security research team"
+  },
+  "collection": {
+    "adapter": "codesys_index",
+    "allowed_hosts": [
+      "api-www.codesys.com",
+      "www.codesys.com",
+      "codesys.csaf-tp.certvde.com"
+    ],
+    "link_pattern": "/Security/Security-Advisories/.*\\.pdf",
+    "document_format": "auto_advisory",
+    "candidate_id": 48,
+    "max_entries": 3,
+    "refresh_seconds": 86400,
+    "content_type": "security-advisory"
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability",
+    "industrial-security"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "CODESYS 产品安全公告",
+    "source_order": 548
+  }
+}

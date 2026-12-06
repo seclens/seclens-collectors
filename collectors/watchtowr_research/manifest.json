@@ -1,0 +1,41 @@
+{
+  "name": "watchTowr Labs 原创安全研究",
+  "slug": "watchtowr_research",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party security publications with bounded fetches and acknowledged delivery checkpoints.",
+  "schedule": "14400",
+  "language": "en",
+  "source": {
+    "publisher": "watchTowr Labs",
+    "homepage": "https://labs.watchtowr.com/",
+    "primary_basis": "official product security team or original authoring security research team",
+    "feed_url": "https://labs.watchtowr.com/rss/"
+  },
+  "collection": {
+    "adapter": "feed",
+    "link_pattern": "https://labs\\.watchtowr\\.com/[^/]+/$",
+    "allowed_hosts": [
+      "labs.watchtowr.com"
+    ],
+    "feed_fulltext": true,
+    "max_entries": 5,
+    "refresh_seconds": 86400,
+    "content_type": "research",
+    "candidate_id": 69,
+    "exclude_title": "Gartner|Magic Quadrant|\\bwebinar\\b|\\bawards?\\b|named (?:a |an )?(?:leader|challenger)|generally available|Introducing (?:Wiz|Sysdig)|fund,? fix,? kill|MSSP|Our Partnership|Named to|Why (?:Wiz|Huntress)"
+  },
+  "topics": [
+    "research",
+    "security-research",
+    "threat-intel"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "watchTowr Labs 原创安全研究",
+    "source_order": 569
+  }
+}

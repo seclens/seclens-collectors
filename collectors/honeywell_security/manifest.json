@@ -1,0 +1,41 @@
+{
+  "name": "Honeywell 产品安全公告",
+  "slug": "honeywell_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party security publications with bounded fetches and acknowledged delivery checkpoints.",
+  "schedule": "14400",
+  "language": "en",
+  "source": {
+    "publisher": "Honeywell",
+    "homepage": "https://www.honeywell.com/us/en/legal/product-security",
+    "primary_basis": "official product security team or original authoring security research team",
+    "index_url": "https://www.honeywell.com/us/en/legal/product-security"
+  },
+  "collection": {
+    "adapter": "index",
+    "link_pattern": "/security-notification/.*\\.pdf",
+    "document_format": "pdf",
+    "allowed_hosts": [
+      "www.honeywell.com"
+    ],
+    "index_sort": "date",
+    "max_entries": 5,
+    "refresh_seconds": 86400,
+    "content_type": "security-advisory",
+    "candidate_id": 42
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability",
+    "industrial-security"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Honeywell 产品安全公告",
+    "source_order": 542
+  }
+}

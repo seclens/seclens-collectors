@@ -1,0 +1,46 @@
+{
+  "name": "ReversingLabs Threat Research 原创安全研究",
+  "slug": "reversinglabs_research",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party security publications with bounded fetches and acknowledged delivery checkpoints.",
+  "schedule": "14400",
+  "language": "en",
+  "source": {
+    "publisher": "ReversingLabs Threat Research",
+    "homepage": "https://www.reversinglabs.com/blog/tag/threat-research",
+    "primary_basis": "official product security team or original authoring security research team",
+    "feed_url": "https://www.reversinglabs.com/blog/rss.xml"
+  },
+  "collection": {
+    "adapter": "feed",
+    "link_pattern": "/blog/[^/]+$",
+    "allowed_hosts": [
+      "www.reversinglabs.com"
+    ],
+    "include_categories": [
+      "Threat Research"
+    ],
+    "detail_selectors": [
+      ".payload-richtext"
+    ],
+    "max_entries": 5,
+    "refresh_seconds": 86400,
+    "content_type": "research",
+    "candidate_id": 70,
+    "exclude_title": "Gartner|Magic Quadrant|\\bwebinar\\b|\\bawards?\\b|named (?:a |an )?(?:leader|challenger)|generally available|Introducing (?:Wiz|Sysdig)|fund,? fix,? kill|MSSP|Our Partnership|Named to|Why (?:Wiz|Huntress)"
+  },
+  "topics": [
+    "research",
+    "security-research",
+    "threat-intel"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "ReversingLabs Threat Research 原创安全研究",
+    "source_order": 570
+  }
+}

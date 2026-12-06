@@ -1,0 +1,49 @@
+{
+  "name": "Sysdig Threat Research 原创安全研究",
+  "slug": "sysdig_research",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party security publications with bounded fetches and acknowledged delivery checkpoints.",
+  "schedule": "14400",
+  "language": "en",
+  "source": {
+    "publisher": "Sysdig Threat Research",
+    "homepage": "https://www.sysdig.com/threat-research",
+    "primary_basis": "official product security team or original authoring security research team",
+    "index_url": "https://www.sysdig.com/threat-research"
+  },
+  "collection": {
+    "adapter": "index",
+    "link_pattern": "/blog/[^/]+/?$",
+    "allowed_hosts": [
+      "www.sysdig.com",
+      "sysdig.com",
+      "webflow.sysdig.com"
+    ],
+    "detail_selectors": [
+      ".blog-post-content",
+      ".blog-rich-text",
+      ".w-richtext",
+      "article"
+    ],
+    "max_entries": 5,
+    "refresh_seconds": 86400,
+    "content_type": "research",
+    "candidate_id": 52,
+    "exclude_title": "INTRODUCING SYSDIG|Why Open Source Matters|Gartner|Magic Quadrant|\\bwebinar\\b|\\bawards?\\b",
+    "exclude_url": "/blog/(?:introducing-|falco-cncf-graduation)"
+  },
+  "topics": [
+    "research",
+    "security-research",
+    "threat-intel"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "Sysdig Threat Research 原创安全研究",
+    "source_order": 552
+  }
+}

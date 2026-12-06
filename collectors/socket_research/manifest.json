@@ -1,0 +1,41 @@
+{
+  "name": "Socket Threat Research 原创安全研究",
+  "slug": "socket_research",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party security publications with bounded fetches and acknowledged delivery checkpoints.",
+  "schedule": "14400",
+  "language": "en",
+  "source": {
+    "publisher": "Socket Threat Research",
+    "homepage": "https://socket.dev/blog/category/research",
+    "primary_basis": "official product security team or original authoring security research team",
+    "feed_url": "https://socket.dev/api/blog/category/research/feed.atom"
+  },
+  "collection": {
+    "adapter": "feed",
+    "link_pattern": "/blog/[^/]+$",
+    "allowed_hosts": [
+      "socket.dev"
+    ],
+    "feed_fulltext": true,
+    "max_entries": 5,
+    "refresh_seconds": 86400,
+    "content_type": "research",
+    "candidate_id": 58,
+    "exclude_title": "Gartner|Magic Quadrant|\\bwebinar\\b|\\bawards?\\b|named (?:a |an )?(?:leader|challenger)|generally available|Introducing (?:Wiz|Sysdig)|fund,? fix,? kill|MSSP|Our Partnership|Named to|Why (?:Wiz|Huntress)"
+  },
+  "topics": [
+    "research",
+    "security-research",
+    "threat-intel"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "Socket Threat Research 原创安全研究",
+    "source_order": 558
+  }
+}

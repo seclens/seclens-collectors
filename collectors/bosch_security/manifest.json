@@ -1,0 +1,42 @@
+{
+  "name": "Bosch 产品安全公告",
+  "slug": "bosch_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party security publications with bounded fetches and acknowledged delivery checkpoints.",
+  "schedule": "14400",
+  "language": "en",
+  "source": {
+    "publisher": "Bosch",
+    "homepage": "https://psirt.bosch.com/security-advisories/",
+    "primary_basis": "official product security team or original authoring security research team",
+    "feed_url": "https://psirt.bosch.com/security-advisories/bosch-psirt-security-advisories-rss.xml"
+  },
+  "collection": {
+    "adapter": "feed",
+    "link_pattern": "/security-advisories/bosch-sa-",
+    "allowed_hosts": [
+      "psirt.bosch.com"
+    ],
+    "detail_selectors": [
+      "main"
+    ],
+    "max_entries": 5,
+    "refresh_seconds": 86400,
+    "content_type": "security-advisory",
+    "candidate_id": 47
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability",
+    "industrial-security"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Bosch 产品安全公告",
+    "source_order": 547
+  }
+}

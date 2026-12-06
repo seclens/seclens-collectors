@@ -1,0 +1,2 @@
+# Uses node SECLENS_URL and separately scoped SECLENS_TOKEN.
+# Schedule: every 4 hours; maximum 5 pending publications per run.

@@ -1,0 +1,44 @@
+{
+  "name": "NCC Group 原创安全研究",
+  "slug": "nccgroup_research",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party security publications with bounded fetches and acknowledged delivery checkpoints.",
+  "schedule": "14400",
+  "language": "en",
+  "source": {
+    "publisher": "NCC Group",
+    "homepage": "https://www.nccgroup.com/research/",
+    "index_url": "https://www.nccgroup.com/research/",
+    "primary_basis": "official product security team or original authoring security research team"
+  },
+  "collection": {
+    "adapter": "index",
+    "allowed_hosts": [
+      "www.nccgroup.com"
+    ],
+    "link_pattern": "/research/(?!research-articles|annual-cyber-security-research-report)[^/]+/$",
+    "detail_selectors": [
+      "main",
+      "article"
+    ],
+    "browser_required": true,
+    "candidate_id": 66,
+    "max_entries": 3,
+    "refresh_seconds": 86400,
+    "content_type": "research"
+  },
+  "topics": [
+    "research",
+    "security-research",
+    "threat-intel"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "NCC Group 原创安全研究",
+    "source_order": 566
+  }
+}
