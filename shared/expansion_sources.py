@@ -120,16 +120,20 @@ def sections(soup, cfg, index):
 def tomcat(soup, cfg, index):
     result = []
     for group in soup.select("div.text"):
+        heading = group.find_previous(["h2", "h3"])
+        release = heading.get_text(" ", strip=True) if heading else ""
+        release = release if "Fixed in Apache Tomcat" in release else ""
         current, content = None, []
 
-        def flush(title, paragraphs):
+        def flush(title, paragraphs, fixed_release=release):
             if title:
                 for cve in dict.fromkeys(re.findall(r"CVE-\d{4}-\d{4,}", title)):
                     result.append(
                         {
                             "id": cve,
                             "title": title,
-                            "body": "\n".join(paragraphs),
+                            "body": "\n".join(paragraphs)
+                            + ("\nPublisher fixed release: " + fixed_release if fixed_release else ""),
                             "url": index,
                             "published": None,
                         }

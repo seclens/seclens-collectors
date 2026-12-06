@@ -121,6 +121,8 @@ def test_anolis_uses_only_published_security_errata_and_omits_workflow_staff():
     )
     assert len(rows) == 1
     assert "private-staff-identity" not in rows[0]["body"]
+    assert "update_user" not in rows[0]["extra"]["advisory_data"]["data"]
+    assert rows[0]["extra"]["advisory_data"]["data"]["solution"] == entry["solution"]
     assert "yum update" in rows[0]["body"]
     with pytest.raises(ValueError):
         enterprise.anolis({"status": {"code": 403}})
@@ -162,6 +164,7 @@ def test_opencloudos_accepts_csaf_vex_and_preserves_fixed_products():
     )
     rows = enterprise.opencloudos(client, index, 20)
     assert "fixed-kernel-package" in rows[0]["body"]
+    assert rows[0]["extra"]["advisory_data"]["data"]["vulnerabilities"][0]["cve"] == "CVE-2026-12345"
     assert rows[0]["published"] != rows[0]["modified"]
     assert client.calls[1][1]["cache_key"] == "2026-12-02"
     client.pages[index] = {"code": 401, "data": []}

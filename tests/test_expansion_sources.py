@@ -222,6 +222,15 @@ def test_tomcat_keeps_each_cve_and_its_own_explanation():
     assert "second fix" in rows[1]["body"]
 
 
+def test_tomcat_preserves_unreleased_fixed_build_context():
+    soup = BeautifulSoup(
+        '<h3>not yet released Fixed in Apache Tomcat 11.0.30</h3><div class="text"><p><strong>High: CVE-2026-12345</strong></p><p>Affects: 11.0.0 to 11.0.29</p></div>',
+        "html.parser",
+    )
+    row = expansion.tomcat(soup, {}, "https://tomcat.apache.org/security-11.html")[0]
+    assert "not yet released Fixed in Apache Tomcat 11.0.30" in row["body"]
+
+
 def test_tomcat_retains_old_branch_only_cves_beyond_newest_branch_window(monkeypatch):
     manifest, _, _ = expansion.load_manifest_for_slug("apache_tomcat_security")
     manifest = json.loads(json.dumps(manifest))

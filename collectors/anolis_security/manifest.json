@@ -1,7 +1,7 @@
 {
   "name": "龙蜥 Anolis 安全勘误",
   "slug": "anolis_security",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "entrypoint": "collector:main",
   "description": "First-party security publications; bounded current window and acknowledgement-gated incremental delivery.",
   "schedule": "21600",

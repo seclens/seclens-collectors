@@ -179,6 +179,7 @@ def opencloudos(client, index, limit):
                 "modified": entry.get("update_date"),
                 "severity": entry.get("severity"),
                 "scope": "official_csaf_advisory",
+                "extra": {"advisory_data": {"format": "csaf", "data": detail}},
             }
         )
     return rows
@@ -218,6 +219,7 @@ def anolis(data):
                 "modified": entry.get("gmt_modified"),
                 "severity": entry.get("severity"),
                 "scope": "official_security_erratum",
+                "extra": {"advisory_data": {"format": "anolis", "data": details}},
             }
         )
     return rows
