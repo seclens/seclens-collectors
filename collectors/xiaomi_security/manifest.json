@@ -1,0 +1,37 @@
+{
+  "name": "小米官方产品安全公告",
+  "slug": "xiaomi_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Public first-party product security advisories with bounded fetching and confirmed incremental delivery.",
+  "schedule": "21600",
+  "language": "zh",
+  "source": {
+    "publisher": "小米安全中心 / MiSRC",
+    "homepage": "https://trust.mi.com/misrc/bulletins",
+    "candidate_id": 11,
+    "primary_basis": "product maintainer-operated original security disclosure",
+    "catalog_api": "https://trust.mi.com/bff/security-suggestions/c"
+  },
+  "collection": {
+    "adapter": "xiaomi",
+    "allowed_hosts": [
+      "trust.mi.com"
+    ],
+    "max_entries": 10,
+    "max_catalog_pages": 4,
+    "detail_recheck_seconds": 604800
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "小米官方产品安全公告",
+    "source_order": 511
+  }
+}

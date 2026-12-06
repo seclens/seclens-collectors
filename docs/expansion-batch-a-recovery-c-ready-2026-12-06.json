@@ -1,0 +1,26 @@
+{
+  "ready_slugs": [
+    "zte_security",
+    "xiaomi_security",
+    "vivo_security"
+  ],
+  "preferred_node": "domestic",
+  "blocked": [
+    {
+      "candidate_id": 12,
+      "name": "oppo_security",
+      "slug": "oppo_security",
+      "homepage": "https://security.oppo.com/cn/mend",
+      "region": "CN",
+      "preferred_node": "domestic",
+      "status": "blocked",
+      "fetch_method": "browser_investigation",
+      "validation_result": "{}",
+      "blocker": "Domestic disposable Chrome renders the update device list, but default current-month CVE detail is empty; investigating previous-month public UI before enabling.",
+      "next_step": "Validate actual historical monthly patch content through ordinary public browser navigation."
+    }
+  ],
+  "helper": "shared/expansion_batch_a_mobile.py",
+  "tests": "tests/test_expansion_batch_a_mobile.py",
+  "test_result": "10 focused tests passed; Ruff passed; 3 sources have two real sample records each; no ingest by subagent"
+}

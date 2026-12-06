@@ -1,0 +1,39 @@
+{
+  "name": "中兴通讯官方产品安全公告",
+  "slug": "zte_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Public first-party product security advisories with bounded fetching and confirmed incremental delivery.",
+  "schedule": "21600",
+  "language": "zh",
+  "source": {
+    "publisher": "中兴通讯 PSIRT",
+    "homepage": "https://support.zte.com.cn/zte-iccp-isupport-webui/support/bulletin/security?code=bulletin&lang=zh_CN",
+    "candidate_id": 6,
+    "primary_basis": "product maintainer-operated original security disclosure",
+    "catalog_api": "https://support.zte.com.cn/zte-iccp-isupport-gateway/zte-iccp-isupport-webbasic/bulletin/summary/page",
+    "detail_api": "https://support.zte.com.cn/zte-iccp-isupport-gateway/zte-iccp-isupport-webbasic/bulletin/content/get",
+    "detail_page_prefix": "https://support.zte.com.cn/zte-iccp-isupport-webui/bulletin/detail/"
+  },
+  "collection": {
+    "adapter": "zte",
+    "allowed_hosts": [
+      "support.zte.com.cn"
+    ],
+    "max_entries": 10,
+    "max_catalog_pages": 2,
+    "detail_recheck_seconds": 86400
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "中兴通讯官方产品安全公告",
+    "source_order": 506
+  }
+}

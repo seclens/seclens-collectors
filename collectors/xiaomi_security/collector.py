@@ -1,0 +1,15 @@
+"""Anonymous official mobile-product security publications."""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from shared.expansion_batch_a_mobile import run
+
+
+def main():
+    run('xiaomi_security')
+
+
+if __name__ == "__main__":
+    main()

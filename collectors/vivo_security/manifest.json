@@ -1,0 +1,36 @@
+{
+  "name": "vivo 官方产品安全公告",
+  "slug": "vivo_security",
+  "version": "1.1.0",
+  "entrypoint": "collector:main",
+  "description": "Public first-party product security advisories with bounded fetching and confirmed incremental delivery.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "vivo 产品安全团队",
+    "homepage": "https://www.vivo.com/en/support/security-advisory-list",
+    "candidate_id": 13,
+    "primary_basis": "product maintainer-operated original security disclosure"
+  },
+  "collection": {
+    "adapter": "vivo",
+    "allowed_hosts": [
+      "www.vivo.com"
+    ],
+    "max_entries": 10,
+    "max_catalog_pages": 2,
+    "detail_recheck_seconds": 86400
+  },
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "vivo 官方产品安全公告",
+    "source_order": 513
+  }
+}
