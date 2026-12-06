@@ -1,0 +1,30 @@
+{
+  "name": "ServiceNow 安全公告",
+  "slug": "servicenow_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party security publications; bounded current window and acknowledgement-gated incremental delivery.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "ServiceNow",
+    "homepage": "https://trust.servicenow.com/notifications",
+    "index_url": "https://trust.servicenow.com/notifications"
+  },
+  "collection": {
+    "adapter": "servicenow",
+    "max_entries": 20
+  },
+  "runtime": {},
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "ServiceNow 安全公告",
+    "source_order": 427
+  }
+}

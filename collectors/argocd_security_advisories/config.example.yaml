@@ -1,0 +1,2 @@
+# Delivery settings come from the active runner profile.
+source_slug: argocd_security_advisories

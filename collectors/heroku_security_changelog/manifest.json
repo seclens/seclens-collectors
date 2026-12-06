@@ -1,0 +1,30 @@
+{
+  "name": "Heroku 安全更新",
+  "slug": "heroku_security_changelog",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party security publications; bounded current window and acknowledgement-gated incremental delivery.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Heroku",
+    "homepage": "https://devcenter.heroku.com/changelog/feed",
+    "index_url": "https://devcenter.heroku.com/changelog/feed"
+  },
+  "collection": {
+    "adapter": "security_feed",
+    "max_entries": 20
+  },
+  "runtime": {},
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Heroku 安全更新",
+    "source_order": 420
+  }
+}

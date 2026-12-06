@@ -1,0 +1,30 @@
+{
+  "name": "etcd 官方安全修复发布",
+  "slug": "etcd_security_releases",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party security publications; bounded current window and acknowledgement-gated incremental delivery.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "etcd-io/etcd",
+    "homepage": "https://etcd.io/blog/",
+    "index_url": "https://etcd.io/blog/index.xml"
+  },
+  "collection": {
+    "adapter": "security_feed",
+    "max_entries": 20
+  },
+  "runtime": {},
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "etcd 官方安全修复发布",
+    "source_order": 418
+  }
+}

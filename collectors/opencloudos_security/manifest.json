@@ -1,0 +1,30 @@
+{
+  "name": "OpenCloudOS 安全公告",
+  "slug": "opencloudos_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party security publications; bounded current window and acknowledgement-gated incremental delivery.",
+  "schedule": "21600",
+  "language": "zh",
+  "source": {
+    "publisher": "OpenCloudOS",
+    "homepage": "https://security.opencloudos.tech/api/v1/vms/public-info/advisories",
+    "index_url": "https://security.opencloudos.tech/api/v1/vms/public-info/advisories"
+  },
+  "collection": {
+    "adapter": "opencloudos",
+    "max_entries": 20
+  },
+  "runtime": {},
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "OpenCloudOS 安全公告",
+    "source_order": 424
+  }
+}

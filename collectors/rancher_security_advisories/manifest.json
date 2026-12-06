@@ -1,0 +1,33 @@
+{
+  "name": "Rancher 官方安全公告",
+  "slug": "rancher_security_advisories",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party security publications; bounded current window and acknowledgement-gated incremental delivery.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "rancher/rancher",
+    "homepage": "https://github.com/rancher/rancher/security/advisories",
+    "index_url": "https://github.com/rancher/rancher/security/advisories",
+    "repository": "rancher/rancher",
+    "api_url": "https://api.github.com/repos/rancher/rancher/security-advisories"
+  },
+  "collection": {
+    "adapter": "github",
+    "max_entries": 20,
+    "repository": "rancher/rancher"
+  },
+  "runtime": {},
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Rancher 官方安全公告",
+    "source_order": 416
+  }
+}

@@ -40,8 +40,11 @@ class PublicClient:
         form=None,
         multipart=None,
         headers=None,
+        raw=False,
     ):
         key = url + ("?" + json.dumps(params, sort_keys=True) if params else "")
+        if raw:
+            key += "#raw"
         if cache_id:
             key += "#" + cache_id
         cached = self.pages.get(key)
@@ -70,7 +73,7 @@ class PublicClient:
             raise ValueError("Official document exceeds 10 MB")
         # requests defaults to Latin-1 for several UTF-8 Chinese pages.
         # BeautifulSoup honors their in-document encoding declarations.
-        if response.content.lstrip().startswith((b"{", b"[")):
+        if raw or response.content.lstrip().startswith((b"{", b"[")):
             body = response.content.decode("utf-8-sig")
         else:
             body = str(BeautifulSoup(response.content, "html.parser"))

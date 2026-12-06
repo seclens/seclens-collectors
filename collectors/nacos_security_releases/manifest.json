@@ -1,0 +1,30 @@
+{
+  "name": "Nacos 官方安全修复发布",
+  "slug": "nacos_security_releases",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party security publications; bounded current window and acknowledgement-gated incremental delivery.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "alibaba/nacos",
+    "homepage": "https://github.com/alibaba/nacos/releases.atom",
+    "index_url": "https://github.com/alibaba/nacos/releases.atom"
+  },
+  "collection": {
+    "adapter": "security_feed",
+    "max_entries": 20
+  },
+  "runtime": {},
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Nacos 官方安全修复发布",
+    "source_order": 419
+  }
+}

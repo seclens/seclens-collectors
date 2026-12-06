@@ -1,0 +1,30 @@
+{
+  "name": "Apache ZooKeeper 安全公告",
+  "slug": "apache_zookeeper_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "First-party security publications; bounded current window and acknowledgement-gated incremental delivery.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Apache Software Foundation",
+    "homepage": "https://security.apache.org/projects/zookeeper/",
+    "index_url": "https://security.apache.org/projects/zookeeper/"
+  },
+  "collection": {
+    "adapter": "apache",
+    "max_entries": 20
+  },
+  "runtime": {},
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Apache ZooKeeper 安全公告",
+    "source_order": 402
+  }
+}
