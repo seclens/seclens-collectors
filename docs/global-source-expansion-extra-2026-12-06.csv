@@ -1,0 +1,2 @@
+slug,name,node,record_count,heartbeat,scope,original_candidate_relation
+acsc_security_publications,ASD / ACSC ISM and E4EIT official standard release notes,jp01,11,heartbeat:ok,official_security_standard_release_notes,Extra policy channel; candidate71 acsc_alerts remains blocked

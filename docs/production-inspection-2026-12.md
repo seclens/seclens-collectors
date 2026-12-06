@@ -1,6 +1,6 @@
 # 操作系统级采集节点巡检
 
-2026-12-06 按用户要求安装独立的 `seclens-collector-inspection.timer` / `.service`，在国内采集节点和 JP02 每周二、周五北京时间 02:00 自检，不依赖本地 Mac 或 Lark bridge。日本节点使用明确的 `Asia/Shanghai` 日历表达式，保留系统 UTC 时区。
+2026-12-06 按用户要求安装独立的 `seclens-collector-inspection.timer` / `.service`，在国内采集节点、JP01 和 JP02 每周二、周五北京时间 02:00 自检，不依赖本地 Mac 或 Lark bridge。日本节点使用明确的 `Asia/Shanghai` 日历表达式，保留系统 UTC 时区。
 
 程序位于 `/opt/seclens-inspection`，配置和程序由 root 所有，以 `ubuntu` 身份运行；结果和问题登记保存在 `/var/lib/seclens-inspection`。检查生产 profile 实际启用来源、scheduler、timer 和磁盘；oneshot 服务在采集间隔期 inactive 不算故障。仅对意外停止且仍 enabled 的调度单元恢复，对严重过期且没有在途任务的调度触发原有 due-only runner，不强制重放、不改变来源启停、周期或游标。
 
@@ -15,4 +15,4 @@ journalctl -u seclens-collector-inspection.service --since today
 sudo systemctl disable --now seclens-collector-inspection.timer
 ```
 
-原业务 `seclens-collectors.timer` / `seclens-collectors-jp02.timer` 与本巡检 timer 是不同的单元，不能互相替换或停错。
+原业务 `seclens-collectors.timer` / `seclens-collectors-jp01.timer` / `seclens-collectors-jp02.timer` 与本巡检 timer 是不同的单元，不能互相替换或停错。
