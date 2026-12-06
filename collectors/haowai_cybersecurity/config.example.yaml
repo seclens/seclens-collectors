@@ -1,0 +1,3 @@
+# Uses node SECLENS_URL and scoped SECLENS_TOKEN; no platform account required.
+# Recommended schedule: every 1 hour.
+# The feed exposes a rolling window; ingest the complete visible feed each run.

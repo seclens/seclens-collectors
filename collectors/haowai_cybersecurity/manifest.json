@@ -1,0 +1,29 @@
+{
+  "name": "号外 · 网络安全公众号订阅",
+  "slug": "haowai_cybersecurity",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "通过号外平台 RSS 采集网络安全公众号更新，保留公众号作者、摘要和微信原文链接。",
+  "schedule": "3600",
+  "language": "zh-CN",
+  "source": {
+    "publisher": "号外（TheSignalWise）",
+    "homepage": "https://haowai.thesignalwise.com/articles?category=cybersecurity",
+    "feed_url": "https://haowai.thesignalwise.com/feeds/categories/cybersecurity.xml"
+  },
+  "collection": {
+    "feed_hosts": ["haowai.thesignalwise.com"],
+    "article_hosts": ["mp.weixin.qq.com", "haowai.thesignalwise.com"],
+    "content_scope": "platform_feed_summary"
+  },
+  "topics": ["news", "wechat", "cybersecurity"],
+  "runtime": {},
+  "ui": {
+    "group_slug": "community_news",
+    "group_title": "社区情报",
+    "group_description": "来自安全社区与技术媒体的情报与观察。",
+    "group_order": 30,
+    "source_title": "号外 · 网络安全公众号",
+    "source_order": 36
+  }
+}

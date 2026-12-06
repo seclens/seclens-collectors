@@ -124,7 +124,8 @@
     "eset_research",
     "rapid7_research",
     "fortiguard_research",
-    "proofpoint_research"
+    "proofpoint_research",
+    "haowai_cybersecurity"
   ],
   "disabled": [],
   "concurrency": 1,
