@@ -351,6 +351,22 @@ def _resolve_schedule(
     )
 
 
+def _collector_timeout(slug: str, collector_dir: Path, profile: dict, default: int) -> int:
+    """Allow a bounded browser budget without increasing every source's timeout."""
+    overrides = profile.get("collector_timeouts", {})
+    raw = overrides.get(slug)
+    if raw is None:
+        path = collector_dir / "manifest.json"
+        if path.exists():
+            raw = json.loads(path.read_text(encoding="utf-8")).get("runtime", {}).get("timeout_seconds")
+    if raw is None:
+        return default
+    value = int(raw)
+    if isinstance(raw, bool) or not 1 <= value <= 1800:
+        raise ValueError(f"Invalid bounded collector timeout for {slug}")
+    return value
+
+
 def _run_one_collector(
     slug: str,
     collector_dir: Path,
@@ -556,11 +572,14 @@ def _main(args) -> int:
         for slug in due_slugs:
             if args.fail_fast and failures > 0:
                 break
+            collector_timeout = _collector_timeout(slug, available[slug], profile, timeout_seconds)
+            if collector_timeout != timeout_seconds:
+                print(f"[TIMEOUT] {slug}: {collector_timeout}s")
             future = executor.submit(
                 _run_one_collector,
                 slug,
                 available[slug],
-                timeout_seconds,
+                collector_timeout,
                 {**env_overrides, **schedules[slug].env_overrides},
             )
             future_map[future] = slug
