@@ -50,3 +50,11 @@
 真实取数补充：ESET 的部分研究文章从 WeLiveSecurity 跳转到 `www.eset.com/blog/en/research/`，两者均为厂商原始域名；白名单逐跳验证后保留新 canonical。Fortinet 兼容旧版分栏正文和新版 cmp-text，Rapid7 兼容旧版固定 ID 与新版 article 模板，避免把模板迁移误记为无内容。
 
 预发真实取数验收：14 个渠道全部通过，共 189 条不入库样本；Splunk 混合 RSS 的 5,058 条中，当前路径筛选后有 2,725 条规则与故事候选，每轮按 25 条逐步排空。该数字不是漏洞数，也不是本次已入库数量。
+
+## 发布授权与回滚
+
+发布前将节点 profile 的 enabled 集合与 CollectorToken.allowed_slugs 对照，先备份原授权范围，再仅增加本批 14 个 slug。此次 JP02 从 110 项扩至 124 项，国内节点范围不变。授权范围未扩展时，正常取数仍会被 Ingest API 以 403 拒绝；不要把该错误记成上游厂商不可达。保留 token-before / token-after 运维回执，不导出原始令牌。
+
+回滚时停 timer 并等在途任务结束，将本批 slug 从 enabled 移出，保留已采集记录和每源检查点；恢复上一代码版本及备份的完整授权列表。不要把 allowed_slugs 置空，因为其语义是不限制来源。不要回灌旧的整份运行状态覆盖回滚前其他来源的新进度。主系统不需要 schema 回滚。
+
+生产首轮验收：新增 14 个来源全部心跳正常，正式提交 / accepted 为 189 / 189，duplicates 为 0，14 份来源检查点已建立；来源总数从 163 增至 177。JP02 enabled 从 110 增至 124，国内原有 53 个来源配置保留。单并发首轮耗时约 4 分 31 秒，采集进程观测峰值约 77 MiB，受 384 MiB 内存上限约束；timer 恢复 active，Caddy / tfLink 进程和配置哈希保持不变。测试为 collector 176 项、主系统分类与缓存 5 项通过。详细运行、授权和备份证据在两台主机的 `/home/ubuntu/seclens-ops/20261206-vendor-integration/`，本段数量专指首轮验收。
