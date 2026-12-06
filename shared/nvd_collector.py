@@ -14,6 +14,9 @@ from shared.delivery import load_state, push_incremental, save_state
 
 SLUG = "nvd_vulnerabilities"
 API = "https://services.nvd.nist.gov/rest/json/cves/2.0"
+PAGE_LIMIT = 2000
+MAX_WINDOW_PROBES = 16
+logger = logging.getLogger(__name__)
 
 
 def utc(value):
@@ -110,10 +113,10 @@ def run():
     start = committed - timedelta(minutes=5)
     end = min(available, committed + timedelta(hours=6))
     if end <= committed:
-        logging.info("NVD: no new indexing window")
+        logger.info("NVD: no new indexing window")
         return
     last_request = None
-    for _ in range(8):
+    for _ in range(MAX_WINDOW_PROBES):
         if last_request is not None:
             time.sleep(max(0, 6.2 - (time.monotonic() - last_request)))
         last_request = time.monotonic()
@@ -122,7 +125,7 @@ def run():
             params={
                 "lastModStartDate": nvd_time(start),
                 "lastModEndDate": nvd_time(end),
-                "resultsPerPage": 200,
+                "resultsPerPage": PAGE_LIMIT,
                 "startIndex": 0,
             },
             headers={"User-Agent": "SecLensCollector/2.2 (NVD)"},
@@ -131,7 +134,7 @@ def run():
         response.raise_for_status()
         data = response.json()
         total = data["totalResults"]
-        if total <= 200:
+        if total <= PAGE_LIMIT:
             rows = data["vulnerabilities"]
             if (
                 data["startIndex"] != 0
@@ -142,7 +145,10 @@ def run():
             break
         # Split the time interval instead of skipping truncated pages. There is
         # never a page-offset cursor against a changing last-modified index.
-        end = start + (end - start) / 2
+        # Keep the complete overlap while shrinking only the new time range.
+        # Halving relative to start can move end behind the committed watermark
+        # before even checking a small, valid forward window.
+        end = committed + (end - committed) / 2
         if end <= committed:
             raise RuntimeError("NVD overlap exceeds capacity; watermark retained")
     else:
@@ -158,4 +164,4 @@ def run():
         "count": len(rows),
     }
     save_state(SLUG, state)
-    logging.info("NVD: window=%s result=%s", state["last_window"], result)
+    logger.info("NVD: window=%s result=%s", state["last_window"], result)

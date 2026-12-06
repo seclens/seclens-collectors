@@ -1,6 +1,6 @@
 {
   "name": "NVD CVE 漏洞与产品信息",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "slug": "nvd_vulnerabilities",
   "entrypoint": "collector:main",
   "description": "Incremental collection from the official public channel; delivery checkpoints require complete ingest acknowledgement.",
@@ -17,7 +17,8 @@
   "collection": {
     "bootstrap_lookback_hours": 1,
     "max_window_hours": 6,
-    "window_max_records": 200,
+    "window_max_records": 2000,
+    "max_window_probes": 16,
     "overlap_minutes": 5,
     "request_interval_seconds": 6.2
   },

@@ -132,7 +132,7 @@ def test_nvd_dense_window_splits_before_confirming(runtime, monkeypatch):
         queries.append(kw["params"])
         return response(
             {
-                "totalResults": 201 if len(queries) == 1 else 1,
+                "totalResults": 2001 if len(queries) == 1 else 1,
                 "startIndex": 0,
                 "vulnerabilities": [cve()],
             }
@@ -152,6 +152,36 @@ def test_nvd_dense_window_splits_before_confirming(runtime, monkeypatch):
     assert nvd.normalize(cve())["extra"]["products"] == [
         {"vendor": "vendor", "product": "product"}
     ]
+
+
+def test_nvd_dense_burst_near_watermark_keeps_overlap_and_makes_progress(runtime, monkeypatch):
+    from datetime import timedelta
+
+    committed = datetime.now(timezone.utc) - timedelta(hours=12)
+    delivery.save_state(nvd.SLUG, {"modified_through": committed.isoformat()})
+    queries = []
+
+    def get(*args, **kwargs):
+        params = kwargs["params"]
+        queries.append(params)
+        end = nvd.utc(params["lastModEndDate"] + "Z")
+        assert end > committed
+        return response(
+            {
+                "totalResults": 2001 if end > committed + timedelta(seconds=1) else 1,
+                "startIndex": 0,
+                "vulnerabilities": [cve()],
+            }
+        )
+
+    monkeypatch.setattr(nvd.requests, "get", get)
+    monkeypatch.setattr(nvd.time, "sleep", lambda _: None)
+    monkeypatch.setattr(delivery.requests, "post", lambda *a, **kw: response({"accepted": 1, "duplicates": 0}))
+    nvd.run()
+    state = delivery.load_state(nvd.SLUG)
+    assert committed < nvd.utc(state["modified_through"]) <= committed + timedelta(seconds=1)
+    assert len(queries) > 8
+    assert len({p["lastModStartDate"] for p in queries}) == 1
 
 
 @pytest.mark.parametrize("bad_fetch", [True, False])
