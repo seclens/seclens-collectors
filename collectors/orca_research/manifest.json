@@ -1,7 +1,7 @@
 {
   "name": "Orca Research 原创安全研究",
   "slug": "orca_research",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "entrypoint": "collector:main",
   "description": "First-party security publications with bounded fetches and acknowledged delivery checkpoints.",
   "schedule": "14400",
@@ -25,7 +25,10 @@
     "refresh_seconds": 86400,
     "content_type": "research",
     "candidate_id": 50,
-    "exclude_title": "Gartner|Magic Quadrant|\\bwebinar\\b|\\bawards?\\b|named (?:a |an )?(?:leader|challenger)|generally available|Introducing (?:Wiz|Sysdig)|fund,? fix,? kill|MSSP|Our Partnership|Named to|Why (?:Wiz|Huntress)"
+    "exclude_title": "Gartner|Magic Quadrant|\\bwebinar\\b|\\bawards?\\b|named (?:a |an )?(?:leader|challenger)|generally available|Introducing (?:Wiz|Sysdig)|fund,? fix,? kill|MSSP|Our Partnership|Named to|Why (?:Wiz|Huntress)",
+    "catalog_metadata_on_access_error": true,
+    "index_title_selector": ".rp-card__title, .rp-featured__title",
+    "index_date_selector": ".rp-card__date"
   },
   "topics": [
     "research",

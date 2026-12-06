@@ -341,3 +341,93 @@ def test_aem_index_pagination_uses_publication_not_modification_date(monkeypatch
     result = batch.collect("recordedfuture_research", client=AEM(), limit=1)
     assert result["eligible"] == 2 and result["backlog"] is True
     assert result["items"][0]["content"]["published_at"].startswith("2026-11-01")
+
+
+def test_redcanary_legacy_numeric_reference_keeps_article_markup():
+    body = (
+        "<nav><span>&#160BY DOMAIN</span></nav><main><h1>Original investigation</h1>"
+        "<p>Observed &amp; verified &#160; behavior. &#39;Quoted&#39; evidence.</p>"
+        "<p>" + "Attack sequence and remediation. " * 8 + "</p></main>"
+    ).encode()
+    soup = batch.publication_soup(body, {"repair_missing_numeric_semicolons": True})
+    text = batch.article_text(soup, ["main"])
+    assert "Original investigation" in text
+    assert "Observed & verified" in text and "'Quoted' evidence" in text
+    assert "BY DOMAIN" not in text
+
+
+def orca_access_fixture(monkeypatch):
+    base, host = configured(monkeypatch, "orca_research")
+    manifest, _, _ = batch.load_manifest_for_slug("orca_research")
+    manifest["collection"].update(
+        adapter="index",
+        catalog_metadata_on_access_error=True,
+        index_title_selector="h3",
+        index_date_selector=".rp-card__date",
+    )
+    url = f"https://{host}/report-gitlab"
+    catalog = (
+        f'<a href="{url}"><article><h3>Critical GitLab RCE advisory</h3>'
+        "<p>Official research catalog description</p>"
+        '<li class="rp-card__date">October 14, 2026</li></article></a>'
+    ).encode()
+
+    class LoopingClient(FakeClient):
+        def get(self, requested, hosts, **kwargs):
+            if requested == base:
+                return catalog, base, {}, 200
+            raise ValueError("Publisher redirect limit exceeded")
+
+    monkeypatch.setattr(batch, "Client", lambda: LoopingClient(base, catalog))
+    return url, manifest
+
+
+def test_orca_metadata_is_explicit_and_recovers_after_ack(sandbox, monkeypatch):
+    url, _ = orca_access_fixture(monkeypatch)
+    batch.run("orca_research")
+    record = sandbox[0]
+    assert record["extra"]["content_scope"] == "official_research_catalog_metadata"
+    assert record["extra"]["detail_fetched"] is False
+    assert "redirect limit" in record["extra"]["article_fetch_error"]
+    assert record["source"]["origin_url"] == url
+    assert record["content"]["published_at"].startswith("2026-10-14")
+    state = delivery.load_state("orca_research")
+    assert state["article_access_issues"][url]["article_url"] == url
+    state["checked_at"][url] = 0
+    base = batch.load_manifest_for_slug("orca_research")[0]["source"]["feed_url"]
+    monkeypatch.setattr(
+        batch,
+        "Client",
+        lambda: FakeClient(
+            base,
+            (
+                f'<a href="{url}"><h3>Critical GitLab RCE advisory</h3>'
+                '<li class="rp-card__date">October 14, 2026</li></a>'
+            ).encode(),
+        ),
+    )
+    delivery.save_state("orca_research", state)
+    batch.run("orca_research")
+    assert not delivery.load_state("orca_research")["article_access_issues"]
+    assert sandbox[-1]["extra"]["content_scope"] == "original_publisher_article"
+
+
+def test_orca_access_issue_not_committed_on_incomplete_ack(sandbox, monkeypatch):
+    orca_access_fixture(monkeypatch)
+    monkeypatch.setattr(
+        delivery.requests,
+        "post",
+        lambda *a, **k: SimpleNamespace(
+            raise_for_status=lambda: None, json=lambda: {"accepted": 0, "duplicates": 0}
+        ),
+    )
+    with pytest.raises(RuntimeError, match="Incomplete"):
+        batch.run("orca_research")
+    assert not delivery.load_state("orca_research")
+
+
+def test_orca_metadata_opt_in_does_not_hide_publisher_boundary_failure():
+    assert not batch.catalog_access_failure(
+        ValueError("URL outside approved publisher hosts: https://evil.test")
+    )
+    assert batch.catalog_access_failure(batch.requests.HTTPError("502 Bad Gateway"))

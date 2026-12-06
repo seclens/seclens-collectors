@@ -2,7 +2,8 @@
 
 Discovery and article revisions are acknowledged only after complete ingest.
 Public publisher domains are checked before every redirect. No credentials,
-challenge bypass, cross-publisher CVE suppression or summary-as-article fallback.
+challenge bypass or cross-publisher CVE suppression. Explicit catalog metadata
+fallbacks retain their scope, original URL and article-access error.
 """
 
 from __future__ import annotations
@@ -19,6 +20,7 @@ import subprocess
 import tempfile
 import time
 import xml.etree.ElementTree as ET
+from contextlib import suppress
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, urlunsplit
 
@@ -142,10 +144,8 @@ class BrowserClient:
                         time.sleep(0.1)
                 finally:
                     # Chrome may leave subprocesses after the parent has completed.
-                    try:
+                    with suppress(ProcessLookupError):
                         os.killpg(process.pid, signal.SIGKILL)
-                    except ProcessLookupError:
-                        pass
                     process.wait()
             if process.returncode != 0:
                 raise RuntimeError(
@@ -227,6 +227,23 @@ def article_text(soup, selectors):
     raise ValueError("Verified article content container missing or unexpectedly short")
 
 
+def publication_soup(body, cfg):
+    # Some legacy WordPress pages contain decimal references without a semicolon.
+    # Repair only that invalid syntax before Python's HTMLParser consumes it.
+    if cfg.get("repair_missing_numeric_semicolons"):
+        body = re.sub(rb"&#([0-9]+)(?=[^0-9;]|$)", rb"&#\1;", body)
+    return BeautifulSoup(body, "html.parser")
+
+
+def catalog_access_failure(error):
+    if isinstance(error, requests.RequestException):
+        return True
+    return (
+        isinstance(error, ValueError)
+        and str(error) == "Publisher redirect limit exceeded"
+    )
+
+
 def feed_entries(body, base, cfg):
     root = ET.fromstring(body)
     # WAGO publishes an empty placeholder item; it has neither a title nor a URL.
@@ -290,7 +307,12 @@ def index_entries(body, base, cfg):
             continue
         if not re.search(cfg["link_pattern"], url):
             continue
-        title = a.get_text(" ", strip=True) or a.get("title", "")
+        title_node = (
+            a.select_one(cfg["index_title_selector"])
+            if cfg.get("index_title_selector")
+            else None
+        )
+        title = (title_node or a).get_text(" ", strip=True) or a.get("title", "")
         if cfg.get("exclude_title") and re.search(
             cfg["exclude_title"], title, re.IGNORECASE
         ):
@@ -301,13 +323,21 @@ def index_entries(body, base, cfg):
             continue
         parent = a.find_parent("tr") or a.parent
         context = parent.get_text(" ", strip=True)
+        date_node = (
+            a.select_one(cfg["index_date_selector"])
+            if cfg.get("index_date_selector")
+            else None
+        )
+        published = (
+            parsed_date(date_node.get_text(" ", strip=True)) if date_node else None
+        )
         result.setdefault(
             url,
             {
                 "id": url,
                 "url": url,
                 "title": title[:500],
-                "published_at": None,
+                "published_at": published,
                 "categories": [],
                 "revision": _hash(title + context + url),
                 "index_context": context,
@@ -413,7 +443,7 @@ def collect(slug, state=None, client=None, *, limit=None):
         rows = json.loads(body)
         data = rows["data"]
         total = int(rows.get("total", len(data)))
-        for page in range(1, 4):
+        for _page in range(1, 4):
             if len(data) >= total:
                 break
             extra, _, _, _ = client.get(
@@ -488,20 +518,35 @@ def collect(slug, state=None, client=None, *, limit=None):
             for e in entries
             if now - checks.get(e["url"], 0) >= cfg.get("refresh_seconds", 86400)
         ][:maximum]
-    records, revisions, checked = [], {}, {}
+    records, revisions, checked, access_issues = [], {}, {}, {}
     for e in selected:
         url, published, title = e["url"], e.get("published_at"), e["title"]
+        article_error = None
         if cfg.get("feed_fulltext"):
             text = e["feed_body"]
             if len(text) < 100:
                 raise ValueError("Official fulltext feed unexpectedly short")
             scope = "original_publisher_feed_fulltext"
         else:
-            content, url, _, _ = client.get(url, cfg["allowed_hosts"])
+            try:
+                content, url, _, _ = client.get(url, cfg["allowed_hosts"])
+            except (requests.RequestException, ValueError) as error:
+                if not (
+                    cfg.get("catalog_metadata_on_access_error")
+                    and e.get("index_context")
+                    and catalog_access_failure(error)
+                ):
+                    raise
+                article_error = f"{type(error).__name__}: {error}"
+                content = None
+                LOG.warning("%s: article unavailable %s: %s", slug, url, article_error)
             document_format = cfg.get("document_format")
             if document_format == "auto_advisory":
                 document_format = "pdf" if content.startswith(b"%PDF") else "csaf"
-            if document_format == "csaf":
+            if content is None:
+                text = e["index_context"]
+                scope = "official_research_catalog_metadata"
+            elif document_format == "csaf":
                 title, published, text = csaf_record(content)
                 scope = "official_csaf_document"
             elif document_format == "pdf":
@@ -516,7 +561,7 @@ def collect(slug, state=None, client=None, *, limit=None):
                 if title.lower().endswith(".pdf"):
                     title = title[:-4] + ": " + " ".join(text.splitlines()[:3])[:180]
             else:
-                soup = BeautifulSoup(content, "html.parser")
+                soup = publication_soup(content, cfg)
                 published = published or article_date(soup)
                 text = article_text(soup, cfg["detail_selectors"])
                 scope = "original_publisher_article"
@@ -539,17 +584,28 @@ def collect(slug, state=None, client=None, *, limit=None):
                 "content_type": cfg.get("content_type", "research"),
                 "publisher_categories": e.get("categories", []),
                 "publication_date_available": bool(published),
+                **(
+                    {"detail_fetched": False, "article_fetch_error": article_error}
+                    if article_error
+                    else {}
+                ),
             },
         )
         record["labels"].append("primary-source")
         records.append(record)
         revisions[e["url"]] = e["revision"]
         checked[e["url"]] = now
+        access_issues[e["url"]] = (
+            {"article_url": e["url"], "error": article_error, "checked_at": now}
+            if article_error
+            else None
+        )
     headers = requests.structures.CaseInsensitiveDict(headers)
     return {
         "items": records,
         "revisions": revisions,
         "checked_at": checked,
+        "article_access_issues": access_issues,
         "eligible": len(entries),
         "backlog": len(pending) > len(selected),
         "manifest_hash": digest,
@@ -569,6 +625,12 @@ def run(slug):
             state["checked_at"] = {}
         state.setdefault("entries", {}).update(result["revisions"])
         state.setdefault("checked_at", {}).update(result["checked_at"])
+        issues = state.setdefault("article_access_issues", {})
+        for url, issue in result.get("article_access_issues", {}).items():
+            if issue:
+                issues[url] = issue
+            else:
+                issues.pop(url, None)
         for key in ("manifest_hash", "etag", "last_modified", "backlog"):
             state[key] = result[key]
         save_state(slug, state)

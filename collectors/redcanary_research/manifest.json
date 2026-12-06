@@ -1,7 +1,7 @@
 {
   "name": "Red Canary Threat Intelligence 原创安全研究",
   "slug": "redcanary_research",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "entrypoint": "collector:main",
   "description": "First-party security publications with bounded fetches and acknowledged delivery checkpoints.",
   "schedule": "14400",
@@ -31,7 +31,8 @@
     "refresh_seconds": 86400,
     "content_type": "research",
     "candidate_id": 60,
-    "exclude_title": "Gartner|Magic Quadrant|\\bwebinar\\b|\\bawards?\\b|named (?:a |an )?(?:leader|challenger)|generally available|Introducing (?:Wiz|Sysdig)|fund,? fix,? kill|MSSP|Our Partnership|Named to|Why (?:Wiz|Huntress)"
+    "exclude_title": "Gartner|Magic Quadrant|\\bwebinar\\b|\\bawards?\\b|named (?:a |an )?(?:leader|challenger)|generally available|Introducing (?:Wiz|Sysdig)|fund,? fix,? kill|MSSP|Our Partnership|Named to|Why (?:Wiz|Huntress)",
+    "repair_missing_numeric_semicolons": true
   },
   "topics": [
     "research",
