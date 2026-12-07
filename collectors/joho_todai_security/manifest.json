@@ -1,0 +1,29 @@
+{
+  "name": "Joho no Todai / 情報の灯台 · 安全新闻（英文）",
+  "slug": "joho_todai_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "从情報の灯台英文综合 RSS 筛选安全新闻，保留发布方摘要、署名、时间和原文链接。",
+  "schedule": "1800",
+  "language": "en",
+  "source": {
+    "publisher": "Joho no Todai / 情報の灯台",
+    "homepage": "https://joho-todai.com/en/",
+    "feed_url": "https://joho-todai.com/en/rss/"
+  },
+  "collection": {
+    "feed_hosts": ["joho-todai.com"],
+    "article_hosts": ["joho-todai.com"],
+    "content_scope": "feed_summary"
+  },
+  "topics": ["news", "cybersecurity"],
+  "runtime": {},
+  "ui": {
+    "group_slug": "community_news",
+    "group_title": "社区情报",
+    "group_description": "来自安全社区与技术媒体的情报与观察。",
+    "group_order": 30,
+    "source_title": "Joho no Todai · 安全新闻",
+    "source_order": 37
+  }
+}
