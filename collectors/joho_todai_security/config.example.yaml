@@ -1,3 +1,3 @@
 # Uses node SECLENS_URL and source-scoped SECLENS_TOKEN.
-# Poll the mixed English RSS every 30 minutes; no publisher login or article crawl.
+# Poll the mixed English RSS every 1 hour; no publisher login or article crawl.
 # Security selection is local and deterministic; see README.md.

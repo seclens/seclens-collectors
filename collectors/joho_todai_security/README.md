@@ -1,7 +1,7 @@
 # Joho no Todai / 情報の灯台 · 安全新闻（英文）
 
 - 入口：https://joho-todai.com/en/rss/ ，站点：https://joho-todai.com/en/ 。
-- Slug：`joho_todai_security`，社区情报分组，建议 JP02 每 30 分钟运行。
+- Slug：`joho_todai_security`，社区情报分组，JP02 每小时运行（沿用节点 60 分钟最小间隔）。
 - 这是独立科技媒体的混合英文订阅，不标记为厂商官方安全公告。2026-12-07 探测窗口 20 条，无 RSS category；`/en/tag/security/rss/` 返回 404，不能用作分类订阅。
 - 优先使用将来 RSS 可能提供的 Security/Cybersecurity 分类；否则按标题和发布方摘要中的明确安全信号筛选，覆盖 CVE、漏洞利用、入侵/勒索/钓鱼、加密认证、提示注入等。单独出现 AI、Linux、GPU、游戏或 leak 不作为收录条件，避免一般科技资讯和水冷漏液误入。记录选择规则及命中依据。
 - 只保留 RSS 提供的摘要（最多 1200 字符）、署名、发布时间和原文链接；不抓文章详情、不保存 RSS 的完整文章字段、不访问会员内容。站点[条款](https://joho-todai.com/en/terms/)允许按其提供目的使用 RSS；[编辑政策](https://joho-todai.com/en/editorial-policy/)要求适当署名并区分全文转载。
