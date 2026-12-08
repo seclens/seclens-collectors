@@ -1,0 +1,27 @@
+{
+  "name": "TeamViewer 安全公告",
+  "slug": "teamviewer_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Official TeamViewer security bulletin catalog, including legacy 1E advisories.",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "TeamViewer",
+    "homepage": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/",
+    "index_url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/"
+  },
+  "collection": {
+    "adapter": "teamviewer",
+    "max_entries": 20
+  },
+  "runtime": {},
+  "topics": ["security-advisory", "vulnerability"],
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "TeamViewer 安全公告",
+    "source_order": 430
+  }
+}

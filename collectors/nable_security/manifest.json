@@ -1,0 +1,32 @@
+{
+  "name": "N-able N-central 安全更新",
+  "slug": "nable_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "N-central 官方分类 RSS，只收录标题属于 N-central 且标题或发布方摘要明确提到安全更新或 CVE 的版本通告。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "N-able",
+    "homepage": "https://status.n-able.com/category/n-central/",
+    "index_url": "https://status.n-able.com/category/n-central/feed/"
+  },
+  "collection": {
+    "adapter": "nable",
+    "max_entries": 20,
+    "label": "official-source",
+    "content_scope": "official_release_feed_metadata"
+  },
+  "runtime": {},
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "N-able N-central 安全更新",
+    "source_order": 434
+  }
+}

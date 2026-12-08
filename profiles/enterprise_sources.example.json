@@ -27,6 +27,13 @@
     "anolis_security",
     "opencloudos_security",
     "zoom_security",
+    "teamviewer_security",
+    "vates_security",
+    "mitel_security",
+    "acronis_security",
+    "nable_security",
+    "securityweek_incidents",
+    "vulncheck_research",
     "servicenow_security",
     "clickhouse_security",
     "pingcap_security"

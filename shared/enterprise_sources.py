@@ -21,11 +21,28 @@ from shared.expansion_sources import between, validate_origin
 from shared.feed_collector import parse_feed
 from shared.manifest import load_manifest_for_slug
 from shared.official_pages import PublicClient, finish, item, readable
+from shared.time_helpers import parse_datetime
 
 SECURITY = re.compile(
     r"CVE-\d{4}-\d{4,}|\bsecur(?:ity|e)\b|vulnerabilit|安全", re.IGNORECASE
 )
 CVE = re.compile(r"CVE-\d{4}-\d{4,}", re.IGNORECASE)
+TEAMVIEWER_COLUMNS = {
+    "Bulletin ID",
+    "Date Published",
+    "Assigned CVE",
+    "Title",
+    "CVSS",
+    "Priority",
+    "Affected Products",
+    "Last Update",
+}
+TEAMVIEWER_PRIORITY = {
+    "critical": "critical",
+    "important": "high",
+    "moderate": "medium",
+    "low": "low",
+}
 
 
 def plain(value):
@@ -309,10 +326,96 @@ def public_portal(client, index):
     return sorted(rows, key=lambda r: r.get("published") or "", reverse=True)
 
 
+def teamviewer(soup, index):
+    rows = []
+    bulletin_path = urlsplit(index).path.rstrip("/") + "/"
+    for table in soup.select("table"):
+        headers = [
+            header.get_text(" ", strip=True) for header in table.select("thead th")
+        ]
+        if not TEAMVIEWER_COLUMNS.issubset(headers):
+            continue
+        for tr in table.select("tbody tr"):
+            cells = tr.find_all("td", recursive=False)
+            if len(cells) != len(headers):
+                raise ValueError("TeamViewer bulletin row does not match its columns")
+            columns = dict(zip(headers, cells))
+            anchor = columns["Bulletin ID"].find("a", href=True)
+            if not anchor:
+                raise ValueError("TeamViewer bulletin permalink missing")
+            url = urljoin(index, anchor["href"])
+            path = urlsplit(url).path.rstrip("/")
+            identifier = path.removeprefix(bulletin_path).upper()
+            if not re.fullmatch(r"(?:TV|1E)-\d{4}-\d+", identifier):
+                raise ValueError("Unexpected TeamViewer bulletin permalink")
+
+            values = {
+                name: cell.get_text(" ", strip=True) for name, cell in columns.items()
+            }
+            title = values["Title"]
+            if not title:
+                raise ValueError("TeamViewer bulletin title missing")
+            published = parse_datetime(
+                datetime.strptime(values["Date Published"], "%b %d, %Y")
+            )
+            modified = None
+            if values["Last Update"]:
+                modified = parse_datetime(
+                    datetime.strptime(values["Last Update"], "%b %d, %Y")
+                )
+            cves = list(dict.fromkeys(CVE.findall(values["Assigned CVE"].upper())))
+            products = [
+                li.get_text(" ", strip=True)
+                for li in columns["Affected Products"].select("li")
+                if li.get_text(strip=True)
+            ]
+            if not products and values["Affected Products"]:
+                products = [values["Affected Products"]]
+            cvss, priority = values["CVSS"], values["Priority"]
+            rating = re.search(r"\((critical|high|medium|low)\)", cvss, re.IGNORECASE)
+            body_lines = [f"TeamViewer security bulletin {identifier}", title]
+            if cves:
+                body_lines.append("Assigned CVE: " + ", ".join(cves))
+            body_lines.extend(
+                f"{name}: {values[name]}"
+                for name in ("CVSS", "Priority")
+                if values[name]
+            )
+            if products:
+                body_lines.append("Affected products: " + "; ".join(products))
+            rows.append(
+                {
+                    "id": identifier,
+                    "title": title,
+                    "body": "\n".join(body_lines),
+                    "url": url,
+                    "published": published,
+                    "modified": modified,
+                    "severity": rating.group(1).lower()
+                    if rating
+                    else TEAMVIEWER_PRIORITY.get(priority.lower()),
+                    "scope": "official_bulletin_catalog_metadata",
+                    "extra": {
+                        "cves": cves,
+                        "cvss": cvss or None,
+                        "vendor_priority": priority or None,
+                        "affected_products": products,
+                    },
+                }
+            )
+    return sorted(
+        rows,
+        key=lambda row: max(row["published"], row["modified"] or ""),
+        reverse=True,
+    )
+
+
 def html_rows(mode, client, index, limit):
     soup = BeautifulSoup(client.get(index), "html.parser")
     if mode == "apache":
         return apache(soup, index)
+    if mode == "teamviewer":
+        return teamviewer(soup, index)
     rows = []
     if mode == "clickhouse":
         for heading in soup.select("h2"):

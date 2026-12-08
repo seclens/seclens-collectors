@@ -28,7 +28,9 @@ def _text(node, *names: str) -> str:
     return ""
 
 
-def parse_feed(body: str, feed_url: str) -> list[dict]:
+def parse_feed(
+    body: str, feed_url: str, *, include_categories: bool = False
+) -> list[dict]:
     root = ET.fromstring(body)
     kind = root.tag.rsplit("}", 1)[-1]
     if kind not in {"rss", "feed", "RDF"}:
@@ -73,6 +75,12 @@ def parse_feed(body: str, feed_url: str) -> list[dict]:
                 ).get_text(" ", strip=True)[:100000],
             }
         )
+        if include_categories:
+            entries[-1]["categories"] = [
+                child.get("term") or (child.text or "").strip()
+                for child in node
+                if child.tag.rsplit("}", 1)[-1] == "category"
+            ]
     return entries
 
 

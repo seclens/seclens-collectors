@@ -1,0 +1,32 @@
+{
+  "name": "SecurityWeek 安全事件",
+  "slug": "securityweek_incidents",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "独立媒体试接。只收录 RSS 中标为 Data Breaches 或 Ransomware 的报道，保存标题、短摘要、时间和原文链接。",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "SecurityWeek",
+    "homepage": "https://www.securityweek.com/",
+    "index_url": "https://www.securityweek.com/feed/"
+  },
+  "collection": {
+    "adapter": "securityweek",
+    "max_entries": 10,
+    "label": "security-news",
+    "content_scope": "media_feed_metadata"
+  },
+  "runtime": {},
+  "topics": [
+    "news",
+    "cybersecurity"
+  ],
+  "ui": {
+    "group_slug": "community_news",
+    "group_title": "社区情报",
+    "group_order": 30,
+    "source_title": "SecurityWeek 安全事件",
+    "source_order": 435
+  }
+}

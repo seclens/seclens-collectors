@@ -19,6 +19,69 @@ class Client:
         return value if isinstance(value, str) else json.dumps(value)
 
 
+@pytest.fixture
+def teamviewer_catalog():
+    index = "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/"
+    index_path = "/en/resources/trust-center/security-bulletins/"
+    html = f"""
+    <table><thead><tr><th>Unrelated table</th></tr></thead>
+      <tbody><tr><td>Site navigation</td></tr></tbody></table>
+    <table><thead><tr>
+      <th>Bulletin ID</th><th>Date Published</th><th>Assigned CVE</th>
+      <th>Title</th><th>CVSS</th><th>Priority</th><th>Affected Products</th><th>Last Update</th>
+    </tr></thead><tbody>
+      <tr><td><a href="{index_path}tv-2026-1001/"><span class="sr-only">
+        TV-2026-1001 — Vendor security notice</span></a><span>TV-2026-1001</span></td>
+        <td>Oct 7, 2026</td><td></td><td>Vendor security notice</td>
+        <td></td><td>Informative</td><td></td><td></td></tr>
+      <tr><td><a href="{index_path}1e-2025-2001/">1E bulletin</a><span>1E-2025-2001</span></td>
+        <td>Mar 12, 2025</td><td>CVE-2025-10001, cve-2025-10002</td>
+        <td>Security update for multiple components</td>
+        <td>Up to 7.2 (High)</td><td>Moderate</td>
+        <td><ul><li>1E Client</li><li>1E Tools</li></ul></td><td>Dec 1, 2026</td></tr>
+    </tbody></table>
+    """
+    return index, html
+
+
+def test_teamviewer_collects_bulletin_metadata(teamviewer_catalog):
+    index, html = teamviewer_catalog
+    client = Client({index: html})
+    items = enterprise.collect("teamviewer_security", {}, client)
+
+    assert client.calls == [(index, {})]
+    assert [item["source"]["external_id"] for item in items] == [
+        "1E-2025-2001",
+        "TV-2026-1001",
+    ]
+    updated, informative = items
+    assert updated["source"]["origin_url"] == index + "1e-2025-2001/"
+    assert updated["source"]["manifest"]["slug"] == "teamviewer_security"
+    assert updated["content"]["published_at"] == "2025-03-12T00:00:00+00:00"
+    assert updated["extra"]["modified_at"] == "2026-12-01T00:00:00+00:00"
+    assert updated["extra"]["content_scope"] == "official_bulletin_catalog_metadata"
+    assert updated["extra"]["cves"] == ["CVE-2025-10001", "CVE-2025-10002"]
+    assert set(updated["labels"]) >= {"cve:CVE-2025-10001", "cve:CVE-2025-10002"}
+    assert updated["extra"]["cvss"] == "Up to 7.2 (High)"
+    assert updated["severity"] == "high"
+    assert updated["extra"]["vendor_priority"] == "Moderate"
+    assert updated["extra"]["affected_products"] == ["1E Client", "1E Tools"]
+    assert informative["severity"] is None
+    assert informative["extra"]["cves"] == []
+    assert informative["extra"]["modified_at"] is None
+
+
+def test_teamviewer_rejects_missing_catalog_and_offsite_links(teamviewer_catalog):
+    index, html = teamviewer_catalog
+    with pytest.raises(ValueError, match="no matching public security records"):
+        enterprise.collect(
+            "teamviewer_security", {}, Client({index: "<main>Empty</main>"})
+        )
+    offsite = html.replace('href="/en/', 'href="https://example.com/en/', 1)
+    with pytest.raises(ValueError, match="outside the configured publisher"):
+        enterprise.collect("teamviewer_security", {}, Client({index: offsite}))
+
+
 def test_salesforce_rejects_hidden_private_and_non_security_messages():
     public = {
         "id": 12,

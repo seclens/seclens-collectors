@@ -1,0 +1,30 @@
+{
+  "name": "Mitel 产品安全公告",
+  "slug": "mitel_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Mitel 官方公告目录，按厂商公告编号去重，保留 CVE、严重度、发布日期、修改日期和原文链接。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Mitel",
+    "homepage": "https://www.mitel.com/support/security-advisories",
+    "index_url": "https://www.mitel.com/support/security-advisories"
+  },
+  "collection": {
+    "adapter": "mitel",
+    "max_entries": 20
+  },
+  "runtime": {},
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Mitel 产品安全公告",
+    "source_order": 432
+  }
+}

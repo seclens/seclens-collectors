@@ -1,0 +1,32 @@
+{
+  "name": "VulnCheck 在野利用研究",
+  "slug": "vulncheck_research",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "从发布方公开 Atom 中筛选提及蜜罐或在野利用观测的文章，保存标题、短摘要、时间和原文链接。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "VulnCheck",
+    "homepage": "https://www.vulncheck.com/blog",
+    "index_url": "https://www.vulncheck.com/feed/blog/atom.xml"
+  },
+  "collection": {
+    "adapter": "vulncheck",
+    "max_entries": 10,
+    "label": "security-research",
+    "content_scope": "research_feed_metadata"
+  },
+  "runtime": {},
+  "topics": [
+    "security-research",
+    "vulnerability"
+  ],
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "VulnCheck 在野利用研究",
+    "source_order": 436
+  }
+}

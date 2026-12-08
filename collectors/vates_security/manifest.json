@@ -1,0 +1,30 @@
+{
+  "name": "Vates 产品安全公告",
+  "slug": "vates_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Vates 官方 JSON 公告索引，覆盖 Xen Orchestra、XCP-ng 等产品。按发布或更新日期取最近 20 条。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Vates",
+    "homepage": "https://docs.vates.tech/security-advisories/advisories/",
+    "index_url": "https://docs.vates.tech/vsa/index.json"
+  },
+  "collection": {
+    "adapter": "vates",
+    "max_entries": 20
+  },
+  "runtime": {},
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Vates 产品安全公告",
+    "source_order": 431
+  }
+}

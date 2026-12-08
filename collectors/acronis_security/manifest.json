@@ -1,0 +1,34 @@
+{
+  "name": "Acronis 产品安全公告",
+  "slug": "acronis_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Acronis 公告库使用的匿名 JSON 目录接口。从最近发布的 50 条中选取最近发布或更新的 20 条，保留受影响产品及明确列出的修复版本。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Acronis",
+    "homepage": "https://security-advisory.acronis.com/",
+    "index_url": "https://security-advisory.acronis.com/api/v1/advisories"
+  },
+  "collection": {
+    "adapter": "acronis",
+    "max_entries": 20,
+    "params": {
+      "sort": "-published -id",
+      "limit": 50
+    }
+  },
+  "runtime": {},
+  "topics": [
+    "security-advisory",
+    "vulnerability"
+  ],
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Acronis 产品安全公告",
+    "source_order": 433
+  }
+}
