@@ -90,10 +90,19 @@ def push_incremental(
                 time.sleep(delay)
         result = response.json()
         # A malformed or partial acknowledgement must not advance the checkpoint.
-        if int(result["accepted"]) + int(result["duplicates"]) != len(batch):
+        batch_accepted = result.get("accepted") if isinstance(result, dict) else None
+        batch_duplicates = (
+            result.get("duplicates") if isinstance(result, dict) else None
+        )
+        if any(
+            type(count) is not int or count < 0
+            for count in (batch_accepted, batch_duplicates)
+        ):
+            raise RuntimeError("Invalid ingest acknowledgement")
+        if batch_accepted + batch_duplicates != len(batch):
             raise RuntimeError("Incomplete ingest acknowledgement")
-        accepted += int(result["accepted"])
-        duplicates += int(result["duplicates"])
+        accepted += batch_accepted
+        duplicates += batch_duplicates
         for item, digest in batch:
             seen[item["source"]["external_id"]] = digest
         save_state(slug, state)

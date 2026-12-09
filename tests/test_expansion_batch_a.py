@@ -4,10 +4,12 @@ import ast
 import copy
 import json
 from pathlib import Path
+from xml.etree.ElementTree import ParseError
 
 import pytest
 
 from shared import expansion_batch_a as batch
+from shared.feed_collector import parse_feed
 from shared.manifest import load_manifest_for_slug
 
 
@@ -66,6 +68,22 @@ def test_challenge_or_empty_catalog_is_an_error():
             "https://www.ctyun.cn/",
             config("ctyun_security"),
         )
+
+
+def test_arista_http_200_challenge_never_becomes_an_empty_success():
+    # Minimal response shape from docs/expansion-batch-a-2026-12-06.md.
+    challenge = Path(__file__).parent / "fixtures" / "arista_client_challenge.html"
+    html = challenge.read_text(encoding="utf-8")
+    index = load_manifest_for_slug("arista_security")[0]["source"]["index_url"]
+
+    class Client:
+        def get(self, url, hosts):
+            return html, url, {}, 200
+
+    with pytest.raises(ValueError, match="no matching publications"):
+        batch.collect("arista_security", client=Client())
+    with pytest.raises((ValueError, ParseError)):
+        parse_feed(html, index)
 
 
 def test_untrusted_catalog_link_never_causes_off_publisher_fetch():
@@ -150,6 +168,29 @@ def test_tp_link_inline_catalog_is_parsed_as_data():
             + ";</script>",
             config("tplink_security"),
         )
+
+
+def test_tplink_missing_publisher_date_stays_null_through_collection():
+    # The first real batch lacked dates in both catalog and detail metadata.
+    class Client:
+        def get(self, url, hosts):
+            if url.endswith("/security-advisory/"):
+                body = (
+                    "<script>window.__SECURITY_ADVISORIES__ = "
+                    '{"a":{"faqId":"1","id":"2","question":"Security update"}};</script>'
+                )
+            else:
+                body = (
+                    '<h1>Security update</h1><main id="main-content"><div class="content">'
+                    "Install the latest available update from the official support site "
+                    "and consult your product documentation before proceeding."
+                    "</div></main><footer>2026-12-06</footer>"
+                )
+            return body, url, {}, 200
+
+    (record,) = batch.collect("tplink_security", client=Client())
+    assert record["content"]["published_at"] is None
+    assert record["extra"]["date_unavailable"] is True
 
 
 def test_dahua_catalog_is_explicit_metadata_and_never_claims_article_text():

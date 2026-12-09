@@ -64,6 +64,36 @@ def test_partial_run_resumes_only_unacknowledged_batches(runtime):
     assert result["unchanged"] == 1
 
 
+@pytest.mark.parametrize(
+    "acknowledgement",
+    [
+        {"accepted": 0, "duplicates": 0},
+        {"accepted": -1, "duplicates": 2},
+        {"accepted": True, "duplicates": 0},
+        {"accepted": "1", "duplicates": 0},
+        {"accepted": 1},
+        [],
+    ],
+)
+def test_bad_server_acknowledgement_preserves_only_confirmed_batches(
+    runtime, acknowledgement
+):
+    class BadSecondAck(Session):
+        def post(self, url, **kwargs):
+            response = super().post(url, **kwargs)
+            if len(self.calls) == 2:
+                response.json = lambda: acknowledgement
+            return response
+
+    items = [item("1"), item("2")]
+    with pytest.raises(RuntimeError, match="ingest acknowledgement"):
+        delivery.push_incremental("test", items, session=BadSecondAck(), batch_size=1)
+    assert set(delivery.load_state("test")["records"]) == {"1"}
+    retry = Session()
+    delivery.push_incremental("test", items, session=retry)
+    assert retry.calls == [[items[1]]]
+
+
 def test_fetch_timestamp_does_not_cause_replay_but_content_update_does(runtime):
     delivery.push_incremental("test", [item()], session=Session())
     updated = item()
