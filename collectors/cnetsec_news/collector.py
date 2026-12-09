@@ -8,7 +8,7 @@ import re
 import sys
 import time
 import unicodedata
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
@@ -23,6 +23,7 @@ from shared.manifest import load_manifest_for_slug
 from shared.time_helpers import parse_datetime
 
 SLUG = "cnetsec_news"
+UTC = timezone(timedelta(0))
 BASE = "https://www.cnetsec.com"
 NEWS = BASE + "/news/"
 NEXT_PAGE = BASE + "/list/1_2.html"

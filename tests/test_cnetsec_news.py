@@ -10,7 +10,7 @@ import json
 import sys
 import unittest
 from contextlib import redirect_stdout
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 from unittest.mock import Mock, patch
 
@@ -20,6 +20,7 @@ from collectors.cnetsec_news.collector import (
     NEWS,
     NEXT_PAGE,
     SLUG,
+    UTC,
     NewsClient,
     article_id,
     collect,
