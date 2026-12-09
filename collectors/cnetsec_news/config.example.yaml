@@ -1,0 +1,8 @@
+# Optional standalone runner profile. Enable this source in the existing
+# production profile instead of running it on its own.
+# recommended schedule: every 180 minutes
+run_mode: enabled_only
+enabled:
+  - cnetsec_news
+min_interval_minutes: 30
+default_interval_minutes: 180

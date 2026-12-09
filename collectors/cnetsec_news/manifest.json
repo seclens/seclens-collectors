@@ -1,0 +1,36 @@
+{
+  "name": "东方安全",
+  "slug": "cnetsec_news",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "东方安全「安全要闻」中公开展示的行业政策、标准、行业报告、修复建议与公开披露的元数据。仅保留标题、发布日期、署名、声明出处与原链，不使用正文；攻击复现、PoC、利用链、攻击载荷、完整正文转载及 /news/ 以外的栏目一律不收录。",
+  "schedule": "10800",
+  "language": "zh-CN",
+  "source": {
+    "publisher": "东方安全",
+    "homepage": "https://www.cnetsec.com/",
+    "index_url": "https://www.cnetsec.com/news/"
+  },
+  "collection": {
+    "adapter": "index",
+    "allowed_hosts": [
+      "www.cnetsec.com"
+    ],
+    "max_entries": 20,
+    "max_extra_pages": 1,
+    "initial_window_days": 7,
+    "content_scope": "defensive_security_news_metadata"
+  },
+  "topics": [
+    "security-news"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "security_news",
+    "group_title": "安全新闻",
+    "group_description": "媒体与安全团队对热点事件的报道。",
+    "group_order": 20,
+    "source_title": "东方安全",
+    "source_order": 40
+  }
+}
