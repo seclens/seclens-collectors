@@ -139,18 +139,21 @@ class DetailTests(unittest.TestCase):
                 self.assertEqual(content["language"], "zh")
                 self.assertEqual(extra.get("editor"), "gltian")
                 self.assertEqual(extra.get("original_publisher"), publisher)
-                self.assertEqual(set(content), {"title", "published_at", "language"})
+                self.assertEqual(
+                    set(content), {"title", "summary", "published_at", "language"}
+                )
+                self.assertEqual(content["summary"], content["title"])
 
-    def test_publisher_intro_is_omitted(self):
+    def test_summary_uses_title_when_description_repeats_body(self):
         title = "某行业标准发布"
         page = article(
             title,
             "2026-11-27 10:00:00",
-            "<p>标准发布。</p>",
-            meta="这是只用于测试的站点导语。",
+            "<p>标准发布。原文公布了征求意见的安排。</p>",
+            meta="标准发布。",
         )
         content, _ = parse_detail(page, BASE + "/article/3.html", title, START, NOW)
-        self.assertNotIn("summary", content)
+        self.assertEqual(content["summary"], title)
 
     def test_seven_day_window_is_inclusive_and_exact(self):
         title = "某行业标准发布"
@@ -268,7 +271,8 @@ class CollectionTests(unittest.TestCase):
                 self.assertEqual(item["topics"], ["security-news"])
                 self.assertNotIn("raw", item)
                 self.assertEqual(
-                    set(item["content"]), {"title", "published_at", "language"}
+                    set(item["content"]),
+                    {"title", "summary", "published_at", "language"},
                 )
                 for key in ("title", "published_at", "language"):
                     self.assertTrue(item["content"][key])

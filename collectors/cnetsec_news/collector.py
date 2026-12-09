@@ -243,6 +243,7 @@ def parse_detail(
 
     return {
         "title": title,
+        "summary": title,
         "published_at": published,
         "language": "zh",
     }, extra

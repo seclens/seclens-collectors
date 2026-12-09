@@ -23,6 +23,7 @@
 | `source` | `external_id` | 站内数字文章 ID，去重键 |
 | `source` | `origin_url` | 东方安全文章原链 `https://www.cnetsec.com/article/<id>.html` |
 | `content` | `title` | 标题，取自列表，与详情页标题核对一致 |
+| `content` | `summary` | 当前详情页模板没有独立摘要，使用文章标题 |
 | `content` | `published_at` | 发布日期，按北京时间换算成 UTC ISO 8601 |
 | `content` | `language` | 语言，固定为 `zh` |
 | `extra` | `feed_provider` | **媒体来源**，固定为「东方安全」 |
@@ -32,7 +33,7 @@
 
 媒体来源与一手出处是两个独立字段，不合并：东方安全是转载媒体，`original_publisher` 才是原文/原报告的发布方（如 `CCIA网安产业联盟`、`CNVD漏洞平台`、`工信微报`）。
 
-只保存和投递上表中的文章元数据。正文仅用于内存中的收录范围检查。
+详情页的网页描述取自正文首段。正文仅用于内存中的收录范围检查。
 
 ## 抓取规则
 
