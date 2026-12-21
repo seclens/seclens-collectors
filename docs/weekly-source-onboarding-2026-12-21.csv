@@ -1,0 +1,9 @@
+﻿slug,name,node,adapter,url,status,records,heartbeat,notes
+bleepingcomputer_security,BleepingComputer 安全新闻,jp01,rss,https://www.bleepingcomputer.com/feed/,operational,14,heartbeat:ok,排除 Sponsored；仅 /news/security/；feed 摘要
+therecord,The Record 安全新闻,jp01,rss,https://therecord.media/feed,operational,5,heartbeat:ok,feed 摘要
+sans_isc_diaries,SANS Internet Storm Center Diaries,jp01,rss,https://isc.sans.edu/rssfeed.xml,operational,6,heartbeat:ok,排除 ISC Stormcast 播客；feed 摘要
+zimbra_security_advisories,Zimbra Security Advisories,jp01,html_table,https://wiki.zimbra.com/wiki/Zimbra_Security_Advisories,operational,33,heartbeat:ok,页面无发布日期，published_at 为空；只收最新 3 个修复版本
+ivanti_security_updates,Ivanti 安全更新,jp01,rss,https://www.ivanti.com/blog/category/security/feed,operational,11,heartbeat:ok,按标题保留 Patch Tuesday/安全公告；feed 摘要
+greynoise_blog,GreyNoise Blog / ThreatWatch,jp01,rss,https://www.greynoise.io/blog/rss.xml,operational,8,heartbeat:ok,标题过滤排除产品/营销；feed 摘要
+oss_security,oss-security 邮件列表,jp01,html,https://www.openwall.com/lists/oss-security/,operational,36,heartbeat:ok,无 RSS；每轮补 ≤12 条积压，仍有历史待补
+secrss,安全内参,domestic,html,https://www.secrss.com/,operational,20,heartbeat:ok,近 30 天；列表+文章正文；聚合转载为主
