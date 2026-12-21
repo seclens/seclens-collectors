@@ -1,0 +1,37 @@
+{
+  "name": "GreyNoise Blog / ThreatWatch",
+  "slug": "greynoise_blog",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "GreyNoise 博客 RSS。按标题保留 ThreatWatch、CVE 与在野利用/扫描遥测类原创研究，排除产品与营销公告；使用 feed 摘要。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "GreyNoise Intelligence",
+    "homepage": "https://www.greynoise.io/blog",
+    "feed_url": "https://www.greynoise.io/blog/rss.xml",
+    "primary_basis": "vendor threat telemetry research"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "www.greynoise.io",
+      "greynoise.io"
+    ],
+    "max_entries": 8,
+    "content_scope": "publisher_feed_summary"
+  },
+  "runtime": {},
+  "topics": [
+    "threat-intelligence",
+    "security-research",
+    "exposure"
+  ],
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "GreyNoise Blog / ThreatWatch",
+    "source_order": 580
+  }
+}

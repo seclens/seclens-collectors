@@ -1,0 +1,38 @@
+{
+  "name": "oss-security 邮件列表",
+  "slug": "oss_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "oss-security 邮件列表 HTML 索引。按 CVE/安全关键词筛选近两个月消息，抓取消息详情页保留完整邮件正文与 Date/From 头。",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "Openwall / oss-security",
+    "homepage": "https://www.openwall.com/lists/oss-security/",
+    "index_url": "https://www.openwall.com/lists/oss-security/",
+    "primary_basis": "public vendor-neutral vulnerability disclosure mailing list"
+  },
+  "collection": {
+    "adapter": "weekly_html",
+    "allowed_hosts": [
+      "www.openwall.com",
+      "openwall.com"
+    ],
+    "max_entries": 12,
+    "months_to_scan": 2,
+    "content_scope": "mailing_list_message"
+  },
+  "runtime": {},
+  "topics": [
+    "vulnerability",
+    "disclosure",
+    "open-source"
+  ],
+  "ui": {
+    "group_slug": "community_intel",
+    "group_title": "社区情报",
+    "group_order": 20,
+    "source_title": "oss-security 邮件列表",
+    "source_order": 80
+  }
+}

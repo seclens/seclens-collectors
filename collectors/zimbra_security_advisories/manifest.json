@@ -1,0 +1,37 @@
+{
+  "name": "Zimbra Security Advisories",
+  "slug": "zimbra_security_advisories",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Zimbra 官方安全公告表解析。保留摘要、CVE、CVSS 评分、Zimbra 评级、修复版本与报告人；页面无发布日期，不伪造日期。",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "Zimbra / Zeta Alliance",
+    "homepage": "https://wiki.zimbra.com/wiki/Zimbra_Security_Advisories",
+    "index_url": "https://wiki.zimbra.com/wiki/Zimbra_Security_Advisories",
+    "primary_basis": "official vendor advisory table"
+  },
+  "collection": {
+    "adapter": "weekly_html",
+    "allowed_hosts": [
+      "wiki.zimbra.com"
+    ],
+    "max_versions": 3,
+    "max_entries": 60,
+    "content_scope": "official_advisory_table"
+  },
+  "runtime": {},
+  "topics": [
+    "security-advisory",
+    "vulnerability",
+    "email-security"
+  ],
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Zimbra Security Advisories",
+    "source_order": 701
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "安全内参",
+  "slug": "secrss",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "安全内参（SecRSS）列表页与文章页。保留标题、日期、栏目、作者、摘要与正文，面向中文监管政策与海外事件译介。",
+  "schedule": "3600",
+  "language": "zh",
+  "source": {
+    "publisher": "安全内参（SecRSS）",
+    "homepage": "https://www.secrss.com/",
+    "index_url": "https://www.secrss.com/",
+    "primary_basis": "chinese cybersecurity policy and news aggregator"
+  },
+  "collection": {
+    "adapter": "weekly_html",
+    "allowed_hosts": [
+      "www.secrss.com",
+      "secrss.com"
+    ],
+    "max_entries": 15,
+    "recent_days": 30,
+    "content_scope": "publisher_article"
+  },
+  "runtime": {},
+  "topics": [
+    "security-news",
+    "policy",
+    "zh"
+  ],
+  "ui": {
+    "group_slug": "community_news",
+    "group_title": "社区情报",
+    "group_order": 30,
+    "source_title": "安全内参",
+    "source_order": 450
+  }
+}
