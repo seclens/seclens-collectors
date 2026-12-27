@@ -1,0 +1,13 @@
+﻿slug,name,node,adapter,url,status,records,heartbeat,notes
+darkwebinformer,Dark Web Informer,jp01,rss,https://darkwebinformer.com/rss/,operational,15,heartbeat:ok,未核实线索，全部 unverified-claim；feed 摘要
+hibp_breaches,Have I Been Pwned 泄露公告,jp01,rss,https://haveibeenpwned.com/feed/breaches/,operational,20,heartbeat:ok,已核实泄露；feed 摘要
+ransomlook,RansomLook,jp01,rss,https://www.ransomlook.io/rss.xml,operational,50,heartbeat:ok,与 ransomware_live 重叠；解析 victim/group
+zerotier_security,ZeroTier 安全状态 / 版本发布,jp01,rss,https://github.com/zerotier/ZeroTierOne/releases.atom,operational,10,heartbeat:ok,仅 GitHub Releases；状态页 JS SPA 无 RSS
+tailscale_security,Tailscale Security Bulletins,jp01,rss,https://tailscale.com/security-bulletins/index.xml,operational,20,heartbeat:ok,公告编号+描述首句
+rustdesk_releases,RustDesk 版本发布与安全修复,jp01,rss,https://github.com/rustdesk/rustdesk/releases.atom,operational,9,heartbeat:ok,过滤 nightly
+securityaffairs,Security Affairs,jp01,rss,https://securityaffairs.com/feed,operational,10,heartbeat:ok,feed 摘要
+cyberscoop,CyberScoop,jp01,rss,https://cyberscoop.com/feed/,operational,7,heartbeat:ok,仅 cyberscoop.com 域名，过滤姊妹站
+thedfirreport,The DFIR Report,jp01,rss,https://thedfirreport.com/feed/,operational,10,heartbeat:ok,feed 摘要
+oray_security,贝锐安全应急响应中心（向日葵 / 蒲公英）,domestic,html,https://security.oray.com/index.php?m=&c=page&a=index,operational,7,heartbeat:ok,仅标题含安全通告条目；详情页正文
+anydesk_security,AnyDesk Trust Center / Security Advisory,domestic,selenium,https://trust.anydesk.com/updates,operational,1,heartbeat:ok,Vanta JS 渲染，Selenium+Chrome；过滤订阅提示
+huorong_virus_report,火绒安全实验室 病毒报告,domestic,html,https://www.huorong.cn/document/tech/vir_report,operational,12,heartbeat:ok,列表+文章正文；偶有科普文章
