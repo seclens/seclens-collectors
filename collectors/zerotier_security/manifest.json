@@ -1,0 +1,36 @@
+{
+  "name": "ZeroTier 安全状态 / 版本发布",
+  "slug": "zerotier_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "ZeroTier One GitHub Releases Atom。跟踪版本发布与修复说明；官方状态页为 JS SPA 无公开 RSS。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "ZeroTier, Inc.",
+    "homepage": "https://status.zerotier.com/",
+    "feed_url": "https://github.com/zerotier/ZeroTierOne/releases.atom",
+    "primary_basis": "official open-source release feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "github.com"
+    ],
+    "max_entries": 10,
+    "content_scope": "github_release_notes"
+  },
+  "runtime": {},
+  "topics": [
+    "vpn",
+    "remote-access",
+    "release-notes"
+  ],
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "ZeroTier 安全状态 / 版本发布",
+    "source_order": 705
+  }
+}

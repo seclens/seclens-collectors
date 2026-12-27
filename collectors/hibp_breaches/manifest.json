@@ -1,0 +1,36 @@
+{
+  "name": "Have I Been Pwned 泄露公告",
+  "slug": "hibp_breaches",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Have I Been Pwned 已核实泄露公告 RSS。保留泄露名称、受影响账号数、摘要与发布时间。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Have I Been Pwned (HIBP)",
+    "homepage": "https://haveibeenpwned.com/",
+    "feed_url": "https://haveibeenpwned.com/feed/breaches/",
+    "primary_basis": "verified breach catalog"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "haveibeenpwned.com",
+      "www.haveibeenpwned.com"
+    ],
+    "max_entries": 20,
+    "content_scope": "breach_announcement_summary"
+  },
+  "runtime": {},
+  "topics": [
+    "data-breach",
+    "breach-catalog"
+  ],
+  "ui": {
+    "group_slug": "community_intel",
+    "group_title": "社区情报",
+    "group_order": 20,
+    "source_title": "Have I Been Pwned 泄露公告",
+    "source_order": 90
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "CyberScoop",
+  "slug": "cyberscoop",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "CyberScoop RSS。仅保留 cyberscoop.com 域名的联邦政府与政策报道，过滤姊妹站 DefenseScoop/FedScoop/StateScoop 条目。",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "CyberScoop (Scoop News Group)",
+    "homepage": "https://cyberscoop.com/",
+    "feed_url": "https://cyberscoop.com/feed/",
+    "primary_basis": "independent security policy news publication"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "cyberscoop.com",
+      "www.cyberscoop.com"
+    ],
+    "max_entries": 10,
+    "content_scope": "media_feed_summary"
+  },
+  "runtime": {},
+  "topics": [
+    "security-news",
+    "policy",
+    "government"
+  ],
+  "ui": {
+    "group_slug": "community_news",
+    "group_title": "社区情报",
+    "group_order": 30,
+    "source_title": "CyberScoop",
+    "source_order": 460
+  }
+}

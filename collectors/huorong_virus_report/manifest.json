@@ -1,0 +1,37 @@
+{
+  "name": "火绒安全实验室 病毒报告",
+  "slug": "huorong_virus_report",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "火绒安全实验室病毒报告列表。保留日期、标题、摘要，并抓文章页正文；中文原创恶意样本与钓鱼分析。",
+  "schedule": "21600",
+  "language": "zh",
+  "source": {
+    "publisher": "火绒安全（北京火绒网络科技）",
+    "homepage": "https://www.huorong.cn/document/tech/vir_report",
+    "index_url": "https://www.huorong.cn/document/tech/vir_report",
+    "primary_basis": "vendor security research team"
+  },
+  "collection": {
+    "adapter": "weekly_html",
+    "allowed_hosts": [
+      "www.huorong.cn",
+      "huorong.cn"
+    ],
+    "max_entries": 12,
+    "content_scope": "vendor_research_article"
+  },
+  "runtime": {},
+  "topics": [
+    "malware-analysis",
+    "security-research",
+    "zh"
+  ],
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "火绒安全实验室 病毒报告",
+    "source_order": 585
+  }
+}

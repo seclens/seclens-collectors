@@ -1,0 +1,36 @@
+{
+  "name": "RansomLook",
+  "slug": "ransomlook",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "RansomLook 开源勒索跟踪 RSS。保留受害组织、团伙名、描述与发布时间，链接规范为单斜杠。",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "RansomLook（开源项目）",
+    "homepage": "https://www.ransomlook.io/",
+    "feed_url": "https://www.ransomlook.io/rss.xml",
+    "primary_basis": "open source ransomware leak-site tracker"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "www.ransomlook.io",
+      "ransomlook.io"
+    ],
+    "max_entries": 50,
+    "content_scope": "ransomware_leak_site_listing"
+  },
+  "runtime": {},
+  "topics": [
+    "ransomware",
+    "leak-site"
+  ],
+  "ui": {
+    "group_slug": "threat_intel",
+    "group_title": "威胁情报",
+    "group_order": 12,
+    "source_title": "RansomLook",
+    "source_order": 55
+  }
+}

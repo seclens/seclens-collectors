@@ -1,0 +1,38 @@
+{
+  "name": "Dark Web Informer",
+  "slug": "darkwebinformer",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Dark Web Informer 网站 RSS。聚合暗网论坛泄露/售卖帖与在野攻击线索；所有条目带 unverified-claim 标记，不视为已证实事实。",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "Dark Web Informer（独立运营者）",
+    "homepage": "https://darkwebinformer.com/",
+    "feed_url": "https://darkwebinformer.com/rss/",
+    "primary_basis": "independent dark web monitoring aggregator"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "darkwebinformer.com",
+      "www.darkwebinformer.com"
+    ],
+    "max_entries": 15,
+    "content_scope": "unverified_claim_feed_summary"
+  },
+  "runtime": {},
+  "topics": [
+    "cybersecurity",
+    "data-breach",
+    "dark-web",
+    "unverified-claim"
+  ],
+  "ui": {
+    "group_slug": "community_intel",
+    "group_title": "社区情报",
+    "group_order": 20,
+    "source_title": "Dark Web Informer",
+    "source_order": 85
+  }
+}

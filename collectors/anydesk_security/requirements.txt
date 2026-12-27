@@ -1,0 +1,6 @@
+requests
+beautifulsoup4
+PyYAML
+selenium>=4.10
+selenium-stealth>=1.0.6
+webdriver-manager

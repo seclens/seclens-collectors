@@ -1,0 +1,36 @@
+{
+  "name": "AnyDesk Trust Center / Security Advisory",
+  "slug": "anydesk_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "AnyDesk Trust Center 更新页（Vanta JS 页面），使用 Chrome 渲染后读取安全公告条目；过滤订阅提示条目。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "AnyDesk Software GmbH",
+    "homepage": "https://trust.anydesk.com/",
+    "index_url": "https://trust.anydesk.com/updates",
+    "primary_basis": "official vendor trust center"
+  },
+  "collection": {
+    "adapter": "weekly_selenium",
+    "allowed_hosts": [
+      "trust.anydesk.com"
+    ],
+    "max_entries": 20,
+    "content_scope": "official_vendor_update"
+  },
+  "runtime": {},
+  "topics": [
+    "remote-desktop",
+    "remote-access",
+    "security-advisory"
+  ],
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "AnyDesk Trust Center / Security Advisory",
+    "source_order": 709
+  }
+}

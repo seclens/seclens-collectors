@@ -1,0 +1,36 @@
+{
+  "name": "Tailscale Security Bulletins",
+  "slug": "tailscale_security",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Tailscale 官方安全公告 RSS。标题取编号 TS-YYYY-NNN 并补描述首句；保留公告正文与发布时间。",
+  "schedule": "14400",
+  "language": "en",
+  "source": {
+    "publisher": "Tailscale Inc.",
+    "homepage": "https://tailscale.com/security-bulletins/",
+    "feed_url": "https://tailscale.com/security-bulletins/index.xml",
+    "primary_basis": "official vendor security bulletins"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "tailscale.com"
+    ],
+    "max_entries": 20,
+    "content_scope": "official_security_bulletin_feed"
+  },
+  "runtime": {},
+  "topics": [
+    "vpn",
+    "zero-trust",
+    "security-advisory"
+  ],
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "Tailscale Security Bulletins",
+    "source_order": 706
+  }
+}

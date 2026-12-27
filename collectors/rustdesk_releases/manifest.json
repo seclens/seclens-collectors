@@ -1,0 +1,36 @@
+{
+  "name": "RustDesk 版本发布与安全修复",
+  "slug": "rustdesk_releases",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "RustDesk 官方 GitHub Releases Atom。过滤 nightly 构建，保留正式版本发布说明。",
+  "schedule": "14400",
+  "language": "en",
+  "source": {
+    "publisher": "RustDesk（开源）",
+    "homepage": "https://github.com/rustdesk/rustdesk/releases",
+    "feed_url": "https://github.com/rustdesk/rustdesk/releases.atom",
+    "primary_basis": "official open-source release feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "github.com"
+    ],
+    "max_entries": 10,
+    "content_scope": "github_release_notes"
+  },
+  "runtime": {},
+  "topics": [
+    "remote-desktop",
+    "open-source",
+    "release-notes"
+  ],
+  "ui": {
+    "group_slug": "vendor_security",
+    "group_title": "厂商与开源安全",
+    "group_order": 30,
+    "source_title": "RustDesk 版本发布与安全修复",
+    "source_order": 707
+  }
+}

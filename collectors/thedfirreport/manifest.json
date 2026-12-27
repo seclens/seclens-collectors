@@ -1,0 +1,37 @@
+{
+  "name": "The DFIR Report",
+  "slug": "thedfirreport",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "The DFIR Report RSS。保留端到端入侵案例复盘与 IOC 摘要，更新稀疏。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "The DFIR Report（独立运营）",
+    "homepage": "https://thedfirreport.com/",
+    "feed_url": "https://thedfirreport.com/feed/",
+    "primary_basis": "independent incident response research"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "thedfirreport.com",
+      "www.thedfirreport.com"
+    ],
+    "max_entries": 10,
+    "content_scope": "publisher_feed_summary"
+  },
+  "runtime": {},
+  "topics": [
+    "incident-response",
+    "ransomware",
+    "security-research"
+  ],
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "The DFIR Report",
+    "source_order": 590
+  }
+}
