@@ -1,0 +1,40 @@
+{
+  "name": "CVERC 流行计算机病毒月报",
+  "slug": "cverc_virus_monthly",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Monthly popular computer virus list and trend analysis from the National Computer Virus Emergency Response Center; bounded to the newest year page and the latest issues, with the MD5 sample appendix kept in attributes.",
+  "schedule": "43200",
+  "language": "zh",
+  "source": {
+    "publisher": "National Computer Virus Emergency Response Center",
+    "homepage": "https://www.cverc.org.cn/",
+    "primary_basis": "product maintainer or original publishing organization",
+    "index_url": "https://www.cverc.org.cn/content/bingdudongtai.htm"
+  },
+  "collection": {
+    "adapter": "cverc_monthly",
+    "allowed_hosts": [
+      "www.cverc.org.cn"
+    ],
+    "max_entries": 3,
+    "content_scope": "issuer_monthly_popular_virus_trend_report",
+    "detail_selector": "#text",
+    "title_selector": "h2.subject",
+    "published_regex": "发布时间[:：]\\s*(\\d{4})-(\\d{1,2})-(\\d{1,2})",
+    "id_regex": "yubao_(\\d{6})\\.htm$",
+    "id_template": "yubao_{0}"
+  },
+  "topics": [
+    "malware-analysis",
+    "security-research"
+  ],
+  "runtime": {},
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "CVERC 流行病毒月报",
+    "source_order": 710
+  }
+}

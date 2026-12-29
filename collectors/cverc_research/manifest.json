@@ -1,7 +1,7 @@
 {
   "name": "CVERC 原始调查与预警报告",
   "slug": "cverc_research",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "entrypoint": "collector:main",
   "description": "First-party public security channel with confirmed incremental delivery and bounded initial history.",
   "schedule": "43200",
@@ -17,7 +17,7 @@
     "allowed_hosts": [
       "www.cverc.org.cn"
     ],
-    "max_entries": 8,
+    "max_entries": 12,
     "content_scope": "issuer_original_public_research_report",
     "link_selector": "a[href*='head/zhaiyao/news']",
     "detail_selector": "#info"
