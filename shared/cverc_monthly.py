@@ -34,6 +34,29 @@ APPENDIX_LINK = re.compile(r"/yubao/cverc_viruslist_(\d{6})\.txt$")
 MD5_LINE = re.compile(r"^[0-9a-fA-F]{32}$")
 
 
+# CVERC serves UTF-8 pages without a charset header, so a generic client can
+# decode them as ISO-8859-1 (mojibake). Re-decode from the latin-1 bytes only
+# when the markers of that failure are present.
+MOJIBAKE_MARKERS = ("å", "æ", "ç", "è", "é", "ï", "ä")
+
+
+def decode_text(text: str) -> str:
+    if not any(marker in text for marker in MOJIBAKE_MARKERS):
+        return text
+    try:
+        raw = text.encode("latin-1")
+    except UnicodeEncodeError:
+        return text
+    for encoding in ("utf-8", "gb18030"):
+        try:
+            fixed = raw.decode(encoding)
+        except UnicodeDecodeError:
+            continue
+        if "年" in fixed or "发布" in fixed or "病毒" in fixed:
+            return fixed
+    return text
+
+
 def parse_year_pages(text: str, base_url: str) -> dict[int, str]:
     """Map year -> year archive page URL from the 病毒动态/年份索引 page."""
     soup = BeautifulSoup(text, "html.parser")
@@ -131,12 +154,12 @@ def collect(slug: str, state: dict, client: Client | None = None) -> list[dict]:
     index_url = manifest["source"]["index_url"]
     client = client or Client(state)
 
-    year_pages = parse_year_pages(client.get(index_url, hosts), index_url)
+    year_pages = parse_year_pages(decode_text(client.get(index_url, hosts)), index_url)
     if not year_pages:
         raise ValueError("CVERC year index contains no year pages")
     latest_year = max(year_pages)
     year_url = year_pages[latest_year]
-    entries = parse_issue_list(client.get(year_url, hosts), year_url)
+    entries = parse_issue_list(decode_text(client.get(year_url, hosts)), year_url)
     if not entries:
         raise ValueError("CVERC year page contains no monthly issues")
 
@@ -145,8 +168,10 @@ def collect(slug: str, state: dict, client: Client | None = None) -> list[dict]:
     selected = [entry for entry in entries if entry["id"] not in delivered][:limit]
     items = []
     for entry in selected:
-        detail_text = client.get(
-            entry["url"], hosts, cache_id="cverc-monthly-issue", max_age=7 * 86400
+        detail_text = decode_text(
+            client.get(
+                entry["url"], hosts, cache_id="cverc-monthly-issue", max_age=7 * 86400
+            )
         )
         detail = parse_detail(detail_text)
         title = detail["title"] or entry["title"]

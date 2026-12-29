@@ -149,3 +149,12 @@ def test_new_collector_package_is_complete():
     assert manifest["schedule"] == "43200"
     assert manifest["collection"]["content_scope"] == "issuer_monthly_popular_virus_trend_report"
     assert manifest["ui"]["group_slug"] == "primary_intelligence"
+
+
+def test_mojibake_page_is_re_decoded_from_latin1_bytes():
+    raw = detail("2026年11月流行计算机病毒列表及趋势研判", "2026-12-3", "202611")
+    mojibake = raw.encode("utf-8").decode("latin-1")
+    parsed = monthly.parse_detail(monthly.decode_text(mojibake))
+    assert parsed["title"] == "2026年11月流行计算机病毒列表及趋势研判"
+    assert parsed["published"] == "2026-12-03"
+    assert "一是勒索病毒活动增加" in parsed["body"]
