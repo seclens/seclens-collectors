@@ -105,10 +105,25 @@ def test_collects_newest_issues_and_ignores_commented_entries():
     assert second["content"]["published_at"] == "2026-11-01T16:00:00+00:00"  # 2026-11-02 00:00 +08
 
 
-def test_already_delivered_issue_is_skipped_and_idempotent():
+def test_already_delivered_issue_is_skipped_and_window_never_widens():
+    # Manifest window is 3 issues: 202611, 202610, 202609 for this fixture year.
+    pages = mapping()
+    pages[YEAR] = YEAR_PAGE_HTML.replace(
+        "</ul>",
+        '<li><a href="../yubao/yubao_202609.htm">2026年9月流行计算机病毒列表</a>'
+        "<label>（2026/10/9）</label></li>"
+        '<li><a href="../yubao/yubao_202608.htm">2026年8月流行计算机病毒列表</a>'
+        "<label>（2026/9/8）</label></li></ul>",
+    )
+    pages[ISSUE_A.replace("202611", "202609")] = detail("2026年9月流行计算机病毒列表及趋势研判", "2026-10-9", "202609")
+    pages[APPENDIX_A.replace("202611", "202609")] = APPENDIX_TXT
+    full = monthly.collect(SLUG, {}, FakeClient(pages))
+    assert [i["source"]["external_id"] for i in full] == ["yubao_202611", "yubao_202610", "yubao_202609"]
     state = {"records": {"yubao_202611": "fingerprint"}}
-    items = monthly.collect(SLUG, state, FakeClient(mapping()))
-    assert [item["source"]["external_id"] for item in items] == ["yubao_202610"]
+    again = monthly.collect(SLUG, state, FakeClient(pages))
+    assert [i["source"]["external_id"] for i in again] == ["yubao_202610", "yubao_202609"]
+    state = {"records": {k: "f" for k in ("yubao_202611", "yubao_202610", "yubao_202609")}}
+    assert monthly.collect(SLUG, state, FakeClient(pages)) == []
 
 
 def test_max_entries_bounds_the_bootstrap_window():

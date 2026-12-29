@@ -165,7 +165,10 @@ def collect(slug: str, state: dict, client: Client | None = None) -> list[dict]:
 
     delivered = state.get("records", {})
     limit = int(settings["max_entries"])
-    selected = [entry for entry in entries if entry["id"] not in delivered][:limit]
+    # Window = the newest `limit` issues only. Anything older never enters the
+    # window later, so a first run can never turn into a slow backfill.
+    window = entries[:limit]
+    selected = [entry for entry in window if entry["id"] not in delivered]
     items = []
     for entry in selected:
         detail_text = decode_text(
