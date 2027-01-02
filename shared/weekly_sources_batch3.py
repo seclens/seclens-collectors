@@ -165,7 +165,7 @@ def _collect_html_source(
             },
         )
         items.append(item)
-    if not items:
+    if not items and selected:
         raise ValueError(
             f"Publisher returned no readable entries ({failed} candidates failed)"
         )
