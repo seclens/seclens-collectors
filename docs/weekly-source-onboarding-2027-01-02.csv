@@ -1,0 +1,44 @@
+﻿slug,name,node,records,src_id
+ai_incident_database,AI Incident Database (AIID),jp01,15,SRC-045
+aikido_blog,Aikido Security Blog,jp01,10,SRC-032
+anquanke,安全客（安全KER）,domestic,20,SRC-057
+anyrun_blog,ANY.RUN Cybersecurity Blog,jp01,10,SRC-034
+aqniu,安全牛（aqniu）,domestic,20,SRC-060
+arstechnica_security,Ars Technica – Security,jp01,10,SRC-050
+bitdefender_research,Bitdefender Business Insights,jp01,10,SRC-027
+bitsight_blog,Bitsight Blog (漏洞利用趋势 / 风险量化),jp01,10,SRC-031
+boannews,BoanNews（韩国安全新闻）,jp01,20,SRC-064
+censys_blog,Censys Blog,jp01,10,SRC-026
+cisa_ics_advisories,CISA ICS Advisories,jp01,20,SRC-041
+cisa_newsroom,CISA Newsroom (news releases / joint statements),jp01,10,SRC-040
+cloudsecurityalliance_blog,Cloud Security Alliance (CSA) Blog,jp01,10,SRC-036
+cybersecurity_dive,Cybersecurity Dive,jp01,10,SRC-051
+dark_reading,Dark Reading,jp01,15,SRC-049
+databreaches_net,DataBreaches.net,jp01,10,SRC-054
+dragos_blog,Dragos Blog (OT/ICS 威胁研究),jp01,19,SRC-025
+dwcon,数世咨询,domestic,14,SRC-059
+embracethered_blog,Embrace The Red (Johann Rehberger),jp01,10,SRC-038
+endorlabs_blog,Endor Labs Blog,jp01,10,SRC-033
+europol_newsroom,Europol Newsroom,jp01,10,SRC-043
+full_disclosure,Full Disclosure (seclists.org),jp01,15,SRC-056
+groupib_blog,Group-IB Blog,jp01,15,SRC-028
+hackernews_cn,HackerNews 中文（hackernews.cc）,domestic,15,SRC-061
+industrial_cyber,Industrial Cyber,jp01,9,SRC-052
+intel471_blog,Intel 471 Blog,jp01,15,SRC-029
+kanxue,看雪安全社区（看雪论坛/学苑）,domestic,7,SRC-058
+krebs_on_security,Krebs on Security,jp01,10,SRC-048
+msisac_advisories,MS-ISAC / CIS Advisories,jp01,15,SRC-042
+murphysec_blog,墨知·软件供应链安全技术社区（墨菲安全）,domestic,12,SRC-063
+ox_security_blog,OX Security Blog,jp01,10,SRC-037
+portswigger_research,PortSwigger Research,jp01,10,SRC-035
+qualys_threat_research,Qualys Threat Research (Vulnerabilities & Threat Research),jp01,10,SRC-039
+risky_business_news,Risky Business News,jp01,15,SRC-053
+secwiki,SecWiki 安全资讯 (中文社区论文/工具聚合),domestic,30,SRC-062
+sekoia_blog,Sekoia (Threat & Detection Research),jp01,15,SRC-024
+silentpush_blog,Silent Push Blog (IOFA / 攻击基础设施),jp01,10,SRC-030
+the_register_security,The Register – Security,domestic,20,SRC-047
+troy_hunt,Troy Hunt (troyhunt.com),jp01,10,SRC-055
+virustotal_blog,VirusTotal 博客,jp01,10,SRC-021
+volexity_blog,Volexity,jp01,10,SRC-023
+vulone_blog,VULONE,jp01,10,SRC-046
+waterisac,WaterISAC（水行业信息共享与分析中心）,jp01,9,SRC-044
