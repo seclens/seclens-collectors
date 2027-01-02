@@ -1,0 +1,39 @@
+{
+  "name": "Sekoia Threat & Detection Research",
+  "slug": "sekoia_blog",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Sekoia 研究博客 RSS，覆盖威胁情报与检测研究。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Sekoia",
+    "homepage": "https://www.sekoia.com/",
+    "feed_url": "https://www.sekoia.com/blog/rss.xml",
+    "primary_basis": "official public feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "www.sekoia.com",
+      "sekoia.com"
+    ],
+    "max_entries": 15,
+    "content_scope": "vendor_research_feed_summary",
+    "labels": [
+      "security-research",
+      "threat-intel"
+    ]
+  },
+  "runtime": {},
+  "topics": [
+    "threat-intelligence"
+  ],
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "Sekoia Threat & Detection Research",
+    "source_order": 716
+  }
+}

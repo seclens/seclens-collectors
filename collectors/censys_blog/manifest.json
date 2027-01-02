@@ -1,0 +1,40 @@
+{
+  "name": "Censys Blog",
+  "slug": "censys_blog",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Censys 官方博客 RSS，含互联网扫描/暴露面数据研究。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Censys",
+    "homepage": "https://censys.com/",
+    "feed_url": "https://censys.com/feed/",
+    "primary_basis": "official public feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "censys.com",
+      "www.censys.com"
+    ],
+    "max_entries": 10,
+    "content_scope": "vendor_research_feed_summary",
+    "labels": [
+      "security-research",
+      "exposure"
+    ]
+  },
+  "runtime": {},
+  "topics": [
+    "exposure-management",
+    "security-research"
+  ],
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "Censys Blog",
+    "source_order": 718
+  }
+}

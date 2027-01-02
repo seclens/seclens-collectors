@@ -1,0 +1,39 @@
+{
+  "name": "Bitsight Blog",
+  "slug": "bitsight_blog",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Bitsight 博客 RSS，漏洞利用趋势与风险量化研究。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Bitsight",
+    "homepage": "https://www.bitsight.com/",
+    "feed_url": "https://www.bitsight.com/blog/rss.xml",
+    "primary_basis": "official public feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "www.bitsight.com",
+      "bitsight.com"
+    ],
+    "max_entries": 10,
+    "content_scope": "vendor_research_feed_summary",
+    "labels": [
+      "security-research"
+    ]
+  },
+  "runtime": {},
+  "topics": [
+    "vulnerability",
+    "risk"
+  ],
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "Bitsight Blog",
+    "source_order": 723
+  }
+}

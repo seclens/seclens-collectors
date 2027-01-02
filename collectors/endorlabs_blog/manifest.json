@@ -1,0 +1,40 @@
+{
+  "name": "Endor Labs Blog",
+  "slug": "endorlabs_blog",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Endor Labs 博客 RSS，软件供应链与恶意包研究。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Endor Labs",
+    "homepage": "https://www.endorlabs.com/",
+    "feed_url": "https://www.endorlabs.com/blog/rss.xml",
+    "primary_basis": "official public feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "www.endorlabs.com",
+      "endorlabs.com"
+    ],
+    "max_entries": 10,
+    "content_scope": "vendor_research_feed_summary",
+    "labels": [
+      "security-research",
+      "supply-chain"
+    ]
+  },
+  "runtime": {},
+  "topics": [
+    "supply-chain",
+    "open-source"
+  ],
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "Endor Labs Blog",
+    "source_order": 725
+  }
+}

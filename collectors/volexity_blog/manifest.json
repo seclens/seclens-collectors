@@ -1,0 +1,40 @@
+{
+  "name": "Volexity",
+  "slug": "volexity_blog",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Volexity 官方研究博客 RSS。保留国家级入侵与 APT 取证分析；使用 feed 摘要。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Volexity",
+    "homepage": "https://www.volexity.com/",
+    "feed_url": "https://www.volexity.com/feed/",
+    "primary_basis": "official public feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "www.volexity.com",
+      "volexity.com"
+    ],
+    "max_entries": 10,
+    "content_scope": "vendor_research_feed_summary",
+    "labels": [
+      "security-research",
+      "threat-intel"
+    ]
+  },
+  "runtime": {},
+  "topics": [
+    "threat-intelligence",
+    "security-research"
+  ],
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "Volexity",
+    "source_order": 715
+  }
+}

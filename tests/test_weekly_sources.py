@@ -1,4 +1,5 @@
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -273,30 +274,33 @@ def test_oss_security_filters_month_index_and_reads_detail():
     assert messages[0]["author"].startswith("Xiang Fu")
     assert messages[0]["sort"] == (2026, 12, 19, 1)
 
+    now = datetime.now(timezone.utc)
+    month = f"{now.year:04d}/{now.month:02d}"
+    month_url = f"https://www.openwall.com/lists/oss-security/{month}/"
+    detail_url = month_url + "19/1"
     state = {}
     client = FakeClient(
         {
-            "2026/12/19/1": OSS_DETAIL,
-            "/lists/oss-security/2026/11/": "<ul></ul>",
-            "/lists/oss-security/2026/12/": OSS_MONTH,
+            "19/1": OSS_DETAIL,
+            month_url: OSS_MONTH,
+            "/lists/oss-security/": "<ul></ul>",
         }
     )
     # Only the CVE-labelled message is eligible; the notice is skipped.
     items = ws.collect("oss_security", state, client)
     assert [i["source"]["external_id"] for i in items] == [
-        "/lists/oss-security/2026/12/19/1"
+        f"/lists/oss-security/{month}/19/1"
     ]
     assert items[0]["content"]["published_at"].startswith("2026-12-19T00:18:33")
     assert "row-level security bypass" in items[0]["content"]["body_text"]
 
     # Already delivered records are not re-fetched.
-    state["records"] = {"/lists/oss-security/2026/12/19/1": "fp"}
-    client2 = FakeClient(
-        {
-            "/lists/oss-security/2026/11/": "<ul></ul>",
-            "/lists/oss-security/2026/12/": OSS_MONTH,
-        }
-    )
+    from datetime import timedelta
+
+    previous = (now.replace(day=1) - timedelta(days=1))
+    previous_url = f"https://www.openwall.com/lists/oss-security/{previous.year:04d}/{previous.month:02d}/"
+    state["records"] = {f"/lists/oss-security/{month}/19/1": "fp"}
+    client2 = FakeClient({month_url: OSS_MONTH, previous_url: "<ul></ul>"})
     assert ws.collect("oss_security", state, client2) == []
 
 

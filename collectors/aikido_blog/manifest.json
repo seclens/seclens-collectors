@@ -1,0 +1,40 @@
+{
+  "name": "Aikido Security Blog",
+  "slug": "aikido_blog",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Aikido Security 博客 RSS，AppSec 与软件供应链研究。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Aikido Security",
+    "homepage": "https://www.aikido.dev/",
+    "feed_url": "https://www.aikido.dev/blog/rss.xml",
+    "primary_basis": "official public feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "www.aikido.dev",
+      "aikido.dev"
+    ],
+    "max_entries": 10,
+    "content_scope": "vendor_research_feed_summary",
+    "labels": [
+      "security-research",
+      "appsec"
+    ]
+  },
+  "runtime": {},
+  "topics": [
+    "application-security",
+    "supply-chain"
+  ],
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "Aikido Security Blog",
+    "source_order": 724
+  }
+}

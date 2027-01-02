@@ -1,0 +1,39 @@
+{
+  "name": "Silent Push Blog",
+  "slug": "silentpush_blog",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Silent Push 博客 RSS，IOFA 攻击基础设施前置指标研究。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Silent Push",
+    "homepage": "https://www.silentpush.com/",
+    "feed_url": "https://silentpush.com/blog/feed/",
+    "primary_basis": "official public feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "silentpush.com",
+      "www.silentpush.com"
+    ],
+    "max_entries": 10,
+    "content_scope": "vendor_research_feed_summary",
+    "labels": [
+      "threat-intel"
+    ]
+  },
+  "runtime": {},
+  "topics": [
+    "threat-intelligence",
+    "infrastructure"
+  ],
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "Silent Push Blog",
+    "source_order": 722
+  }
+}

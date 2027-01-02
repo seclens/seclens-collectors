@@ -1,0 +1,43 @@
+{
+  "name": "安全牛（aqniu）",
+  "slug": "aqniu",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "安全牛新站公开 JSON 接口 findAllArticles（POST），抓取最新文章正文。",
+  "schedule": "21600",
+  "language": "zh",
+  "source": {
+    "publisher": "安全牛",
+    "homepage": "https://www.aqniu.net/",
+    "index_url": "https://www.aqniu.net/api/public/member/findAllArticles",
+    "primary_basis": "official public page"
+  },
+  "collection": {
+    "adapter": "weekly_json",
+    "allowed_hosts": [
+      "www.aqniu.net",
+      "aqniu.net"
+    ],
+    "max_entries": 10,
+    "content_scope": "media_article_summary",
+    "labels": [
+      "security-news",
+      "zh"
+    ],
+    "exclude_title": "招聘|活动|大会|榜单|直播|培训|沙龙|公开课|报名",
+    "fetch_size": 60
+  },
+  "runtime": {},
+  "topics": [
+    "security-news",
+    "industry",
+    "zh"
+  ],
+  "ui": {
+    "group_slug": "community_news",
+    "group_title": "社区情报",
+    "group_order": 30,
+    "source_title": "安全牛（aqniu）",
+    "source_order": 477
+  }
+}

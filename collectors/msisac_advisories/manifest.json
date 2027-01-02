@@ -1,0 +1,40 @@
+{
+  "name": "MS-ISAC / CIS Advisories",
+  "slug": "msisac_advisories",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "MS-ISAC/CIS 安全公告 RSS（已确认可利用与处置建议）。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Center for Internet Security (CIS)",
+    "homepage": "https://www.cisecurity.org/",
+    "feed_url": "https://www.cisecurity.org/feed/advisories",
+    "primary_basis": "official public feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "www.cisecurity.org",
+      "cisecurity.org"
+    ],
+    "max_entries": 15,
+    "content_scope": "government_advisory_feed",
+    "labels": [
+      "official-source",
+      "security-advisory"
+    ]
+  },
+  "runtime": {},
+  "topics": [
+    "advisory",
+    "government"
+  ],
+  "ui": {
+    "group_slug": "national_platforms",
+    "group_title": "国家级平台",
+    "group_order": 20,
+    "source_title": "MS-ISAC / CIS Advisories",
+    "source_order": 688
+  }
+}

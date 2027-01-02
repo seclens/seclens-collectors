@@ -242,7 +242,10 @@ def test_tesla_deduplicates_models_and_labels_safety(runtime, monkeypatch):
     tesla.run()
     assert len(posted) == 1
     item = posted[0]
-    assert len(item["extra"]["queried_vehicles"]) == 4
+    from datetime import datetime, timezone
+
+    expected_years = len(range(2026, datetime.now(timezone.utc).year + 2))
+    assert len(item["extra"]["queried_vehicles"]) == 2 * expected_years
     assert item["topics"] == ["vehicle-safety", "product-recall"]
     assert "vulnerability" not in item["topics"]
     assert item["extra"]["region"] == "US" and item["extra"]["ota_update"]

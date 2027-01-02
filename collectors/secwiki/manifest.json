@@ -1,0 +1,41 @@
+{
+  "name": "SecWiki 安全资讯",
+  "slug": "secwiki",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "SecWiki 首页链接聚合（仅标题+外链元数据，无正文与日期）。",
+  "schedule": "43200",
+  "language": "zh",
+  "source": {
+    "publisher": "SecWiki",
+    "homepage": "https://www.sec-wiki.com/",
+    "index_url": "https://www.sec-wiki.com/",
+    "primary_basis": "official public page"
+  },
+  "collection": {
+    "adapter": "weekly_html",
+    "allowed_hosts": [
+      "www.sec-wiki.com",
+      "sec-wiki.com"
+    ],
+    "max_entries": 15,
+    "content_scope": "community_link_index",
+    "labels": [
+      "security-news",
+      "zh",
+      "aggregator"
+    ]
+  },
+  "runtime": {},
+  "topics": [
+    "community",
+    "zh"
+  ],
+  "ui": {
+    "group_slug": "community_news",
+    "group_title": "社区情报",
+    "group_order": 30,
+    "source_title": "SecWiki 安全资讯",
+    "source_order": 479
+  }
+}

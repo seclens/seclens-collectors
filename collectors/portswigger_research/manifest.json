@@ -1,0 +1,40 @@
+{
+  "name": "PortSwigger Research",
+  "slug": "portswigger_research",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "PortSwigger Research RSS，Web 漏洞与利用技术研究。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "PortSwigger",
+    "homepage": "https://portswigger.net/",
+    "feed_url": "https://portswigger.net/research/rss",
+    "primary_basis": "official public feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "portswigger.net",
+      "www.portswigger.net"
+    ],
+    "max_entries": 10,
+    "content_scope": "vendor_research_feed_summary",
+    "labels": [
+      "security-research",
+      "appsec"
+    ]
+  },
+  "runtime": {},
+  "topics": [
+    "application-security",
+    "web"
+  ],
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "PortSwigger Research",
+    "source_order": 727
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "OX Security Blog",
+  "slug": "ox_security_blog",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "OX Security 博客 RSS，供应链、AI 与 MCP 安全研究。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "OX Security",
+    "homepage": "https://www.ox.security/",
+    "feed_url": "https://www.ox.security/feed/",
+    "primary_basis": "official public feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "www.ox.security",
+      "ox.security"
+    ],
+    "max_entries": 10,
+    "content_scope": "vendor_research_feed_summary",
+    "labels": [
+      "security-research",
+      "supply-chain"
+    ]
+  },
+  "runtime": {},
+  "topics": [
+    "supply-chain",
+    "ai-security"
+  ],
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "OX Security Blog",
+    "source_order": 729
+  }
+}

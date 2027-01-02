@@ -1,0 +1,41 @@
+{
+  "name": "安全客（安全KER）",
+  "slug": "anquanke",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "安全客首页文章列表 + 详情页正文（div.content）；按标题过滤招聘/活动稿。",
+  "schedule": "7200",
+  "language": "zh",
+  "source": {
+    "publisher": "360 安全客",
+    "homepage": "https://www.anquanke.com/",
+    "index_url": "https://www.anquanke.com/",
+    "primary_basis": "official public page"
+  },
+  "collection": {
+    "adapter": "weekly_html",
+    "allowed_hosts": [
+      "www.anquanke.com",
+      "anquanke.com"
+    ],
+    "max_entries": 10,
+    "content_scope": "publisher_article",
+    "labels": [
+      "security-news",
+      "zh"
+    ],
+    "exclude_title": "招募|招聘|活动|峰会|沙龙|直播|公开课|培训|榜单|评选|报名|渠道|福利|礼包|免费|大会|百城|计划二期"
+  },
+  "runtime": {},
+  "topics": [
+    "security-news",
+    "zh"
+  ],
+  "ui": {
+    "group_slug": "community_news",
+    "group_title": "社区情报",
+    "group_order": 30,
+    "source_title": "安全客（安全KER）",
+    "source_order": 474
+  }
+}

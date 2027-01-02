@@ -129,7 +129,7 @@ class Client:
         raise ValueError("Too many publisher redirects")
 
 
-def feed_entries(text: str, feed_url: str) -> list[dict]:
+def feed_entries(text: str, feed_url: str, *, skip_missing_title: bool = False) -> list[dict]:
     """Parse RSS/Atom items including author and category, which the older
     shared parser does not return (needed for sponsored-post filtering)."""
     try:
@@ -170,6 +170,8 @@ def feed_entries(text: str, feed_url: str) -> list[dict]:
             identifier = hashlib.sha256(identifier.encode("utf-8")).hexdigest()
         title = clean(html.unescape(fields.get("title", "")))
         if not title:
+            if skip_missing_title:
+                continue
             raise ValueError("Feed entry has no title")
         entries.append(
             {

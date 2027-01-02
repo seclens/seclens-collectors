@@ -1,0 +1,39 @@
+{
+  "name": "DataBreaches.net",
+  "slug": "databreaches_net",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "DataBreaches.net RSS，泄露事件追踪。",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "DataBreaches.net",
+    "homepage": "https://databreaches.net/",
+    "feed_url": "https://databreaches.net/feed/",
+    "primary_basis": "official public feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "databreaches.net",
+      "www.databreaches.net"
+    ],
+    "max_entries": 10,
+    "content_scope": "media_feed_summary",
+    "labels": [
+      "security-news",
+      "data-breach"
+    ]
+  },
+  "runtime": {},
+  "topics": [
+    "data-breach"
+  ],
+  "ui": {
+    "group_slug": "community_news",
+    "group_title": "社区情报",
+    "group_order": 30,
+    "source_title": "DataBreaches.net",
+    "source_order": 472
+  }
+}

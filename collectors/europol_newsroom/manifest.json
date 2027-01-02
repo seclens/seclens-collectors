@@ -1,0 +1,40 @@
+{
+  "name": "Europol Newsroom",
+  "slug": "europol_newsroom",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Europol 新闻稿 RSS，执法行动与勒索打击。",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "Europol",
+    "homepage": "https://www.europol.europa.eu/",
+    "feed_url": "https://www.europol.europa.eu/cms/api/rss/news",
+    "primary_basis": "official public feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "www.europol.europa.eu",
+      "europol.europa.eu"
+    ],
+    "max_entries": 10,
+    "content_scope": "law_enforcement_news_feed",
+    "labels": [
+      "official-source",
+      "law-enforcement"
+    ]
+  },
+  "runtime": {},
+  "topics": [
+    "law-enforcement",
+    "ransomware"
+  ],
+  "ui": {
+    "group_slug": "threat_intel",
+    "group_title": "威胁情报",
+    "group_order": 12,
+    "source_title": "Europol Newsroom",
+    "source_order": 60
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "ANY.RUN Cybersecurity Blog",
+  "slug": "anyrun_blog",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "ANY.RUN 博客 RSS，沙箱恶意软件分析与月度攻击盘点。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "ANY.RUN",
+    "homepage": "https://any.run/",
+    "feed_url": "https://any.run/cybersecurity-blog/feed/",
+    "primary_basis": "official public feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "any.run",
+      "www.any.run"
+    ],
+    "max_entries": 10,
+    "content_scope": "vendor_research_feed_summary",
+    "labels": [
+      "security-research",
+      "malware"
+    ]
+  },
+  "runtime": {},
+  "topics": [
+    "malware-analysis"
+  ],
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "ANY.RUN Cybersecurity Blog",
+    "source_order": 726
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "WaterISAC",
+  "slug": "waterisac",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "水行业信息共享与分析中心（WaterISAC）通报 RSS；TLP 内容需注意共享范围。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "WaterISAC",
+    "homepage": "https://www.waterisac.org/",
+    "feed_url": "https://www.waterisac.org/feed",
+    "primary_basis": "official public feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "www.waterisac.org",
+      "waterisac.org"
+    ],
+    "max_entries": 10,
+    "content_scope": "isac_feed_summary",
+    "labels": [
+      "official-source",
+      "ics-ot",
+      "isac"
+    ]
+  },
+  "runtime": {},
+  "topics": [
+    "ics-security",
+    "water"
+  ],
+  "ui": {
+    "group_slug": "threat_intel",
+    "group_title": "威胁情报",
+    "group_order": 12,
+    "source_title": "WaterISAC",
+    "source_order": 61
+  }
+}

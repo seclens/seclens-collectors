@@ -1,0 +1,41 @@
+{
+  "name": "CISA ICS Advisories",
+  "slug": "cisa_ics_advisories",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "CISA ICS 公告专用 RSS（与通用 cisa_advisories 区分，按 ics-advisories 路径去重）。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "CISA",
+    "homepage": "https://www.cisa.gov/topics/industrial-control-systems",
+    "feed_url": "https://www.cisa.gov/cybersecurity-advisories/ics-advisories.xml",
+    "primary_basis": "official public feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "www.cisa.gov",
+      "cisa.gov"
+    ],
+    "max_entries": 20,
+    "content_scope": "government_advisory_feed",
+    "labels": [
+      "official-source",
+      "ics-ot"
+    ],
+    "max_bytes": 5000000
+  },
+  "runtime": {},
+  "topics": [
+    "ics-security",
+    "advisory"
+  ],
+  "ui": {
+    "group_slug": "national_platforms",
+    "group_title": "国家级平台",
+    "group_order": 20,
+    "source_title": "CISA ICS Advisories",
+    "source_order": 687
+  }
+}

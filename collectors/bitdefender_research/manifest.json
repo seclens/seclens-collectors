@@ -1,0 +1,40 @@
+{
+  "name": "Bitdefender Business Insights",
+  "slug": "bitdefender_research",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Bitdefender Business Insights RSS，恶意软件与漏洞利用分析。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Bitdefender",
+    "homepage": "https://www.bitdefender.com/",
+    "feed_url": "https://businessinsights.bitdefender.com/rss.xml",
+    "primary_basis": "official public feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "businessinsights.bitdefender.com",
+      "www.bitdefender.com",
+      "bitdefender.com"
+    ],
+    "max_entries": 10,
+    "content_scope": "vendor_research_feed_summary",
+    "labels": [
+      "security-research"
+    ]
+  },
+  "runtime": {},
+  "topics": [
+    "malware-analysis",
+    "threat-research"
+  ],
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "Bitdefender Business Insights",
+    "source_order": 719
+  }
+}

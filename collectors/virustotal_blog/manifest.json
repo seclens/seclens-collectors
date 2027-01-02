@@ -1,0 +1,40 @@
+{
+  "name": "VirusTotal 博客",
+  "slug": "virustotal_blog",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "VirusTotal 官方 Blogger 博客 RSS（此前跳过、2027-01-02 恢复）。",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "VirusTotal (Google)",
+    "homepage": "https://blog.virustotal.com/",
+    "feed_url": "https://blog.virustotal.com/feeds/posts/default",
+    "primary_basis": "official public feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "blog.virustotal.com",
+      "virustotal.com",
+      "www.virustotal.com"
+    ],
+    "max_entries": 10,
+    "content_scope": "publisher_feed_summary",
+    "labels": [
+      "security-research"
+    ]
+  },
+  "runtime": {},
+  "topics": [
+    "threat-hunting",
+    "malware-analysis"
+  ],
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "VirusTotal 博客",
+    "source_order": 734
+  }
+}

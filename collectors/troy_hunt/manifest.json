@@ -1,0 +1,39 @@
+{
+  "name": "Troy Hunt",
+  "slug": "troy_hunt",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Troy Hunt（HIBP）个人博客 RSS。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Troy Hunt",
+    "homepage": "https://www.troyhunt.com/",
+    "feed_url": "https://www.troyhunt.com/feed/",
+    "primary_basis": "official public feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "www.troyhunt.com",
+      "troyhunt.com"
+    ],
+    "max_entries": 10,
+    "content_scope": "media_feed_summary",
+    "labels": [
+      "security-news",
+      "data-breach"
+    ]
+  },
+  "runtime": {},
+  "topics": [
+    "data-breach"
+  ],
+  "ui": {
+    "group_slug": "community_news",
+    "group_title": "社区情报",
+    "group_order": 30,
+    "source_title": "Troy Hunt",
+    "source_order": 473
+  }
+}

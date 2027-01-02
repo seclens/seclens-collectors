@@ -1,0 +1,47 @@
+{
+  "name": "HackerNews 中文（hackernews.cc）",
+  "slug": "hackernews_cn",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "HackerNews 中文 RSS；feed 内链接为 0.0.0.0:8080，采集器改写为 hackernews.cc。",
+  "schedule": "3600",
+  "language": "zh",
+  "source": {
+    "publisher": "HackerNews 中文",
+    "homepage": "https://hackernews.cc/",
+    "feed_url": "https://hackernews.cc/feed",
+    "primary_basis": "official public feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "hackernews.cc",
+      "www.hackernews.cc"
+    ],
+    "max_entries": 15,
+    "content_scope": "media_feed_summary",
+    "labels": [
+      "security-news",
+      "zh"
+    ],
+    "url_rewrite": [
+      [
+        "http://0.0.0.0:8080",
+        "https://hackernews.cc"
+      ]
+    ],
+    "exclude_title": "招募|招聘|活动|峰会|沙龙|直播|公开课|培训|榜单|评选|报名|渠道|福利|礼包"
+  },
+  "runtime": {},
+  "topics": [
+    "security-news",
+    "zh"
+  ],
+  "ui": {
+    "group_slug": "community_news",
+    "group_title": "社区情报",
+    "group_order": 30,
+    "source_title": "HackerNews 中文（hackernews.cc）",
+    "source_order": 478
+  }
+}

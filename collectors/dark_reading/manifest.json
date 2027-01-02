@@ -1,0 +1,38 @@
+{
+  "name": "Dark Reading",
+  "slug": "dark_reading",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Dark Reading RSS。",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "Dark Reading",
+    "homepage": "https://www.darkreading.com/",
+    "feed_url": "https://www.darkreading.com/rss.xml",
+    "primary_basis": "official public feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "www.darkreading.com",
+      "darkreading.com"
+    ],
+    "max_entries": 15,
+    "content_scope": "media_feed_summary",
+    "labels": [
+      "security-news"
+    ]
+  },
+  "runtime": {},
+  "topics": [
+    "security-news"
+  ],
+  "ui": {
+    "group_slug": "community_news",
+    "group_title": "社区情报",
+    "group_order": 30,
+    "source_title": "Dark Reading",
+    "source_order": 467
+  }
+}

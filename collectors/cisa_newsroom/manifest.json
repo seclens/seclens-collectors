@@ -1,0 +1,40 @@
+{
+  "name": "CISA Newsroom",
+  "slug": "cisa_newsroom",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "CISA 新闻稿与联合声明 RSS，漏洞/ICS 公告之外的新闻稿线（与 cisa_advisories 区分）。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "CISA",
+    "homepage": "https://www.cisa.gov/",
+    "feed_url": "https://www.cisa.gov/news.xml",
+    "primary_basis": "official public feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "www.cisa.gov",
+      "cisa.gov"
+    ],
+    "max_entries": 10,
+    "content_scope": "government_news_feed",
+    "labels": [
+      "official-source",
+      "government"
+    ]
+  },
+  "runtime": {},
+  "topics": [
+    "policy",
+    "government"
+  ],
+  "ui": {
+    "group_slug": "national_platforms",
+    "group_title": "国家级平台",
+    "group_order": 20,
+    "source_title": "CISA Newsroom",
+    "source_order": 686
+  }
+}

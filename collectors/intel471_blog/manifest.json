@@ -1,0 +1,39 @@
+{
+  "name": "Intel 471 Blog",
+  "slug": "intel471_blog",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Intel 471 博客 RSS（Emerging Threats），犯罪生态与勒索软件情报。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Intel 471",
+    "homepage": "https://www.intel471.com/",
+    "feed_url": "https://www.intel471.com/blog/feed",
+    "primary_basis": "official public feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "www.intel471.com",
+      "intel471.com"
+    ],
+    "max_entries": 15,
+    "content_scope": "vendor_research_feed_summary",
+    "labels": [
+      "threat-intel"
+    ]
+  },
+  "runtime": {},
+  "topics": [
+    "threat-intelligence",
+    "cybercrime"
+  ],
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "Intel 471 Blog",
+    "source_order": 721
+  }
+}

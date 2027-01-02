@@ -1,0 +1,40 @@
+{
+  "name": "Dragos Blog（OT/ICS 威胁研究）",
+  "slug": "dragos_blog",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Dragos 博客列表页 HTML 抓取 + 详情页正文（RichTextArticleBody）。RSS blog.rss 仅有季度报告，因此采用 HTML。",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "Dragos, Inc.",
+    "homepage": "https://www.dragos.com/",
+    "index_url": "https://www.dragos.com/blog",
+    "primary_basis": "official public page"
+  },
+  "collection": {
+    "adapter": "weekly_html",
+    "allowed_hosts": [
+      "www.dragos.com",
+      "dragos.com"
+    ],
+    "max_entries": 10,
+    "content_scope": "vendor_research_article",
+    "labels": [
+      "security-research",
+      "ics-ot"
+    ]
+  },
+  "runtime": {},
+  "topics": [
+    "ics-security",
+    "industrial"
+  ],
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "Dragos Blog（OT/ICS 威胁研究）",
+    "source_order": 717
+  }
+}

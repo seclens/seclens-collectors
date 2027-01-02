@@ -1,0 +1,40 @@
+{
+  "name": "Embrace The Red (Johann Rehberger)",
+  "slug": "embracethered_blog",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Embrace The Red 博客 RSS，LLM/Agent 漏洞利用与提示注入研究。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Embrace The Red",
+    "homepage": "https://embracethered.com/",
+    "feed_url": "https://embracethered.com/blog/index.xml",
+    "primary_basis": "official public feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "embracethered.com",
+      "www.embracethered.com"
+    ],
+    "max_entries": 10,
+    "content_scope": "publisher_feed_summary",
+    "labels": [
+      "security-research",
+      "ai-security"
+    ]
+  },
+  "runtime": {},
+  "topics": [
+    "ai-security",
+    "agent-security"
+  ],
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "Embrace The Red (Johann Rehberger)",
+    "source_order": 730
+  }
+}

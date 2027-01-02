@@ -1,0 +1,40 @@
+{
+  "name": "AI Incident Database (AIID)",
+  "slug": "ai_incident_database",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "AI Incident Database RSS，结构化 AI 事故/事件记录。",
+  "schedule": "43200",
+  "language": "en",
+  "source": {
+    "publisher": "AI Incident Database",
+    "homepage": "https://incidentdatabase.ai/",
+    "feed_url": "https://incidentdatabase.ai/rss.xml",
+    "primary_basis": "official public feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "incidentdatabase.ai",
+      "www.incidentdatabase.ai"
+    ],
+    "max_entries": 15,
+    "content_scope": "ai_incident_database_feed",
+    "labels": [
+      "ai-safety",
+      "incident-database"
+    ]
+  },
+  "runtime": {},
+  "topics": [
+    "ai-safety",
+    "incident"
+  ],
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "AI Incident Database (AIID)",
+    "source_order": 732
+  }
+}

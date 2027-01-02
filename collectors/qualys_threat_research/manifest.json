@@ -1,0 +1,39 @@
+{
+  "name": "Qualys Threat Research",
+  "slug": "qualys_threat_research",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Qualys Threat Research 博客 RSS，漏洞与补丁日复盘。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "Qualys",
+    "homepage": "https://blog.qualys.com/",
+    "feed_url": "https://blog.qualys.com/vulnerabilities-threat-research/feed",
+    "primary_basis": "official public feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "blog.qualys.com",
+      "qualys.com"
+    ],
+    "max_entries": 10,
+    "content_scope": "vendor_research_feed_summary",
+    "labels": [
+      "security-research"
+    ]
+  },
+  "runtime": {},
+  "topics": [
+    "vulnerability",
+    "patch-tuesday"
+  ],
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "Qualys Threat Research",
+    "source_order": 731
+  }
+}

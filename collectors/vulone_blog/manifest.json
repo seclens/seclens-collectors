@@ -1,0 +1,40 @@
+{
+  "name": "VULONE",
+  "slug": "vulone_blog",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "VULONE 博客 RSS（含 2026-12-07 中国社工库 7.2 亿条报告）。",
+  "schedule": "21600",
+  "language": "en",
+  "source": {
+    "publisher": "VULONE",
+    "homepage": "https://vulone.com/",
+    "feed_url": "https://vulone.com/rss.xml",
+    "primary_basis": "official public feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "vulone.com",
+      "www.vulone.com"
+    ],
+    "max_entries": 10,
+    "content_scope": "publisher_feed_summary",
+    "labels": [
+      "security-research",
+      "threat-intel"
+    ]
+  },
+  "runtime": {},
+  "topics": [
+    "threat-intelligence",
+    "data-breach"
+  ],
+  "ui": {
+    "group_slug": "primary_intelligence",
+    "group_title": "机构与原始研究",
+    "group_order": 35,
+    "source_title": "VULONE",
+    "source_order": 733
+  }
+}

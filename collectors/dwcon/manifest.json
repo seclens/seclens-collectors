@@ -1,0 +1,42 @@
+{
+  "name": "数世咨询",
+  "slug": "dwcon",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "数世咨询首页文章列表 + 详情页正文；含《全球数据泄露态势月度报告》与政策解读。",
+  "schedule": "43200",
+  "language": "zh",
+  "source": {
+    "publisher": "北京数世咨询",
+    "homepage": "https://www.dwcon.cn/",
+    "index_url": "https://www.dwcon.cn/",
+    "primary_basis": "official public page"
+  },
+  "collection": {
+    "adapter": "weekly_html",
+    "allowed_hosts": [
+      "www.dwcon.cn",
+      "dwcon.cn"
+    ],
+    "max_entries": 10,
+    "content_scope": "publisher_article",
+    "labels": [
+      "security-news",
+      "zh"
+    ],
+    "exclude_title": "大会|招募|招聘|报名|直播|公开课|活动|评选|揭晓"
+  },
+  "runtime": {},
+  "topics": [
+    "industry-research",
+    "policy",
+    "zh"
+  ],
+  "ui": {
+    "group_slug": "community_news",
+    "group_title": "社区情报",
+    "group_order": 30,
+    "source_title": "数世咨询",
+    "source_order": 476
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Cybersecurity Dive",
+  "slug": "cybersecurity_dive",
+  "version": "1.0.0",
+  "entrypoint": "collector:main",
+  "description": "Cybersecurity Dive RSS。",
+  "schedule": "3600",
+  "language": "en",
+  "source": {
+    "publisher": "Cybersecurity Dive",
+    "homepage": "https://www.cybersecuritydive.com/",
+    "feed_url": "https://www.cybersecuritydive.com/feeds/news/",
+    "primary_basis": "official public feed"
+  },
+  "collection": {
+    "adapter": "weekly_feed",
+    "allowed_hosts": [
+      "www.cybersecuritydive.com",
+      "cybersecuritydive.com"
+    ],
+    "max_entries": 10,
+    "content_scope": "media_feed_summary",
+    "labels": [
+      "security-news",
+      "policy"
+    ]
+  },
+  "runtime": {},
+  "topics": [
+    "security-news",
+    "policy"
+  ],
+  "ui": {
+    "group_slug": "community_news",
+    "group_title": "社区情报",
+    "group_order": 30,
+    "source_title": "Cybersecurity Dive",
+    "source_order": 469
+  }
+}
