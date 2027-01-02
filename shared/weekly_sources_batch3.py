@@ -55,7 +55,20 @@ def collect_feed_source(slug, manifest, state, client):
     items = []
     labels = cfg.get("labels") or ["security-news"]
     scope = cfg.get("content_scope") or "publisher_feed_summary"
-    for entry in selected[: int(cfg.get("max_entries", 15))]:
+    horizon = datetime.now(UTC) + timedelta(days=2)
+    for entry in selected:
+        # Skip future-dated announcements (event/webinar ads); the ingest API
+        # rejects future publication timestamps as invalid.
+        published_iso = entry["published_at"]
+        if published_iso:
+            try:
+                if datetime.fromisoformat(published_iso) > horizon:
+                    LOG.info("%s: skip future-dated entry %s", slug, entry["title"][:80])
+                    continue
+            except ValueError:
+                pass
+        if len(items) >= int(cfg.get("max_entries", 15)):
+            break
         url = entry["url"]
         for old, new in cfg.get("url_rewrite") or []:
             url = url.replace(old, new)
